@@ -1271,6 +1271,67 @@
   @media(max-width:440px){#lbPublicProfile .public-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .xp-road{grid-template-columns:repeat(5,minmax(0,1fr))}
 
+
+
+  /* === ASCENT MENU REFINEMENT / SETTINGS === */
+  #panel{width:min(590px,95vw)!important;border-radius:16px!important;padding:clamp(20px,3.2vw,30px)!important;background:linear-gradient(145deg,rgba(31,33,31,.96),rgba(12,14,13,.97))!important;border:1px solid rgba(238,226,204,.24)!important;box-shadow:0 30px 90px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.12)!important}
+  #panel.shop-open{width:min(940px,96vw)!important}
+  #panel:before{font-size:9px!important;letter-spacing:2.5px!important;color:#c5bca9!important;border-color:rgba(238,226,204,.16)!important}
+  #overlay{background:radial-gradient(ellipse at 50% 42%,rgba(62,67,57,.48),rgba(4,6,5,.88) 72%)!important;backdrop-filter:blur(15px) saturate(.72)!important}
+  .panel-header-row{margin-bottom:18px!important}
+  .panel-wallet{border-radius:999px!important;padding:8px 13px!important;font-size:11px!important;letter-spacing:.6px!important}
+  h1{font-size:clamp(38px,7vw,54px)!important;letter-spacing:4px!important;line-height:.95!important;margin-bottom:20px!important}
+  .level-select-section{padding:15px;border:1px solid rgba(231,220,199,.13);border-radius:11px;background:rgba(255,255,255,.035)}
+  .level-grid{gap:8px!important}
+  .level-card{min-height:84px!important;border-radius:8px!important;padding:10px 6px!important}
+  .level-card.active{background:linear-gradient(145deg,rgba(226,160,82,.25),rgba(226,160,82,.09))!important;box-shadow:inset 0 0 0 1px rgba(226,160,82,.55),0 8px 20px rgba(0,0,0,.2)!important}
+  .mode-selector-row{margin-top:14px!important}
+  .mode-btn{border-radius:8px!important;padding:12px 9px!important}
+  .menu-cta-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;margin-top:18px!important}
+  .menu-cta-row #start,.menu-cta-row #nextLevelBtn,.menu-cta-row #respawnCheckpointBtn{grid-column:1/-1;width:100%;min-height:52px!important;font-size:13px!important}
+  .menu-cta-row button{width:100%;min-width:0!important;min-height:44px!important;border-radius:8px!important;font-size:10px!important;letter-spacing:.8px!important}
+  .menu-cta-row .settings-entry-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px}
+  .settings-entry-btn span{font-size:15px;color:#e4b47e}
+  #profileView,#leaderboardView,#garageShopView,#settingsView{animation:menuViewIn .24s ease both}
+  @keyframes menuViewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .profile-social-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;border:0!important;padding:0!important;margin:14px 0!important}
+  .profile-social-stats>div{min-height:62px;align-items:flex-start!important;justify-content:center;padding:10px 13px;border:1px solid rgba(255,255,255,.13)!important;border-radius:8px;background:rgba(255,255,255,.055)}
+  .profile-social-stats strong{font-size:19px!important;line-height:1.05}
+  .profile-social-stats span{font-size:9px!important;letter-spacing:1.5px}
+  #lbPublicProfile .public-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .profile-hero{border-radius:10px!important}
+  .profile-pb-row{border-radius:7px!important;padding:12px 13px!important}
+  .profile-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:9px!important}
+  .profile-actions button{border-radius:8px!important}
+  #garageShopView .crate-box{border-radius:10px!important;padding:16px!important}
+  #garageShopView .skin-card{border-radius:9px!important;padding:13px!important}
+  #garageShopView .tier-btn{border-radius:999px!important;padding:7px 12px!important}
+  #leaderboardView .lb-title{font-size:11px!important;letter-spacing:1.8px!important}
+  #settingsView{display:none;text-align:left;color:#f2eee5;font-family:"Courier New",monospace;width:100%}
+  .settings-heading{padding:5px 2px 17px;border-bottom:1px solid rgba(238,226,204,.16);margin-bottom:14px}
+  .settings-eyebrow{font-size:9px;font-weight:900;letter-spacing:2px;color:#c3a47e;margin-bottom:8px}
+  .settings-heading h1{margin:0 0 8px!important;font-size:clamp(34px,6vw,43px)!important}
+  .settings-heading p{margin:0;color:#aead9f;font:11px/1.5 "Courier New",monospace;letter-spacing:.2px}
+  .settings-group{padding:15px 0;border-bottom:1px solid rgba(238,226,204,.13)}
+  .settings-group-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+  .settings-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(226,160,82,.4);border-radius:9px;background:rgba(226,160,82,.1);color:#e8b77f;font-size:18px}
+  .settings-group-head h2{margin:0 0 4px;color:#f0c18c;font:900 11px "Courier New",monospace;letter-spacing:1.7px}
+  .settings-group-head p{margin:0;color:#a9aaa2;font:10px/1.4 "Courier New",monospace}
+  .settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid rgba(255,255,255,.13);border-radius:9px;background:rgba(255,255,255,.045)}
+  .settings-row strong,.settings-row small{display:block}.settings-row strong{font:900 11px "Courier New",monospace;color:#f2eee5}.settings-row small{margin-top:4px;font:9px "Courier New",monospace;color:#a6a69e}
+  .setting-toggle{min-width:104px;padding:9px 12px;border:1px solid rgba(181,199,122,.48);border-radius:7px;background:rgba(181,199,122,.14);color:#e2ebcc;font:900 9px "Courier New",monospace;letter-spacing:1px;cursor:pointer}
+  .setting-toggle.muted{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#b4b5b1}
+  .settings-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .settings-choice-grid button{min-width:0;min-height:65px;padding:11px 7px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.045);color:#e9e6de;cursor:pointer;text-align:center}
+  .settings-choice-grid button strong,.settings-choice-grid button small{display:block}.settings-choice-grid button strong{font:900 9px "Courier New",monospace;letter-spacing:1px}.settings-choice-grid button small{margin-top:6px;color:#a7a89f;font:8px "Courier New",monospace;line-height:1.3}
+  .settings-choice-grid button.active{border-color:rgba(226,160,82,.8);background:linear-gradient(145deg,rgba(226,160,82,.2),rgba(226,160,82,.08));box-shadow:inset 0 0 0 1px rgba(226,160,82,.2),0 5px 16px rgba(0,0,0,.16);color:#ffe0b7}
+  .world-choices button{min-height:82px}.world-symbol{display:block;margin-bottom:6px;color:#e9bd8c;font-size:20px}
+  .settings-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px}
+  #settingsStatus{font:9px/1.4 "Courier New",monospace;color:#969a91}
+  #backFromSettingsBtn{min-height:40px!important;padding:9px 13px!important;border-radius:7px!important;white-space:nowrap}
+  @media(max-width:540px){#panel{padding:17px 13px!important}.level-select-section{padding:11px}.level-card{min-height:75px!important}.settings-group{padding:12px 0}.settings-choice-grid{gap:6px}.settings-choice-grid button{padding:10px 4px}.settings-choice-grid button small{font-size:7px}.settings-footer{align-items:flex-start;flex-direction:column}.settings-footer button{width:100%}}
+  @media(prefers-reduced-motion:reduce){#profileView,#leaderboardView,#garageShopView,#settingsView{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1401,7 +1462,37 @@
         <button id="openGarageShopBtn" class="garage-btn" type="button">GARAGE &amp; SHOP</button>
         <button id="openProfileBtn" class="garage-btn" type="button">PROFILE / XP ROAD</button>
         <button id="openLeaderboardBtn" class="garage-btn" type="button">LEADERBOARD</button>
+        <button id="openSettingsBtn" class="garage-btn settings-entry-btn" type="button">SETTINGS <span aria-hidden="true">⚙</span></button>
       </div>
+    </div>
+
+    <div id="settingsView" aria-label="Game settings">
+      <div class="settings-heading">
+        <div class="settings-eyebrow">RIDER PREFERENCES</div>
+        <h1>SETTINGS</h1>
+        <p>Fine-tune the ride to suit your setup.</p>
+      </div>
+      <section class="settings-group" aria-labelledby="settingsAudioTitle">
+        <div class="settings-group-head"><span class="settings-icon">♫</span><div><h2 id="settingsAudioTitle">AUDIO</h2><p>Music, wind and gameplay sound effects.</p></div></div>
+        <div class="settings-row"><div><strong>Game sound</strong><small>Toggle all in-game audio</small></div><button id="settingsSoundBtn" class="setting-toggle" type="button" aria-pressed="true">SOUND ON</button></div>
+      </section>
+      <section class="settings-group" aria-labelledby="settingsPerformanceTitle">
+        <div class="settings-group-head"><span class="settings-icon">◫</span><div><h2 id="settingsPerformanceTitle">PERFORMANCE</h2><p>Choose the balance between visuals and frame rate.</p></div></div>
+        <div class="settings-choice-grid" id="performanceChoices" role="group" aria-label="Performance preset">
+          <button type="button" data-performance="low"><strong>LOW</strong><small>Maximum smoothness</small></button>
+          <button type="button" data-performance="balanced"><strong>BALANCED</strong><small>Recommended</small></button>
+          <button type="button" data-performance="high"><strong>HIGH</strong><small>Sharper visuals</small></button>
+        </div>
+      </section>
+      <section class="settings-group" aria-labelledby="settingsWorldTitle">
+        <div class="settings-group-head"><span class="settings-icon">☼</span><div><h2 id="settingsWorldTitle">WORLD LIGHTING</h2><p>Set the atmosphere for your climb.</p></div></div>
+        <div class="settings-choice-grid world-choices" id="worldChoices" role="group" aria-label="World lighting">
+          <button type="button" data-world="day"><span class="world-symbol">☀</span><strong>DAY</strong><small>Clear alpine light</small></button>
+          <button type="button" data-world="evening"><span class="world-symbol">◒</span><strong>EVENING</strong><small>Warm sunset tones</small></button>
+          <button type="button" data-world="night"><span class="world-symbol">☾</span><strong>NIGHT</strong><small>Cool moonlit sky</small></button>
+        </div>
+      </section>
+      <div class="settings-footer"><span id="settingsStatus">Settings save automatically on this device.</span><button id="backFromSettingsBtn" class="garage-btn" type="button">← BACK TO MENU</button></div>
     </div>
 
     <div id="profileView">
@@ -1648,11 +1739,12 @@
       else{ctx.resume().catch(function(){});}
     });
     function syncButtons(){
-      ['muteBtn','muteBtnMenu'].forEach(function(id){
+      ['muteBtn','muteBtnMenu','settingsSoundBtn'].forEach(function(id){
         var b=document.getElementById(id);if(!b)return;
         b.classList.toggle('muted',muted);
         b.setAttribute('aria-pressed',muted?'true':'false');
         b.title=muted?'Sound off - click or press M to unmute':'Sound on - click or press M to mute';
+        if(id==='settingsSoundBtn')b.textContent=muted?'SOUND OFF':'SOUND ON';
       });
     }
     function setMuted(m){
@@ -1841,6 +1933,7 @@
       var domMenuHomeView=document.getElementById('menuHomeView');
       var domGarageShopView=document.getElementById('garageShopView');
       var domProfileView=document.getElementById('profileView');
+      var domSettingsView=document.getElementById('settingsView');
       var domProfileLevel=document.getElementById('profileLevel');
       var domProfileXpText=document.getElementById('profileXpText');
       var domProfileXpFill=document.getElementById('profileXpFill');
@@ -1960,6 +2053,57 @@
       var rimLight=new THREE.DirectionalLight(0x9ec9f5,0.48);
       rimLight.position.set(120,85,-95);
       scene.add(rimLight);
+
+      // Local settings: changes are applied live and saved on this device.
+      var ASCENT_SETTINGS_KEY='no_hands_ascent_settings_v1';
+      var ascentSettings={performance:'balanced',world:'day'};
+      try{var savedAscentSettings=JSON.parse(localStorage.getItem(ASCENT_SETTINGS_KEY)||'{}');if(savedAscentSettings&&typeof savedAscentSettings==='object'){if(['low','balanced','high'].indexOf(savedAscentSettings.performance)>=0)ascentSettings.performance=savedAscentSettings.performance;if(['day','evening','night'].indexOf(savedAscentSettings.world)>=0)ascentSettings.world=savedAscentSettings.world;}}catch(_){}
+      var skyDomeMesh=scene.children[scene.children.length-1];
+      function saveAscentSettings(){try{localStorage.setItem(ASCENT_SETTINGS_KEY,JSON.stringify(ascentSettings));}catch(_){}}
+      function applyPerformanceSetting(){
+        var preset=ascentSettings.performance;
+        var ratio=preset==='low'?Math.min(window.devicePixelRatio||1,0.85):preset==='high'?Math.min(window.devicePixelRatio||1,1.75):Math.min(window.devicePixelRatio||1,1.25);
+        renderer.setPixelRatio(ratio);
+        renderer.shadowMap.enabled=preset!=='low';
+        renderer.setSize(window.innerWidth,window.innerHeight);
+        var choices=document.querySelectorAll('#performanceChoices [data-performance]');
+        choices.forEach(function(b){var on=b.getAttribute('data-performance')===preset;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+      }
+      function applyWorldSetting(){
+        var palettes={
+          day:{zenith:0x3f7fb8,mid:0x89bce2,horizon:0xf7dec0,ground:0xc5d6e2,bg:0x84b6dc,fog:0xd6e3ee,hemi:0xfff5e4,groundLight:0x495e4c,sun:0xffe7c2,rim:0x9ec9f5,hemiPower:1.05,sunPower:1.55,rimPower:.48},
+          evening:{zenith:0x473c63,mid:0xb97868,horizon:0xf0b77e,ground:0x786c70,bg:0xb97868,fog:0xc18d79,hemi:0xffd0a1,groundLight:0x4c3b42,sun:0xffad72,rim:0xc08bb9,hemiPower:.82,sunPower:1.12,rimPower:.38},
+          night:{zenith:0x101b35,mid:0x263957,horizon:0x596176,ground:0x252d3b,bg:0x263957,fog:0x394354,hemi:0x9eb7e8,groundLight:0x202a3c,sun:0xb5c9f5,rim:0x718ed0,hemiPower:.48,sunPower:.42,rimPower:.72}
+        };
+        var pal=palettes[ascentSettings.world]||palettes.day;
+        if(skyDomeMesh&&skinSkyGeometry){
+          var pos=skinSkyGeometry.attributes.position,cols=skinSkyGeometry.attributes.color;
+          var zen=new THREE.Color(pal.zenith),mid=new THREE.Color(pal.mid),hor=new THREE.Color(pal.horizon),ground=new THREE.Color(pal.ground),tmp=new THREE.Color();
+          for(var i=0;i<pos.count;i++){
+            var y=pos.getY(i)/560;
+            if(y>=0){var t=Math.pow(y,.58);if(t<.35)tmp.lerpColors(hor,mid,t/.35);else tmp.lerpColors(mid,zen,(t-.35)/.65);}else tmp.lerpColors(hor,ground,Math.min(1,-y*3));
+            cols.setXYZ(i,tmp.r,tmp.g,tmp.b);
+          }
+          cols.needsUpdate=true;
+        }
+        scene.background.setHex(pal.bg);scene.fog.color.setHex(pal.fog);
+        hemi.color.setHex(pal.hemi);hemi.groundColor.setHex(pal.groundLight);hemi.intensity=pal.hemiPower;
+        sun.color.setHex(pal.sun);sun.intensity=pal.sunPower;
+        rimLight.color.setHex(pal.rim);rimLight.intensity=pal.rimPower;
+        document.querySelectorAll('#worldChoices [data-world]').forEach(function(b){var on=b.getAttribute('data-world')===ascentSettings.world;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+      }
+      function openSettings(){
+        if(domMenuHomeView)domMenuHomeView.style.display='none';if(domGarageShopView)domGarageShopView.style.display='none';if(domProfileView)domProfileView.style.display='none';if(domLeaderboardView)domLeaderboardView.style.display='none';
+        if(domSettingsView)domSettingsView.style.display='block';if(domPanel)domPanel.classList.remove('shop-open');
+        applyPerformanceSetting();applyWorldSetting();syncSettingsSoundButton();
+      }
+      function syncSettingsSoundButton(){var b=document.getElementById('settingsSoundBtn');if(!b)return;var muted=NHAudio.isMuted();b.textContent=muted?'SOUND OFF':'SOUND ON';b.classList.toggle('muted',muted);b.setAttribute('aria-pressed',muted?'false':'true');}
+      var openSettingsBtn=document.getElementById('openSettingsBtn');if(openSettingsBtn)openSettingsBtn.addEventListener('click',openSettings);
+      var backSettingsBtn=document.getElementById('backFromSettingsBtn');if(backSettingsBtn)backSettingsBtn.addEventListener('click',function(){if(domSettingsView)domSettingsView.style.display='none';if(domMenuHomeView)domMenuHomeView.style.display='block';});
+      var soundSettingBtn=document.getElementById('settingsSoundBtn');if(soundSettingBtn)soundSettingBtn.addEventListener('click',function(){NHAudio.setMuted(!NHAudio.isMuted());syncSettingsSoundButton();});
+      document.querySelectorAll('#performanceChoices [data-performance]').forEach(function(b){b.addEventListener('click',function(){ascentSettings.performance=b.getAttribute('data-performance');saveAscentSettings();applyPerformanceSetting();});});
+      document.querySelectorAll('#worldChoices [data-world]').forEach(function(b){b.addEventListener('click',function(){ascentSettings.world=b.getAttribute('data-world');saveAscentSettings();applyWorldSetting();});});
+      applyPerformanceSetting();applyWorldSetting();
 
       // 3. Solid-Color MeshStandardMaterials (Zero Textures)
       function matStd(color,opts){
@@ -3925,7 +4069,7 @@ var NH_LEVEL_SPECS={
       }
 
       function setGarageShopVisible(showShop){
-        if(domProfileView)domProfileView.style.display='none';
+        if(domProfileView)domProfileView.style.display='none';if(domSettingsView)domSettingsView.style.display='none';
         var _lbv=document.getElementById('leaderboardView');if(_lbv)_lbv.style.display='none';
         if(showShop&&((active&&!fallen)||crashing))return;
         var open=!!showShop;
@@ -4320,7 +4464,7 @@ var NH_LEVEL_SPECS={
         }
       }
       function openLeaderboard(){
-        domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='none';
+        domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='none';if(domSettingsView)domSettingsView.style.display='none';
         domLeaderboardView.style.display='block';
         lbLevel=currentLevelId||1;lbMode=gameMode==='easy'?'easy':'normal';
         lbLoad();
@@ -4554,7 +4698,7 @@ var NH_LEVEL_SPECS={
         var titleLine=document.getElementById('profileTitleLine');if(titleLine)titleLine.textContent=title.toUpperCase();
         if(domXpRoad){domXpRoad.innerHTML='';for(var n=0;n<=MAX_PLAYER_LEVEL;n++){var node=document.createElement('div');node.className='xp-node'+(lvl>=n?' done':'')+(n%20===0&&n>0?' reward':'');node.textContent='LVL '+n+(n>0&&n%20===0?' ★':'');if(n===20)node.title='1 star';if(n===40)node.title='2 stars';if(n===60)node.title='3 stars';if(n===80)node.title='4 stars';if(n===100)node.title='5 stars • The 100 title and Black Hole skin';domXpRoad.appendChild(node);}}
       }
-      function openProfile(){var _lbv=document.getElementById('leaderboardView');if(_lbv)_lbv.style.display='none';domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();syncPublicProgress();}
+      function openProfile(){var _lbv=document.getElementById('leaderboardView');if(_lbv)_lbv.style.display='none';if(domSettingsView)domSettingsView.style.display='none';domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();syncPublicProgress();}
       var domOpenProfileBtn=document.getElementById('openProfileBtn');
       if(domOpenProfileBtn)domOpenProfileBtn.addEventListener('click',openProfile);
       if(domBackFromProfileBtn)domBackFromProfileBtn.addEventListener('click',function(){closeProfileEdit();(function(){var a=document.getElementById('acctShow'),b=document.getElementById('acctImport'),m=document.getElementById('acctMsg');if(a)a.hidden=true;if(b)b.hidden=true;if(m)m.textContent='';})();domProfileView.style.display='none';domMenuHomeView.style.display='block';});
@@ -5661,7 +5805,7 @@ var NH_LEVEL_SPECS={
         camera.fov=aspect<1?Math.min(82,65+(1-aspect)*26):65;
         camera.aspect=aspect;
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+        renderer.setPixelRatio(ascentSettings.performance==='low'?Math.min(window.devicePixelRatio||1,.85):ascentSettings.performance==='high'?Math.min(window.devicePixelRatio||1,1.75):Math.min(window.devicePixelRatio||1,1.25));
         renderer.setSize(w,h);
       }
       window.addEventListener('resize',handleResize);

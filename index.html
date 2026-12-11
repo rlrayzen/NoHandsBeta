@@ -1264,10 +1264,11 @@
   #lbPublicProfile .public-profile-handle{font:10px "Courier New",monospace;color:#b9bbb3;margin-top:4px}
   #lbPublicProfile .public-profile-level{font:900 15px "Courier New",monospace;color:#e5ad70;margin-top:12px}
   #lbPublicProfile .public-profile-title{font:900 10px "Courier New",monospace;color:#d9c49b;margin-top:6px;letter-spacing:1px}
-  #lbPublicProfile .public-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+  #lbPublicProfile .public-profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
   #lbPublicProfile .public-profile-stats div{padding:10px 5px;text-align:center;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1)}
   #lbPublicProfile .public-profile-stats strong{display:block;color:#fff;font-size:15px}
   #lbPublicProfile .public-profile-stats span{display:block;color:#aaa;font:8px "Courier New",monospace;margin-top:4px;letter-spacing:1px}
+  @media(max-width:440px){#lbPublicProfile .public-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .xp-road{grid-template-columns:repeat(5,minmax(0,1fr))}
 
 </style>
@@ -1427,15 +1428,17 @@
         </form>
         <div class="profile-social-stats">
           <div><strong id="profileCoins">0</strong><span>COINS</span></div>
-          <div><strong id="profileTotalXp">0</strong><span>TOTAL XP</span></div>
+          <div><strong id="profileTotalXp">0</strong><span>XP</span></div>
+          <div><strong id="profileSkinCount">1</strong><span>SKINS</span></div>
+          <div><strong id="profileAttempts">0</strong><span>ATTEMPTS</span></div>
         </div>
-        <div class="profile-xp-label"><span>ASCENT PROGRESS</span><span id="profileXpText">0 / 300 XP</span></div>
+        <div class="profile-xp-label"><span>LEVEL PROGRESS</span><span id="profileXpText">0 / 300 XP</span></div>
         <div class="xp-track"><div class="xp-fill" id="profileXpFill"></div></div>
-        <div class="profile-status-line"><span>✧ FIELD STATUS</span><strong>CLIMB. IMPROVE. REPEAT.</strong></div>
+        
       </div>
-      <div class="profile-section-title">LEVEL ROAD • REWARDS THROUGH LEVEL 100</div>
+      <div class="profile-section-title">LEVEL ROAD</div>
       <div class="xp-road" id="xpRoad"></div>
-      <div class="profile-section-title">MEDALS • BEST PER MAP &amp; MODE</div>
+      <div class="profile-section-title">MEDALS</div>
       <div class="medal-summary" id="profileMedals"></div>
       <div class="profile-section-title">ACCOUNT CODE • USE THE SAME PLAYER ON ANOTHER DEVICE</div>
       <div class="acct-box">
@@ -1479,12 +1482,11 @@
           <div class="public-profile-level" id="publicProfileLevel">LEVEL 0</div>
           <div class="public-profile-title" id="publicProfileTitle">NO TITLE</div>
           <div class="public-profile-stats">
-            <div><strong id="publicProfileXp">0</strong><span>TOTAL XP</span></div>
+            <div><strong id="publicProfileXp">0</strong><span>XP</span></div>
             <div><strong id="publicProfileCoins">0</strong><span>COINS</span></div>
             <div><strong id="publicProfileSkins">0</strong><span>SKINS</span></div>
+            <div><strong id="publicProfileAttempts">0</strong><span>ATTEMPTS</span></div>
           </div>
-          <div class="profile-section-title">UNLOCKED RIDES</div>
-          <div id="publicProfileSkinList" class="profile-pb-row">Loading…</div>
         </div>
       </div>
       <div class="profile-actions"><button id="lbRefreshBtn" type="button">REFRESH</button><button id="lbBackBtn" type="button">BACK</button></div>
@@ -4046,10 +4048,12 @@ var NH_LEVEL_SPECS={
       var MAX_PLAYER_LEVEL=100;
       var XP_PER_LEVEL=300;
       var MAX_PLAYER_XP=MAX_PLAYER_LEVEL*XP_PER_LEVEL;
+      var ATTEMPTS_KEY='no_hands_ascent_total_attempts_v1';
+      var totalAttempts=0;
+      try{totalAttempts=Math.max(0,parseInt(localStorage.getItem(ATTEMPTS_KEY),10)||0);}catch(_){}
       var BLACK_HOLE_SKIN_ID='mythic_black_hole';
       var totalXp=0;
       try{totalXp=Math.max(0,parseInt(localStorage.getItem(XP_KEY),10)||0);}catch(_){}
-      totalXp=Math.min(MAX_PLAYER_XP,totalXp);
       try{localStorage.setItem(XP_KEY,String(totalXp));}catch(_){}
       var LEVEL_REWARD_KEY='no_hands_ascent_level_rewards_v2';
       var claimedLevelRewards={};
@@ -4100,7 +4104,7 @@ var NH_LEVEL_SPECS={
         }
       }
       function grantMaxXp(){
-        totalXp=MAX_PLAYER_XP;
+        totalXp=Math.max(totalXp,MAX_PLAYER_XP);
         try{localStorage.setItem(XP_KEY,String(totalXp));}catch(_){}
         applyLevelRewards();unlockBlackHoleReward();
         renderProfile();renderSkinsShopGrid();showTestToast('LEVEL 100 • THE 100 TITLE • ALL LEVEL REWARDS');
@@ -4115,7 +4119,7 @@ var NH_LEVEL_SPECS={
       function awardCompletionXp(){
         var gain=100+currentLevelId*50;
         var oldLevel=playerLevelFromXp(totalXp);
-        totalXp=Math.min(MAX_PLAYER_XP,totalXp+gain);
+        totalXp+=gain;
         try{localStorage.setItem(XP_KEY,String(totalXp));}catch(_){}
         applyLevelRewards();unlockBlackHoleReward();renderProfile();
         var newLevel=playerLevelFromXp(totalXp);
@@ -4382,6 +4386,8 @@ var NH_LEVEL_SPECS={
           p_key:playerKey,p_username:profile.username,p_display_name:profile.displayName,
           p_level:lv,p_xp:totalXp,p_coins:Math.floor(coins),
           p_title:playerTitleForLevel(lv),p_skins:unlockedSkins.slice(0,100)
+        }).then(function(){
+          return sbRpc('save_public_attempts',{p_key:playerKey,p_attempts:totalAttempts});
         }).then(function(){return true;}).catch(function(){return false;});
       }
       async function openOtherRiderProfile(username){
@@ -4396,23 +4402,23 @@ var NH_LEVEL_SPECS={
         pane.style.display='block';
         document.getElementById('publicProfileName').textContent='LOADING RIDER…';
         document.getElementById('publicProfileHandle').textContent='@'+username;
-        document.getElementById('publicProfileSkinList').textContent='Loading profile…';
         try{
           var p=await sbRpc('get_public_profile',{p_username:username});
           if(!p||!p.exists)throw new Error('not found');
           document.getElementById('publicProfileName').textContent=p.display_name||username;
           document.getElementById('publicProfileHandle').textContent='@'+(p.username||username);
-          document.getElementById('publicProfileLevel').textContent='LEVEL '+Number(p.level||0)+' / 100'+(Number(p.star_count)>0?'  '+'★'.repeat(Math.min(5,Number(p.star_count))):'');
+          var publicXp=Math.max(0,Number(p.total_xp||0));
+          var publicLevel=Math.min(100,Math.floor(publicXp/XP_PER_LEVEL));
+          var theoreticalLevel=Math.floor(publicXp/XP_PER_LEVEL);
+          document.getElementById('publicProfileLevel').textContent='LEVEL '+publicLevel+(theoreticalLevel>100?' ('+theoreticalLevel+')':'')+' / 100'+(Number(p.star_count)>0?'  '+'★'.repeat(Math.min(5,Number(p.star_count))):'');
           document.getElementById('publicProfileTitle').textContent=String(p.title||'Rookie').toUpperCase();
-          document.getElementById('publicProfileXp').textContent=Number(p.total_xp||0).toLocaleString();
+          document.getElementById('publicProfileXp').textContent=publicXp.toLocaleString();
           document.getElementById('publicProfileCoins').textContent=Number(p.coins||0).toLocaleString();
-          var ids=Array.isArray(p.skins)?p.skins:[];
-          document.getElementById('publicProfileSkins').textContent=String(ids.length);
-          var names=ids.map(function(id){return SKIN_BY_ID[id]?SKIN_BY_ID[id].name:null;}).filter(Boolean);
-          document.getElementById('publicProfileSkinList').textContent=names.length?names.join(' • '):'No unlocked rides yet.';
+          document.getElementById('publicProfileSkins').textContent=Number(p.skin_count||0).toLocaleString();
+          document.getElementById('publicProfileAttempts').textContent=Number(p.attempts||0).toLocaleString();
         }catch(e){
           document.getElementById('publicProfileName').textContent='PROFILE UNAVAILABLE';
-          document.getElementById('publicProfileSkinList').textContent='This rider has not synced a public profile yet.';
+          document.getElementById('publicProfileAttempts').textContent='—';
         }
       }
       function closeOtherRiderProfile(){
@@ -4536,12 +4542,15 @@ var NH_LEVEL_SPECS={
         renderProfileIdentity();
         renderProfileMedals();
         var lvl=playerLevelFromXp(totalXp),within=lvl>=MAX_PLAYER_LEVEL?0:totalXp%XP_PER_LEVEL;
+        var theoreticalLevel=Math.floor(totalXp/XP_PER_LEVEL);
         var stars=playerStarCount(lvl),title=playerTitleForLevel(lvl);
-        if(domProfileLevel)domProfileLevel.textContent='LEVEL '+lvl+' / '+MAX_PLAYER_LEVEL+(stars?'  '+'★'.repeat(stars):'');
-        if(domProfileXpText)domProfileXpText.textContent=lvl>=MAX_PLAYER_LEVEL?'MAX LEVEL • '+totalXp.toLocaleString()+' XP':' '+within+' / '+XP_PER_LEVEL+' XP TO NEXT LEVEL';
+        if(domProfileLevel)domProfileLevel.textContent='LEVEL '+lvl+(theoreticalLevel>MAX_PLAYER_LEVEL?' ('+theoreticalLevel+')':'')+' / '+MAX_PLAYER_LEVEL+(stars?'  '+'★'.repeat(stars):'');
+        if(domProfileXpText)domProfileXpText.textContent=lvl>=MAX_PLAYER_LEVEL?'MAX • '+totalXp.toLocaleString()+' XP'+(theoreticalLevel>MAX_PLAYER_LEVEL?' • LEVEL '+theoreticalLevel:''):' '+within+' / '+XP_PER_LEVEL+' XP';
         if(domProfileXpFill)domProfileXpFill.style.width=(lvl>=MAX_PLAYER_LEVEL?100:(within/XP_PER_LEVEL*100))+'%';
         if(domProfileCoins)domProfileCoins.textContent=Math.floor(coins).toLocaleString();
         if(domProfileTotalXp)domProfileTotalXp.textContent=totalXp.toLocaleString();
+        var skinCountEl=document.getElementById('profileSkinCount');if(skinCountEl)skinCountEl.textContent=String(unlockedSkins.length);
+        var attemptsEl=document.getElementById('profileAttempts');if(attemptsEl)attemptsEl.textContent=totalAttempts.toLocaleString();
         var titleLine=document.getElementById('profileTitleLine');if(titleLine)titleLine.textContent=title.toUpperCase();
         if(domXpRoad){domXpRoad.innerHTML='';for(var n=0;n<=MAX_PLAYER_LEVEL;n++){var node=document.createElement('div');node.className='xp-node'+(lvl>=n?' done':'')+(n%20===0&&n>0?' reward':'');node.textContent='LVL '+n+(n>0&&n%20===0?' ★':'');if(n===20)node.title='1 star';if(n===40)node.title='2 stars';if(n===60)node.title='3 stars';if(n===80)node.title='4 stars';if(n===100)node.title='5 stars • The 100 title and Black Hole skin';domXpRoad.appendChild(node);}}
       }
@@ -5373,7 +5382,15 @@ var NH_LEVEL_SPECS={
         }
 
         active=!!startNow;
-        if(active)gameStartedOnce=true;
+        if(active){
+          gameStartedOnce=true;
+          if(!useCp){
+            totalAttempts++;
+            try{localStorage.setItem(ATTEMPTS_KEY,String(totalAttempts));}catch(_){}
+            renderProfile();
+            syncPublicProgress();
+          }
+        }
         if(!useCp)domTimerVal.textContent='00:00.00';
         domResultStats.style.display='none';
         if(domRespawnCheckpointBtn)domRespawnCheckpointBtn.style.display='none';

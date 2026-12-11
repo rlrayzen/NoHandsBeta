@@ -1250,6 +1250,26 @@
   @keyframes mpIn{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
   @keyframes mpOut{to{opacity:0;transform:translate(-50%,-62%) scale(1.06)}}
   @keyframes mpFlash{from{opacity:1}to{opacity:0}}
+
+  /* 100-level progression and clickable public rider profiles */
+  .profile-title-line{margin-top:5px;color:#e2c18f;font:900 10px "Courier New",monospace;letter-spacing:1.2px;text-transform:uppercase}
+  .level-stars{color:#f3d28b;letter-spacing:2px;text-shadow:0 0 9px rgba(243,210,139,.35);white-space:nowrap}
+  .lb-row{cursor:pointer}
+  .lb-row:hover{background:rgba(226,160,82,.12);outline:1px solid rgba(226,160,82,.35)}
+  .lb-name .lb-stars{color:#f3d28b;letter-spacing:1px;margin-left:5px}
+  .lb-name .lb-title-mini{display:block;color:#c5b18f;font-size:9px;margin-top:3px;letter-spacing:.5px}
+  #lbPublicProfile{display:none;text-align:left;margin-top:10px}
+  #lbPublicProfile .public-profile-card{padding:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.055);border-radius:4px}
+  #lbPublicProfile .public-profile-name{font:900 21px "Arial Black","Courier New",monospace;color:#f2eee5}
+  #lbPublicProfile .public-profile-handle{font:10px "Courier New",monospace;color:#b9bbb3;margin-top:4px}
+  #lbPublicProfile .public-profile-level{font:900 15px "Courier New",monospace;color:#e5ad70;margin-top:12px}
+  #lbPublicProfile .public-profile-title{font:900 10px "Courier New",monospace;color:#d9c49b;margin-top:6px;letter-spacing:1px}
+  #lbPublicProfile .public-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+  #lbPublicProfile .public-profile-stats div{padding:10px 5px;text-align:center;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1)}
+  #lbPublicProfile .public-profile-stats strong{display:block;color:#fff;font-size:15px}
+  #lbPublicProfile .public-profile-stats span{display:block;color:#aaa;font:8px "Courier New",monospace;margin-top:4px;letter-spacing:1px}
+  .xp-road{grid-template-columns:repeat(5,minmax(0,1fr))}
+
 </style>
 </head>
 <body>
@@ -1391,7 +1411,8 @@
           <div class="profile-identity">
             <div class="profile-name" id="profileName">Ascent Rider</div>
             <div class="profile-handle" id="profileHandle">@the_ascent_runner</div>
-            <div class="profile-level" id="profileLevel">LEVEL 1</div>
+            <div class="profile-level" id="profileLevel">LEVEL 0</div>
+            <div class="profile-title-line" id="profileTitleLine">ROOKIE</div>
           </div>
           <button id="editProfileBtn" class="profile-edit-btn" type="button">EDIT</button>
         </div>
@@ -1412,7 +1433,7 @@
         <div class="xp-track"><div class="xp-fill" id="profileXpFill"></div></div>
         <div class="profile-status-line"><span>✧ FIELD STATUS</span><strong>CLIMB. IMPROVE. REPEAT.</strong></div>
       </div>
-      <div class="profile-section-title">RANK ROAD • BLACK HOLE AT LVL 10</div>
+      <div class="profile-section-title">LEVEL ROAD • REWARDS THROUGH LEVEL 100</div>
       <div class="xp-road" id="xpRoad"></div>
       <div class="profile-section-title">MEDALS • BEST PER MAP &amp; MODE</div>
       <div class="medal-summary" id="profileMedals"></div>
@@ -1431,7 +1452,7 @@
         </div>
         <div class="acct-msg" id="acctMsg" role="status"></div>
       </div>
-      <div class="profile-actions"><button id="maxXpBtn" type="button">MAX XP (TEST)</button><button id="backFromProfileBtn" type="button">BACK</button></div>
+      <div class="profile-actions"><button id="maxXpBtn" type="button">MAX LEVEL (TEST)</button><button id="backFromProfileBtn" type="button">BACK</button></div>
     </div>
 
     <div id="leaderboardView">
@@ -1450,6 +1471,22 @@
       <div class="lb-map"><span id="lbMapName">—</span><span id="lbTotal"></span></div>
       <div class="lb-list" id="lbList"></div>
       <div class="lb-me" id="lbMe"></div>
+      <div id="lbPublicProfile" aria-live="polite">
+        <button id="lbPublicBackBtn" class="garage-btn" type="button">← BACK TO LEADERBOARD</button>
+        <div class="public-profile-card">
+          <div class="public-profile-name" id="publicProfileName">Rider</div>
+          <div class="public-profile-handle" id="publicProfileHandle">@rider</div>
+          <div class="public-profile-level" id="publicProfileLevel">LEVEL 0</div>
+          <div class="public-profile-title" id="publicProfileTitle">NO TITLE</div>
+          <div class="public-profile-stats">
+            <div><strong id="publicProfileXp">0</strong><span>TOTAL XP</span></div>
+            <div><strong id="publicProfileCoins">0</strong><span>COINS</span></div>
+            <div><strong id="publicProfileSkins">0</strong><span>SKINS</span></div>
+          </div>
+          <div class="profile-section-title">UNLOCKED RIDES</div>
+          <div id="publicProfileSkinList" class="profile-pb-row">Loading…</div>
+        </div>
+      </div>
       <div class="profile-actions"><button id="lbRefreshBtn" type="button">REFRESH</button><button id="lbBackBtn" type="button">BACK</button></div>
     </div>
 
@@ -4006,23 +4043,68 @@ var NH_LEVEL_SPECS={
       }catch(_){}
 
       var XP_KEY='no_hands_ascent_xp_v1';
-      var MAX_PLAYER_LEVEL=10;
+      var MAX_PLAYER_LEVEL=100;
       var XP_PER_LEVEL=300;
+      var MAX_PLAYER_XP=MAX_PLAYER_LEVEL*XP_PER_LEVEL;
       var BLACK_HOLE_SKIN_ID='mythic_black_hole';
       var totalXp=0;
       try{totalXp=Math.max(0,parseInt(localStorage.getItem(XP_KEY),10)||0);}catch(_){}
-      totalXp=Math.min((MAX_PLAYER_LEVEL-1)*XP_PER_LEVEL,totalXp);
+      totalXp=Math.min(MAX_PLAYER_XP,totalXp);
       try{localStorage.setItem(XP_KEY,String(totalXp));}catch(_){}
-      unlockBlackHoleReward();
-      function playerLevelFromXp(xp){return Math.min(MAX_PLAYER_LEVEL,Math.floor(xp/XP_PER_LEVEL)+1);}
+      var LEVEL_REWARD_KEY='no_hands_ascent_level_rewards_v2';
+      var claimedLevelRewards={};
+      try{claimedLevelRewards=JSON.parse(localStorage.getItem(LEVEL_REWARD_KEY)||'{}')||{};}catch(_){}
+      var LEVEL_REWARDS=[
+        {level:5,coins:250,title:'Trail Rookie'},
+        {level:10,coins:400,title:'Ridge Runner'},
+        {level:15,coins:500},
+        {level:20,coins:700,skin:'astral_nova'},
+        {level:25,coins:800},
+        {level:30,coins:1000,title:'Trailblazer'},
+        {level:35,coins:1100},
+        {level:40,coins:1300,skin:'prismatic_sovereign'},
+        {level:45,coins:1400},
+        {level:50,coins:1700,title:'Apex Rider'},
+        {level:55,coins:1800},
+        {level:60,coins:2100,skin:'abyssal_phoenix'},
+        {level:65,coins:2200},
+        {level:70,coins:2500,title:'Mythic Chaser'},
+        {level:75,coins:2600},
+        {level:80,coins:3000,skin:'mythic_galaxy_collapse'},
+        {level:85,coins:3200},
+        {level:90,coins:3500,title:'Alpine Legend'},
+        {level:95,coins:3800},
+        {level:100,coins:5000,skin:BLACK_HOLE_SKIN_ID,title:'The 100'}
+      ];
+      function playerLevelFromXp(xp){return Math.min(MAX_PLAYER_LEVEL,Math.floor(Math.max(0,Number(xp)||0)/XP_PER_LEVEL));}
       function xpForNextLevel(level){return level>=MAX_PLAYER_LEVEL?0:XP_PER_LEVEL;}
+      function playerTitleForLevel(level){
+        var title='Rookie';
+        LEVEL_REWARDS.forEach(function(r){if(r.title&&level>=r.level)title=r.title;});
+        return title;
+      }
+      function playerStarCount(level){return Math.floor(Math.max(0,level)/20);}
+      function applyLevelRewards(){
+        var lvl=playerLevelFromXp(totalXp),changed=false;
+        LEVEL_REWARDS.forEach(function(r){
+          var key=String(r.level);
+          if(lvl>=r.level&&!claimedLevelRewards[key]){
+            claimedLevelRewards[key]=true;changed=true;
+            if(r.coins)coins+=r.coins;
+            if(r.skin&&SKIN_BY_ID[r.skin]&&unlockedSkins.indexOf(r.skin)===-1)unlockedSkins.push(r.skin);
+          }
+        });
+        if(changed){
+          try{localStorage.setItem(LEVEL_REWARD_KEY,JSON.stringify(claimedLevelRewards));}catch(_){}
+          saveCoinsAndSkins();refreshCoinUI();
+        }
+      }
       function grantMaxXp(){
-        totalXp=(MAX_PLAYER_LEVEL-1)*XP_PER_LEVEL;
+        totalXp=MAX_PLAYER_XP;
         try{localStorage.setItem(XP_KEY,String(totalXp));}catch(_){}
-        unlockBlackHoleReward();
-        if(unlockedSkins.indexOf(BLACK_HOLE_SKIN_ID)===-1)unlockedSkins.push(BLACK_HOLE_SKIN_ID);
-        saveCoinsAndSkins();
-        renderProfile();renderSkinsShopGrid();showTestToast('MAX LEVEL REACHED • BLACK HOLE MYTHIC UNLOCKED');
+        applyLevelRewards();unlockBlackHoleReward();
+        renderProfile();renderSkinsShopGrid();showTestToast('LEVEL 100 • THE 100 TITLE • ALL LEVEL REWARDS');
+        syncPublicProgress();
       }
       function unlockBlackHoleReward(){
         if(playerLevelFromXp(totalXp)>=MAX_PLAYER_LEVEL){
@@ -4032,10 +4114,16 @@ var NH_LEVEL_SPECS={
       }
       function awardCompletionXp(){
         var gain=100+currentLevelId*50;
-        totalXp=Math.min((MAX_PLAYER_LEVEL-1)*XP_PER_LEVEL,totalXp+gain);
+        var oldLevel=playerLevelFromXp(totalXp);
+        totalXp=Math.min(MAX_PLAYER_XP,totalXp+gain);
         try{localStorage.setItem(XP_KEY,String(totalXp));}catch(_){}
-        unlockBlackHoleReward();renderProfile();return gain;
+        applyLevelRewards();unlockBlackHoleReward();renderProfile();
+        var newLevel=playerLevelFromXp(totalXp);
+        if(newLevel>oldLevel)showTestToast('LEVEL UP • LEVEL '+newLevel+(playerStarCount(newLevel)>playerStarCount(oldLevel)?' • ★ STAR EARNED':''));
+        syncPublicProgress();
+        return gain;
       }
+      applyLevelRewards();
       // ===== Online leaderboard (Supabase REST, account-code identity) =====
       var SB_URL='https://jypreanxufahnktimuwx.supabase.co';
       var SB_KEY='sb_publishable_7yFq7O-75Ss8wYVNb2vmBA_TRvnCvTL';
@@ -4198,12 +4286,29 @@ var NH_LEVEL_SPECS={
             var row=document.createElement('div');
             row.className='lb-row'+(r.me?' me':'')+(r.rank<=3?' r'+r.rank:'');
             var a=document.createElement('span');a.className='lb-rank';a.textContent='#'+r.rank;
-            var b=document.createElement('span');b.className='lb-name';b.textContent=r.name;if(r.owner){var ot=document.createElement('em');ot.className='owner-tag';ot.textContent='OWNER';b.appendChild(ot);}
+            var b=document.createElement('span');b.className='lb-name';b.textContent=r.name;
+            if(r.owner){var ot=document.createElement('em');ot.className='owner-tag';ot.textContent='OWNER';b.appendChild(ot);}
             var sm=document.createElement('small');sm.textContent='@'+r.username;b.appendChild(sm);
+            var star=document.createElement('span');star.className='lb-stars';star.dataset.username=r.username;star.textContent='';b.appendChild(star);
+            var titleTag=document.createElement('span');titleTag.className='lb-title-mini';titleTag.dataset.titleUsername=r.username;b.appendChild(titleTag);
             var c=document.createElement('span');c.className='lb-time';var rm=getMedalForTime(lbLevel,lbMode,Number(r.time));c.innerHTML=(rm?medalIcon(rm.key,18):'')+'<span>'+fmtTime(Number(r.time))+'</span>';
             row.appendChild(a);row.appendChild(b);row.appendChild(c);
+            row.setAttribute('role','button');row.setAttribute('tabindex','0');row.setAttribute('aria-label','View '+r.name+' profile');
+            row.addEventListener('click',function(){openOtherRiderProfile(r.username);});
+            row.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openOtherRiderProfile(r.username);}});
             domLbList.appendChild(row);
           });
+          // One batched public-profile lookup decorates leaderboard names with their level stars.
+          try{
+            var usernames=rows.map(function(x){return x.username;}).filter(Boolean);
+            var publicRows=await sbRpc('get_public_profiles',{p_usernames:usernames});
+            (publicRows||[]).forEach(function(pp){
+              var starEl=domLbList.querySelector('[data-username="'+String(pp.username).replace(/["\\]/g,'')+'"]');
+              if(starEl&&Number(pp.star_count)>0)starEl.textContent=' '+'★'.repeat(Math.min(5,Number(pp.star_count)));
+              var titleEl=domLbList.querySelector('[data-title-username="'+String(pp.username).replace(/["\\]/g,'')+'"]');
+              if(titleEl)titleEl.textContent=pp.title||'';
+            });
+          }catch(_){}
         }
         if(domLbMe){
           if(data&&data.me)domLbMe.textContent='YOUR RANK: #'+data.me.rank+' • '+fmtTime(Number(data.me.time));
@@ -4215,9 +4320,9 @@ var NH_LEVEL_SPECS={
         domLeaderboardView.style.display='block';
         lbLevel=currentLevelId||1;lbMode=gameMode==='easy'?'easy':'normal';
         lbLoad();
-        lbEnsureProfile().then(function(){}).catch(function(){});
+        lbEnsureProfile().then(function(){syncPublicProgress();}).catch(function(){});
       }
-      function closeLeaderboard(){domLeaderboardView.style.display='none';domMenuHomeView.style.display='block';}
+      function closeLeaderboard(){closeOtherRiderProfile();domLeaderboardView.style.display='none';domMenuHomeView.style.display='block';}
       (function(){
         var ob=document.getElementById('openLeaderboardBtn');if(ob)ob.addEventListener('click',openLeaderboard);
         var bb=document.getElementById('lbBackBtn');if(bb)bb.addEventListener('click',closeLeaderboard);
@@ -4261,10 +4366,64 @@ var NH_LEVEL_SPECS={
         return (t||'NH').toUpperCase();
       }
       function renderProfileIdentity(){
-        if(domProfileName){domProfileName.textContent=profile.displayName;if(profile.owner){var _ot=document.createElement('em');_ot.className='owner-tag';_ot.textContent='OWNER';domProfileName.appendChild(_ot);}}
+        if(domProfileName){
+          domProfileName.textContent=profile.displayName;
+          var _stars=playerStarCount(playerLevelFromXp(totalXp));
+          if(_stars){var _st=document.createElement('span');_st.className='level-stars';_st.textContent=' '+'★'.repeat(_stars);domProfileName.appendChild(_st);}
+          if(profile.owner){var _ot=document.createElement('em');_ot.className='owner-tag';_ot.textContent='OWNER';domProfileName.appendChild(_ot);}
+        }
         if(domProfileHandle)domProfileHandle.textContent='@'+profile.username;
         if(domProfileAvatar)domProfileAvatar.textContent=profileInitials(profile.displayName);
       }
+      function syncPublicProgress(){
+        if(typeof sbRpc!=='function'||!playerKey||!profile||!profile.username)return Promise.resolve(false);
+        var lv=playerLevelFromXp(totalXp);
+        return sbRpc('save_public_progress',{
+          p_key:playerKey,p_username:profile.username,p_display_name:profile.displayName,
+          p_level:lv,p_xp:totalXp,p_coins:Math.floor(coins),
+          p_title:playerTitleForLevel(lv),p_skins:unlockedSkins.slice(0,100)
+        }).then(function(){return true;}).catch(function(){return false;});
+      }
+      async function openOtherRiderProfile(username){
+        if(!username)return;
+        var lb=document.getElementById('leaderboardView'),pane=document.getElementById('lbPublicProfile');
+        var list=document.getElementById('lbList'),me=document.getElementById('lbMe');
+        if(!pane)return;
+        if(list)list.style.display='none';if(me)me.style.display='none';
+        document.getElementById('lbLevelTabs').style.display='none';
+        document.getElementById('lbModeTabs').style.display='none';
+        document.querySelector('.lb-map').style.display='none';
+        pane.style.display='block';
+        document.getElementById('publicProfileName').textContent='LOADING RIDER…';
+        document.getElementById('publicProfileHandle').textContent='@'+username;
+        document.getElementById('publicProfileSkinList').textContent='Loading profile…';
+        try{
+          var p=await sbRpc('get_public_profile',{p_username:username});
+          if(!p||!p.exists)throw new Error('not found');
+          document.getElementById('publicProfileName').textContent=p.display_name||username;
+          document.getElementById('publicProfileHandle').textContent='@'+(p.username||username);
+          document.getElementById('publicProfileLevel').textContent='LEVEL '+Number(p.level||0)+' / 100'+(Number(p.star_count)>0?'  '+'★'.repeat(Math.min(5,Number(p.star_count))):'');
+          document.getElementById('publicProfileTitle').textContent=String(p.title||'Rookie').toUpperCase();
+          document.getElementById('publicProfileXp').textContent=Number(p.total_xp||0).toLocaleString();
+          document.getElementById('publicProfileCoins').textContent=Number(p.coins||0).toLocaleString();
+          var ids=Array.isArray(p.skins)?p.skins:[];
+          document.getElementById('publicProfileSkins').textContent=String(ids.length);
+          var names=ids.map(function(id){return SKIN_BY_ID[id]?SKIN_BY_ID[id].name:null;}).filter(Boolean);
+          document.getElementById('publicProfileSkinList').textContent=names.length?names.join(' • '):'No unlocked rides yet.';
+        }catch(e){
+          document.getElementById('publicProfileName').textContent='PROFILE UNAVAILABLE';
+          document.getElementById('publicProfileSkinList').textContent='This rider has not synced a public profile yet.';
+        }
+      }
+      function closeOtherRiderProfile(){
+        var pane=document.getElementById('lbPublicProfile');if(pane)pane.style.display='none';
+        var list=document.getElementById('lbList'),me=document.getElementById('lbMe');
+        if(list)list.style.display='';if(me)me.style.display='';
+        document.getElementById('lbLevelTabs').style.display='';
+        document.getElementById('lbModeTabs').style.display='';
+        document.querySelector('.lb-map').style.display='';
+      }
+      document.getElementById('lbPublicBackBtn').addEventListener('click',closeOtherRiderProfile);
       function openProfileEdit(){
         if(!domProfileEditForm)return;
         domProfileNameInput.value=profile.displayName;
@@ -4296,7 +4455,7 @@ var NH_LEVEL_SPECS={
           }
           profile.displayName=dn;profile.username=un;profile.auto=false;profile.owner=!!r.is_owner;lbProfileOk=true;
           saveProfileLocal();
-          closeProfileEdit();renderProfile();showTestToast('PROFILE UPDATED');
+          closeProfileEdit();renderProfile();syncPublicProgress();showTestToast('PROFILE UPDATED');
         }catch(err){
           domProfileEditError.style.color='';
           domProfileEditError.textContent='Can’t reach the server. Check your connection and try again.';
@@ -4376,15 +4535,17 @@ var NH_LEVEL_SPECS={
         if(!domProfileView)return;
         renderProfileIdentity();
         renderProfileMedals();
-        var lvl=playerLevelFromXp(totalXp),within=lvl>=MAX_PLAYER_LEVEL?XP_PER_LEVEL:totalXp%XP_PER_LEVEL;
-        if(domProfileLevel)domProfileLevel.textContent='LEVEL '+lvl+' / '+MAX_PLAYER_LEVEL;
-        if(domProfileXpText)domProfileXpText.textContent=lvl>=MAX_PLAYER_LEVEL?'MAX LEVEL • BLACK HOLE UNLOCKED':within+' / '+XP_PER_LEVEL+' XP TO NEXT LEVEL';
+        var lvl=playerLevelFromXp(totalXp),within=lvl>=MAX_PLAYER_LEVEL?0:totalXp%XP_PER_LEVEL;
+        var stars=playerStarCount(lvl),title=playerTitleForLevel(lvl);
+        if(domProfileLevel)domProfileLevel.textContent='LEVEL '+lvl+' / '+MAX_PLAYER_LEVEL+(stars?'  '+'★'.repeat(stars):'');
+        if(domProfileXpText)domProfileXpText.textContent=lvl>=MAX_PLAYER_LEVEL?'MAX LEVEL • '+totalXp.toLocaleString()+' XP':' '+within+' / '+XP_PER_LEVEL+' XP TO NEXT LEVEL';
         if(domProfileXpFill)domProfileXpFill.style.width=(lvl>=MAX_PLAYER_LEVEL?100:(within/XP_PER_LEVEL*100))+'%';
         if(domProfileCoins)domProfileCoins.textContent=Math.floor(coins).toLocaleString();
         if(domProfileTotalXp)domProfileTotalXp.textContent=totalXp.toLocaleString();
-        if(domXpRoad){domXpRoad.innerHTML='';for(var n=1;n<=MAX_PLAYER_LEVEL;n++){var node=document.createElement('div');node.className='xp-node'+(lvl>=n?' done':'')+(n===MAX_PLAYER_LEVEL?' reward':'');node.textContent='LVL '+n+(n===MAX_PLAYER_LEVEL?(lvl>=MAX_PLAYER_LEVEL?' ★✓':' ★'):'');if(n===MAX_PLAYER_LEVEL)node.title='Reward: Black Hole mythic skin';domXpRoad.appendChild(node);}}
+        var titleLine=document.getElementById('profileTitleLine');if(titleLine)titleLine.textContent=title.toUpperCase();
+        if(domXpRoad){domXpRoad.innerHTML='';for(var n=0;n<=MAX_PLAYER_LEVEL;n++){var node=document.createElement('div');node.className='xp-node'+(lvl>=n?' done':'')+(n%20===0&&n>0?' reward':'');node.textContent='LVL '+n+(n>0&&n%20===0?' ★':'');if(n===20)node.title='1 star';if(n===40)node.title='2 stars';if(n===60)node.title='3 stars';if(n===80)node.title='4 stars';if(n===100)node.title='5 stars • The 100 title and Black Hole skin';domXpRoad.appendChild(node);}}
       }
-      function openProfile(){var _lbv=document.getElementById('leaderboardView');if(_lbv)_lbv.style.display='none';domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();}
+      function openProfile(){var _lbv=document.getElementById('leaderboardView');if(_lbv)_lbv.style.display='none';domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();syncPublicProgress();}
       var domOpenProfileBtn=document.getElementById('openProfileBtn');
       if(domOpenProfileBtn)domOpenProfileBtn.addEventListener('click',openProfile);
       if(domBackFromProfileBtn)domBackFromProfileBtn.addEventListener('click',function(){closeProfileEdit();(function(){var a=document.getElementById('acctShow'),b=document.getElementById('acctImport'),m=document.getElementById('acctMsg');if(a)a.hidden=true;if(b)b.hidden=true;if(m)m.textContent='';})();domProfileView.style.display='none';domMenuHomeView.style.display='block';});

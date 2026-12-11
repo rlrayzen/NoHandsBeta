@@ -640,7 +640,7 @@
   .profile-level{font-size:30px;font-weight:950;color:#f5b03d;letter-spacing:1px}
   .xp-track{height:12px;background:#1e293b;border-radius:20px;overflow:hidden;margin:9px 0 5px;border:1px solid rgba(255,255,255,.12)}
   .xp-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#a78bfa);border-radius:20px}
-  .xp-road{display:block;margin:0}
+  .xp-road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}
   .xp-node{padding:9px 5px;border-radius:9px;text-align:center;background:#172333;border:1px solid #334155;font-size:10px;font-weight:800}
   .xp-node.done{border-color:#38bdf8;background:#123047;color:#bae6fd}
   .xp-node.reward{border-color:#a78bfa;color:#ddd6fe}
@@ -1187,7 +1187,7 @@
   .lb-tab{flex:1;padding:10px 4px;border-radius:3px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#eee;font:900 10px "Courier New",monospace;letter-spacing:.8px;cursor:pointer}
   .lb-tab.active{background:rgba(226,160,82,.2);border-color:#e2a052;color:#fff}
   .lb-map{font:10px "Courier New",monospace;color:#b9bbbd;letter-spacing:.6px;margin:2px 0 8px;display:flex;justify-content:space-between;gap:8px}
-  .lb-list{display:flex;flex-direction:column;gap:3px;min-height:0;max-height:none;overflow:hidden;padding-right:0}
+  .lb-list{display:flex;flex-direction:column;gap:4px;min-height:120px;max-height:min(46dvh,380px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
   .lb-row{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font:11px "Courier New",monospace}
   .lb-row.me{background:rgba(226,160,82,.2);border-color:rgba(226,160,82,.75)}
   .lb-rank{font-weight:900;color:#d9d9d7}
@@ -1332,41 +1332,6 @@
   @media(max-width:540px){#panel{padding:17px 13px!important}.level-select-section{padding:11px}.level-card{min-height:75px!important}.settings-group{padding:12px 0}.settings-choice-grid{gap:6px}.settings-choice-grid button{padding:10px 4px}.settings-choice-grid button small{font-size:7px}.settings-footer{align-items:flex-start;flex-direction:column}.settings-footer button{width:100%}}
   @media(prefers-reduced-motion:reduce){#profileView,#leaderboardView,#garageShopView,#settingsView{animation:none}}
 
-
-  /* Compact, non-scrolling menu layout and dedicated Brawl-style progression road */
-  #overlay{overflow:hidden!important;padding:clamp(6px,1.5vh,14px)!important}
-  #panel{max-height:calc(100dvh - 12px)!important;overflow:hidden!important;overscroll-behavior:none!important}
-  #panel #menuHomeView,#panel #settingsView,#panel #profileView,#panel #levelRoadView,#panel #leaderboardView,#panel #garageShopView{max-height:calc(100dvh - 145px);overflow:hidden!important}
-  #settingsView{display:none}
-  #levelRoadView{display:none;text-align:left;color:#f4efe4;font-family:"Courier New",monospace;width:100%}
-  .level-road-entry{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;margin:10px 0;border:1px solid rgba(226,160,82,.42);border-radius:9px;background:linear-gradient(110deg,rgba(226,160,82,.13),rgba(255,255,255,.035));color:#f4eee2;text-align:left;cursor:pointer}
-  .level-road-entry b,.level-road-entry small{display:block}.level-road-entry b{font-size:11px;letter-spacing:1.5px;color:#f0c18c}.level-road-entry small{font-size:9px;color:#a9aaa2;margin-top:5px}.level-road-entry strong{font-size:9px;color:#e5b47e;white-space:nowrap}
-  .road-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 2px 14px;border-bottom:1px solid #ffffff20}.road-head small{color:#c6a57b;font-size:9px;letter-spacing:2px}.road-head h2{margin:5px 0;font-size:clamp(21px,4vw,30px);letter-spacing:1px}.road-head p{margin:0;color:#aead9f;font-size:10px;line-height:1.5}.road-current{padding:9px 10px;border:1px solid #e2a05288;border-radius:8px;color:#f5c58d;font-size:10px;white-space:nowrap}
-  .road-map{height:clamp(190px,32vh,260px);position:relative;margin:15px 0 9px;border-radius:14px;background:radial-gradient(ellipse at 50% 50%,#28342b,#151c18 75%);border:1px solid #d6c6a522;overflow:hidden}
-  .road-ribbon{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.road-ribbon path{fill:none;stroke:#0a0e0b;stroke-width:35;stroke-linecap:round}.road-ribbon .road-center{stroke:#b7a17b;stroke-width:25;stroke-dasharray:3 2;opacity:.95}
-  .road-stop{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-50%);min-width:64px;text-align:center}.road-stop i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#29352d;border:3px solid #a69b83;color:#e8e0ce;font-style:normal;font-weight:900;font-size:10px;box-shadow:0 3px 10px #0009}.road-stop b{font-size:8px;color:#f4eee2;letter-spacing:.5px}.road-stop small{font-size:7px;color:#b8b6a9}.road-stop.reward i{width:41px;height:41px;background:#58472d;border-color:#e4b46e;color:#ffe1a8}.road-stop.apex i{width:48px;height:48px;background:#24202d;border-color:#c49be8;color:#f0d7ff;box-shadow:0 0 20px #b58add66}.road-stop.reached i{background:#61734d;border-color:#d4dfaa;color:#fff}.road-stop.current i{box-shadow:0 0 0 5px #f1c17d33,0 0 22px #f1c17d99}
-  .road-stop[data-road-level="1"]{left:5%;top:80%}.road-stop[data-road-level="20"]{left:24%;top:25%}.road-stop[data-road-level="40"]{left:44%;top:80%}.road-stop[data-road-level="60"]{left:64%;top:25%}.road-stop[data-road-level="80"]{left:84%;top:80%}.road-stop[data-road-level="100"]{left:96%;top:43%}
-  .road-progress{position:absolute;z-index:3;left:5%;top:63%;transform:translate(-50%,-50%);padding:4px 7px;border-radius:5px;background:#f0bd77;color:#1b1b16;font-size:8px;font-weight:900;box-shadow:0 3px 12px #0008;transition:left .35s ease,top .35s ease}
-  .road-legend{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#aaa99e;font-size:8px}.road-legend span{display:flex;align-items:center;gap:5px}.road-dot{width:8px;height:8px;border-radius:50%;background:#65754e}.road-dot.locked{background:#a69b83}
-  .road-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;color:#e9c08f;font-size:10px}
-  #garageShopView .skins-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  #garageShopView .skin-card{padding:7px!important;gap:5px!important;font-size:9px}
-  #garageShopView .skin-card button{min-height:28px;padding:5px!important;font-size:8px!important}
-  #garageShopView .crate-box{padding:9px!important}
-  #profileView .profile-hero{padding:10px!important;margin-bottom:7px!important}
-  #profileView .profile-social-stats{margin:7px 0!important;gap:5px!important}
-  #profileView .profile-social-stats>div{min-height:48px;padding:6px 9px}
-  #profileView .profile-section-title{margin:7px 0 4px;font-size:9px}
-  #profileView .medal-summary{gap:5px!important}
-  #profileView .acct-box{padding:8px!important}
-  #profileView .profile-actions{margin-top:7px!important}
-  #leaderboardView .lb-row{padding:5px 7px;font-size:9px}
-  #leaderboardView .lb-list{gap:2px}.road-footer button{min-height:38px!important}
-  .keybind-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}.keybind-grid button{min-width:0;padding:8px 4px;border:1px solid #ffffff24;border-radius:7px;background:#ffffff09;color:#f4eee4;cursor:pointer}.keybind-grid button span{display:block;font:8px "Courier New",monospace;color:#aaa99e;margin-bottom:7px}.keybind-grid button b{display:grid;place-items:center;min-height:28px;border-radius:5px;background:#e2a05220;color:#f2c48e;font:bold 14px "Courier New",monospace}.keybind-grid button.listening{border-color:#e2a052;background:#e2a05222}.keybind-status{font:8px "Courier New",monospace;color:#a9aaa2;margin-top:7px}
-  .controls-settings .settings-group-head{margin-bottom:8px}.controls-settings{padding:10px 0!important}.controls-settings .settings-row{padding:8px 10px}.controls-settings .settings-group-head p{font-size:9px}
-  @media(max-width:600px){#garageShopView .skins-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#garageShopView .skin-card{padding:5px!important;font-size:8px}#panel{padding:13px 11px!important}#panel:before{padding-bottom:7px;margin-bottom:8px}.settings-heading{padding-bottom:8px;margin-bottom:6px}.settings-heading h1{font-size:27px!important}.settings-group{padding:8px 0!important}.settings-group-head{margin-bottom:7px!important}.settings-choice-grid button{min-height:49px;padding:6px 3px}.settings-choice-grid button small{display:none}.settings-row{padding:8px}.settings-footer{padding-top:8px}.settings-footer button{width:auto!important}.keybind-grid{gap:4px}.keybind-grid button span{font-size:7px}.road-map{height:190px}.road-stop{min-width:48px}.road-stop small{display:none}.road-stop b{font-size:7px}}
-  @media(max-height:700px){#garageShopView .skin-card{padding:4px!important;gap:3px!important}#garageShopView .skin-card *{line-height:1.15!important}#profileView .profile-hero{padding:7px!important}#panel{padding-top:12px!important;padding-bottom:12px!important}#panel:before{padding-bottom:6px;margin-bottom:7px}.level-select-section{padding:9px!important}.level-card{min-height:60px!important;padding:5px 3px!important}.menu-cta-row{margin-top:8px!important;gap:6px!important}.menu-cta-row button{min-height:37px!important}.settings-heading{padding-bottom:6px;margin-bottom:5px}.settings-group{padding:6px 0!important}.settings-group-head{margin-bottom:5px!important}.road-map{height:175px}}
-
 </style>
 </head>
 <body>
@@ -1409,7 +1374,7 @@
   <div class="rh-row p2-row"><span class="rh-lab">SLOPE</span><span class="p2-slope" id="p2Slope">FLAT</span><span class="p2-haz" id="p2Haz"></span></div>
   <div class="rh-row"><span class="rh-lab">EDGE</span><div class="rh-track rh-dtrack edge ok" id="rhEdge"><div class="rh-dfill" id="rhEdgeFill"></div><div class="rh-center"></div><div class="rh-dot" id="rhEdgeDot"></div></div><span class="rh-val ok" id="rhEdgeTxt">OK</span></div>
 </div>
-<button id="muteBtn" class="mute-btn" type="button" tabindex="-1" aria-label="Mute sound" title="Sound on - click or press M to mute"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="mw" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mx" d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+<button id="muteBtn" class="mute-btn" type="button" tabindex="-1" aria-label="Mute sound (M)" title="Sound on - click or press M to mute"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="mw" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mx" d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
 <div id="retryBanner" role="button" aria-live="assertive"><div class="rb-title" id="rbTitle">CRASHED</div><div class="rb-msg" id="rbMsg"></div><div class="rb-act" id="rbAct">Press <kbd>R</kbd> to retry</div><div class="rb-sub" id="rbSub"></div></div>
 <div id="speedHud" aria-label="Speed counter"><div class="sh-label">SPEED</div><div class="sh-val" id="speedHudVal">0.0</div></div>
 
@@ -1436,7 +1401,7 @@
 <div id="overlay">
   <div id="panel">
     <div class="panel-header-row">
-      <button id="muteBtnMenu" class="mute-btn" type="button" tabindex="-1" aria-label="Mute sound" title="Sound on - click or press M to mute"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="mw" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mx" d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+      <button id="muteBtnMenu" class="mute-btn" type="button" tabindex="-1" aria-label="Mute sound (M)" title="Sound on - click or press M to mute"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="mw" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mx" d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
       <div class="panel-wallet"><span class="coin-orb"></span><span id="panelCoinCount">0</span> Coins</div>
     </div>
 
@@ -1519,17 +1484,6 @@
           <button type="button" data-performance="high"><strong>HIGH</strong><small>Sharper visuals</small></button>
         </div>
       </section>
-      <section class="settings-group controls-settings" aria-labelledby="settingsControlsTitle">
-        <div class="settings-group-head"><span class="settings-icon">⌘</span><div><h2 id="settingsControlsTitle">CONTROLS</h2><p>Customize touch controls or remap your keyboard.</p></div></div>
-        <div class="settings-row mobile-control-row"><div><strong>Mobile button layout</strong><small>Move and resize the on-screen controls</small></div><button id="settingsMobileControlsBtn" class="setting-toggle" type="button">CHANGE</button></div>
-        <div class="keybind-grid" id="keybindGrid">
-          <button type="button" data-bind="leanLeft"><span>LEAN LEFT</span><b id="bindLabelLeanLeft">A</b></button>
-          <button type="button" data-bind="leanRight"><span>LEAN RIGHT</span><b id="bindLabelLeanRight">D</b></button>
-          <button type="button" data-bind="pedalLeft"><span>PEDAL LEFT</span><b id="bindLabelPedalLeft">K</b></button>
-          <button type="button" data-bind="pedalRight"><span>PEDAL RIGHT</span><b id="bindLabelPedalRight">L</b></button>
-        </div>
-        <div id="keybindStatus" class="keybind-status">Select a key to change its binding.</div>
-      </section>
       <section class="settings-group" aria-labelledby="settingsWorldTitle">
         <div class="settings-group-head"><span class="settings-icon">☼</span><div><h2 id="settingsWorldTitle">WORLD LIGHTING</h2><p>Set the atmosphere for your climb.</p></div></div>
         <div class="settings-choice-grid world-choices" id="worldChoices" role="group" aria-label="World lighting">
@@ -1573,7 +1527,8 @@
         <div class="xp-track"><div class="xp-fill" id="profileXpFill"></div></div>
         
       </div>
-      <button id="openLevelRoadBtn" class="level-road-entry" type="button"><span><b>LEVEL ROAD</b><small>View your journey and milestone rewards</small></span><strong>OPEN ROAD →</strong></button>
+      <div class="profile-section-title">LEVEL ROAD</div>
+      <div class="xp-road" id="xpRoad"></div>
       <div class="profile-section-title">MEDALS</div>
       <div class="medal-summary" id="profileMedals"></div>
       <div class="profile-section-title">ACCOUNT CODE • USE THE SAME PLAYER ON ANOTHER DEVICE</div>
@@ -1592,22 +1547,6 @@
         <div class="acct-msg" id="acctMsg" role="status"></div>
       </div>
       <div class="profile-actions"><button id="maxXpBtn" type="button">MAX LEVEL (TEST)</button><button id="backFromProfileBtn" type="button">BACK</button></div>
-    </div>
-
-    <div id="levelRoadView" aria-label="Level progression road">
-      <div class="road-head"><div><small>PROGRESSION MAP</small><h2>THE LEVEL ROAD</h2><p>Reach milestones to earn stars and exclusive rewards.</p></div><div class="road-current" id="roadCurrentLevel">LEVEL 1</div></div>
-      <div class="road-map" id="xpRoad">
-        <svg class="road-ribbon" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"><path d="M24 175 C85 175 75 55 145 55 S205 175 265 175 S325 55 385 55 S445 175 505 175 S555 95 578 95"/><path class="road-center" d="M24 175 C85 175 75 55 145 55 S205 175 265 175 S325 55 385 55 S445 175 505 175 S555 95 578 95"/></svg>
-        <div class="road-stop" data-road-level="1"><i>01</i><b>START</b><small>Rookie</small></div>
-        <div class="road-stop reward" data-road-level="20"><i>20</i><b>★ STAR I</b><small>First star</small></div>
-        <div class="road-stop reward" data-road-level="40"><i>40</i><b>★ STAR II</b><small>Rising rider</small></div>
-        <div class="road-stop reward" data-road-level="60"><i>60</i><b>★ STAR III</b><small>Elite rider</small></div>
-        <div class="road-stop reward" data-road-level="80"><i>80</i><b>★ STAR IV</b><small>Master rider</small></div>
-        <div class="road-stop apex" data-road-level="100"><i>100</i><b>★ STAR V</b><small>Black Hole skin</small></div>
-        <div class="road-progress" id="roadProgressMarker">YOU</div>
-      </div>
-      <div class="road-legend"><span><i class="road-dot complete"></i> Reached</span><span><i class="road-dot locked"></i> Ahead</span><span>XP keeps counting beyond level 100.</span></div>
-      <div class="road-footer"><span id="roadProgressText">0 / 100 levels</span><button id="backFromRoadBtn" class="garage-btn" type="button">← BACK TO PROFILE</button></div>
     </div>
 
     <div id="leaderboardView">
@@ -1804,7 +1743,7 @@
         var b=document.getElementById(id);if(!b)return;
         b.classList.toggle('muted',muted);
         b.setAttribute('aria-pressed',muted?'true':'false');
-        b.title=muted?'Sound is off':'Sound is on';
+        b.title=muted?'Sound off - click or press M to unmute':'Sound on - click or press M to mute';
         if(id==='settingsSoundBtn')b.textContent=muted?'SOUND OFF':'SOUND ON';
       });
     }
@@ -1821,6 +1760,10 @@
       var b=document.getElementById(id);if(!b)return;
       b.addEventListener('click',function(e){e.preventDefault();toggle();b.blur();});
     });
+    window.addEventListener('keydown',function(e){
+      var tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
+      if((e.key==='m'||e.key==='M')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){toggle();}
+    },true);
     var PENT=[1,1.1225,1.2599,1.4983,1.6818,2];
     return {
       unlock:unlock,toggle:toggle,setMuted:setMuted,isMuted:function(){return muted;},
@@ -1991,7 +1934,6 @@
       var domGarageShopView=document.getElementById('garageShopView');
       var domProfileView=document.getElementById('profileView');
       var domSettingsView=document.getElementById('settingsView');
-      var domLevelRoadView=document.getElementById('levelRoadView');
       var domProfileLevel=document.getElementById('profileLevel');
       var domProfileXpText=document.getElementById('profileXpText');
       var domProfileXpFill=document.getElementById('profileXpFill');
@@ -2151,7 +2093,7 @@
         document.querySelectorAll('#worldChoices [data-world]').forEach(function(b){var on=b.getAttribute('data-world')===ascentSettings.world;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
       }
       function openSettings(){
-        if(domMenuHomeView)domMenuHomeView.style.display='none';if(domGarageShopView)domGarageShopView.style.display='none';if(domProfileView)domProfileView.style.display='none';if(domLevelRoadView)domLevelRoadView.style.display='none';if(domLeaderboardView)domLeaderboardView.style.display='none';
+        if(domMenuHomeView)domMenuHomeView.style.display='none';if(domGarageShopView)domGarageShopView.style.display='none';if(domProfileView)domProfileView.style.display='none';if(domLeaderboardView)domLeaderboardView.style.display='none';
         if(domSettingsView)domSettingsView.style.display='block';if(domPanel)domPanel.classList.remove('shop-open');
         applyPerformanceSetting();applyWorldSetting();syncSettingsSoundButton();
       }
@@ -2159,16 +2101,6 @@
       var openSettingsBtn=document.getElementById('openSettingsBtn');if(openSettingsBtn)openSettingsBtn.addEventListener('click',openSettings);
       var backSettingsBtn=document.getElementById('backFromSettingsBtn');if(backSettingsBtn)backSettingsBtn.addEventListener('click',function(){if(domSettingsView)domSettingsView.style.display='none';if(domMenuHomeView)domMenuHomeView.style.display='block';});
       var soundSettingBtn=document.getElementById('settingsSoundBtn');if(soundSettingBtn)soundSettingBtn.addEventListener('click',function(){NHAudio.setMuted(!NHAudio.isMuted());syncSettingsSoundButton();});
-      // Remappable PC controls; touch controls remain independently editable.
-      var KEYMAP_KEY='no_hands_ascent_keymap_v1';
-      var keyMap={leanLeft:'a',leanRight:'d',pedalLeft:'k',pedalRight:'l'};
-      try{var savedKeys=JSON.parse(localStorage.getItem(KEYMAP_KEY)||'{}');Object.keys(keyMap).forEach(function(k){if(savedKeys[k]&&/^[a-z0-9]$/.test(savedKeys[k]))keyMap[k]=savedKeys[k];});}catch(_){}
-      var waitingForBind=null;
-      function saveKeyMap(){try{localStorage.setItem(KEYMAP_KEY,JSON.stringify(keyMap));}catch(_){}syncKeybindLabels();}
-      function syncKeybindLabels(){var ids={leanLeft:'bindLabelLeanLeft',leanRight:'bindLabelLeanRight',pedalLeft:'bindLabelPedalLeft',pedalRight:'bindLabelPedalRight'};Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);if(el)el.textContent=keyMap[k].toUpperCase();});var touchIds={leanLeft:'btnLeanLeft',leanRight:'btnLeanRight',pedalLeft:'btnPedalLeft',pedalRight:'btnPedalRight'};Object.keys(touchIds).forEach(function(k){var el=document.getElementById(touchIds[k]);if(el){var sp=el.querySelector('span');if(sp)sp.textContent=keyMap[k].toUpperCase();}});}
-      document.querySelectorAll('#keybindGrid [data-bind]').forEach(function(b){b.addEventListener('click',function(){waitingForBind=b.getAttribute('data-bind');document.querySelectorAll('#keybindGrid button').forEach(function(x){x.classList.toggle('listening',x===b);});var st=document.getElementById('keybindStatus');if(st)st.textContent='Press any letter or number key… (Esc cancels)';});});
-      var mobileSettingsBtn=document.getElementById('settingsMobileControlsBtn');if(mobileSettingsBtn)mobileSettingsBtn.addEventListener('click',function(){var c=document.getElementById('customizeControlsBtn');if(c)c.click();});
-      syncKeybindLabels();
       document.querySelectorAll('#performanceChoices [data-performance]').forEach(function(b){b.addEventListener('click',function(){ascentSettings.performance=b.getAttribute('data-performance');saveAscentSettings();applyPerformanceSetting();});});
       document.querySelectorAll('#worldChoices [data-world]').forEach(function(b){b.addEventListener('click',function(){ascentSettings.world=b.getAttribute('data-world');saveAscentSettings();applyWorldSetting();});});
       applyPerformanceSetting();applyWorldSetting();
@@ -4137,7 +4069,7 @@ var NH_LEVEL_SPECS={
       }
 
       function setGarageShopVisible(showShop){
-        if(domProfileView)domProfileView.style.display='none';if(domLevelRoadView)domLevelRoadView.style.display='none';if(domSettingsView)domSettingsView.style.display='none';
+        if(domProfileView)domProfileView.style.display='none';if(domSettingsView)domSettingsView.style.display='none';
         var _lbv=document.getElementById('leaderboardView');if(_lbv)_lbv.style.display='none';
         if(showShop&&((active&&!fallen)||crashing))return;
         var open=!!showShop;
@@ -4764,11 +4696,9 @@ var NH_LEVEL_SPECS={
         var skinCountEl=document.getElementById('profileSkinCount');if(skinCountEl)skinCountEl.textContent=String(unlockedSkins.length);
         var attemptsEl=document.getElementById('profileAttempts');if(attemptsEl)attemptsEl.textContent=totalAttempts.toLocaleString();
         var titleLine=document.getElementById('profileTitleLine');if(titleLine)titleLine.textContent=title.toUpperCase();
-        if(domXpRoad){var stops=domXpRoad.querySelectorAll('.road-stop');stops.forEach(function(node){var n=Number(node.getAttribute('data-road-level'));node.classList.toggle('reached',lvl>=n);node.classList.toggle('current',lvl===n);});var marker=document.getElementById('roadProgressMarker');var pct=Math.max(0,Math.min(1,(lvl-1)/99));if(marker){marker.style.left=(5+pct*91)+'%';marker.style.top=(80-(pct*37))+'%';}var cur=document.getElementById('roadCurrentLevel');if(cur)cur.textContent='LEVEL '+lvl;var txt=document.getElementById('roadProgressText');if(txt)txt.textContent=lvl+' / 100 levels'+(theoreticalLevel>100?' • XP LEVEL '+theoreticalLevel:'');}
+        if(domXpRoad){domXpRoad.innerHTML='';for(var n=0;n<=MAX_PLAYER_LEVEL;n++){var node=document.createElement('div');node.className='xp-node'+(lvl>=n?' done':'')+(n%20===0&&n>0?' reward':'');node.textContent='LVL '+n+(n>0&&n%20===0?' ★':'');if(n===20)node.title='1 star';if(n===40)node.title='2 stars';if(n===60)node.title='3 stars';if(n===80)node.title='4 stars';if(n===100)node.title='5 stars • The 100 title and Black Hole skin';domXpRoad.appendChild(node);}}
       }
       function openProfile(){var _lbv=document.getElementById('leaderboardView');if(_lbv)_lbv.style.display='none';if(domSettingsView)domSettingsView.style.display='none';domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();syncPublicProgress();}
-      var openRoadBtn=document.getElementById('openLevelRoadBtn');if(openRoadBtn)openRoadBtn.addEventListener('click',function(){if(domProfileView)domProfileView.style.display='none';if(domLevelRoadView)domLevelRoadView.style.display='block';renderProfile();});
-      var backRoadBtn=document.getElementById('backFromRoadBtn');if(backRoadBtn)backRoadBtn.addEventListener('click',function(){if(domLevelRoadView)domLevelRoadView.style.display='none';if(domProfileView)domProfileView.style.display='block';});
       var domOpenProfileBtn=document.getElementById('openProfileBtn');
       if(domOpenProfileBtn)domOpenProfileBtn.addEventListener('click',openProfile);
       if(domBackFromProfileBtn)domBackFromProfileBtn.addEventListener('click',function(){closeProfileEdit();(function(){var a=document.getElementById('acctShow'),b=document.getElementById('acctImport'),m=document.getElementById('acctMsg');if(a)a.hidden=true;if(b)b.hidden=true;if(m)m.textContent='';})();domProfileView.style.display='none';domMenuHomeView.style.display='block';});
@@ -5641,14 +5571,9 @@ var NH_LEVEL_SPECS={
 
       window.addEventListener('keydown',function(e){
         var tg=e.target;
-        if(waitingForBind){if(e.key==='Escape'){waitingForBind=null;document.querySelectorAll('#keybindGrid button').forEach(function(x){x.classList.remove('listening');});var st=document.getElementById('keybindStatus');if(st)st.textContent='Binding cancelled.';return;}if(/^[a-z0-9]$/i.test(e.key)){var taken=Object.keys(keyMap).some(function(k0){return k0!==waitingForBind&&keyMap[k0]===e.key.toLowerCase();});if(!taken){keyMap[waitingForBind]=e.key.toLowerCase();saveKeyMap();}var st2=document.getElementById('keybindStatus');if(st2)st2.textContent=taken?'That key is already assigned. Choose another.':'Controls saved on this device.';waitingForBind=null;document.querySelectorAll('#keybindGrid button').forEach(function(x){x.classList.remove('listening');});e.preventDefault();return;}}
         if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return; // typing in a field must never trigger game shortcuts
-        var k=e.key.toLowerCase();
-        if(k==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();clearHeldControls();if(active||failActive||crashing){reset(false);}else{if(domSettingsView)domSettingsView.style.display='none';if(domProfileView)domProfileView.style.display='none';if(domLevelRoadView)domLevelRoadView.style.display='none';if(domGarageShopView)domGarageShopView.style.display='none';var lb=document.getElementById('leaderboardView');if(lb)lb.style.display='none';if(domMenuHomeView)domMenuHomeView.style.display='block';if(domOverlay){domOverlay.style.display='grid';domOverlay.style.pointerEvents='auto';}if(domPanel)domPanel.classList.remove('shop-open');}return;}
         if(controlsPaused)return;
-        var actionKey=Object.keys(keyMap).find(function(name){return keyMap[name]===k;});
-        if(actionKey){if(actionKey==='pedalLeft'||actionKey==='pedalRight'){var side=actionKey==='pedalLeft'?'left':'right';if(failActive&&!e.repeat&&pedalRetryAllowed())instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);if(!e.repeat)registerStroke(side);keys[actionKey==='pedalLeft'?'k':'l']=true;}else{keys[actionKey==='leanLeft'?'a':'d']=true;}e.preventDefault();return;}
-
+        var k=e.key.toLowerCase();
 
         // Shift + H max XP test shortcut
         if(e.shiftKey&&!e.ctrlKey&&!e.metaKey&&k==='h'){e.preventDefault();e.stopPropagation();if(!e.repeat)grantMaxXp();return;}
@@ -5661,7 +5586,7 @@ var NH_LEVEL_SPECS={
           return;
         }
 
-        if(e.key===' ')e.preventDefault();
+        if(e.key==='k'||e.key==='K'||e.key==='l'||e.key==='L'||e.key===' ')e.preventDefault();
 
         // Shift + F summit finish test shortcut
         if(e.shiftKey&&!e.ctrlKey&&!e.metaKey&&k==='f'&&!e.repeat){
@@ -5685,6 +5610,7 @@ var NH_LEVEL_SPECS={
           if(k==='r'){instantRetry(false);return;}
           if(homeView&&pedalRetryAllowed()&&(k==='k'||k==='l'||k===' '||e.key==='Enter')){
             instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);
+            if(k==='k'||k==='l'){registerStroke(k==='k'?'left':'right');keys[k]=true;}
             return;
           }
         }
@@ -5694,9 +5620,10 @@ var NH_LEVEL_SPECS={
         }
         if(k==='r'&&!e.repeat){reset(true,false);return;}
         if(k==='c'&&!e.repeat&&gameMode==='easy'&&activeCheckpointIndex>0){reset(true,true);return;}
+        if(!e.repeat&&(k==='k'||k==='l'))registerStroke(k==='k'?'left':'right');
         keys[k]=true;
       });
-      window.addEventListener('keyup',function(e){var k=e.key.toLowerCase(),a=Object.keys(keyMap).find(function(n){return keyMap[n]===k;});if(a){keys[a==='leanLeft'?'a':a==='leanRight'?'d':a==='pedalLeft'?'k':'l']=false;}keys[k]=false;});
+      window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
       function clearHeldControls(){
         for(var k in keys)keys[k]=false;
         var btns=document.querySelectorAll('.touch-btn');

@@ -308,6 +308,149 @@
     right:4px;
     font-size:9px;
   }
+  /* Trackmania-style Map Medals (Bronze, Silver, Gold, Flashy Red Apex) */
+  .lvl-medal-slot{
+    margin-top:5px;
+    min-height:19px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .medal-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:2px 7px;
+    border-radius:999px;
+    font:900 8px "Courier New",monospace;
+    letter-spacing:0.65px;
+    text-transform:uppercase;
+    border:1px solid transparent;
+    position:relative;
+    overflow:hidden;
+  }
+  .medal-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    flex:0 0 auto;
+  }
+  .medal-none{
+    color:#78838a;
+    border-color:rgba(255,255,255,0.12);
+    background:rgba(0,0,0,0.22);
+  }
+  .medal-none .medal-dot{
+    background:transparent;
+    border:1px dashed #6a757d;
+  }
+  .medal-bronze{
+    color:#f3c69f;
+    border-color:rgba(205,127,50,0.68);
+    background:rgba(205,127,50,0.22);
+  }
+  .medal-bronze .medal-dot{
+    background:radial-gradient(circle at 35% 35%,#f6cfa8,#b86b28 75%,#6e3b0e);
+  }
+  .medal-silver{
+    color:#eef4f8;
+    border-color:rgba(203,213,225,0.75);
+    background:rgba(148,163,184,0.24);
+  }
+  .medal-silver .medal-dot{
+    background:radial-gradient(circle at 35% 35%,#ffffff,#cbd5e1 70%,#64748b);
+  }
+  .medal-gold{
+    color:#fef08a;
+    border-color:rgba(250,204,21,0.82);
+    background:rgba(234,179,8,0.24);
+    box-shadow:0 0 10px rgba(250,204,21,0.25);
+  }
+  .medal-gold .medal-dot{
+    background:radial-gradient(circle at 35% 35%,#fef9c3,#facc15 70%,#a16207);
+  }
+  @keyframes apexCrimsonPulse{
+    0%,100%{
+      box-shadow:0 0 8px rgba(239,68,68,0.65),0 0 18px rgba(220,38,38,0.45),inset 0 0 8px rgba(254,202,202,0.35);
+      border-color:#ff4d4d;
+    }
+    50%{
+      box-shadow:0 0 14px rgba(255,59,59,0.95),0 0 28px rgba(220,38,38,0.75),inset 0 0 12px rgba(255,255,255,0.55);
+      border-color:#ffb3b3;
+    }
+  }
+  @keyframes apexSheenSweep{
+    0%{transform:translateX(-140%) skewX(-24deg);}
+    55%,100%{transform:translateX(260%) skewX(-24deg);}
+  }
+  @keyframes apexGemSpin{
+    0%,100%{transform:rotate(45deg) scale(1);}
+    50%{transform:rotate(45deg) scale(1.22);}
+  }
+  .medal-apex{
+    color:#fff1f2;
+    border:1.5px solid #ff4d4d;
+    background:linear-gradient(135deg,#7f1d1d 0%,#dc2626 48%,#991b1b 100%);
+    text-shadow:0 0 8px rgba(255,120,120,0.95),0 1px 2px rgba(0,0,0,0.85);
+    animation:apexCrimsonPulse 1.35s ease-in-out infinite;
+    padding:2px 8px;
+  }
+  .medal-apex::after{
+    content:"";
+    position:absolute;
+    top:-20%;
+    left:0;
+    width:42%;
+    height:140%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.68),transparent);
+    animation:apexSheenSweep 2.1s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .medal-apex .medal-dot{
+    width:7px;
+    height:7px;
+    border-radius:1.5px;
+    background:radial-gradient(circle at 30% 30%,#ffffff 0%,#ff8787 42%,#dc2626 100%);
+    border:1px solid #fecaca;
+    box-shadow:0 0 7px #ff4d4d,0 0 12px #ef4444;
+    animation:apexGemSpin 1.35s ease-in-out infinite;
+  }
+  .medal-targets-box{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:5px;
+    margin-top:8px;
+  }
+  .medal-target-chip{
+    padding:5px 4px;
+    border-radius:4px;
+    background:rgba(255,255,255,0.055);
+    border:1px solid rgba(255,255,255,0.14);
+    text-align:center;
+    font:800 9px "Courier New",monospace;
+    position:relative;
+    overflow:hidden;
+  }
+  .medal-target-chip.earned{
+    border-color:rgba(245,176,61,0.65);
+    background:rgba(245,176,61,0.14);
+  }
+  .medal-target-chip.earned-apex{
+    border-color:#ff4d4d;
+    background:linear-gradient(135deg,rgba(153,27,27,0.55),rgba(220,38,38,0.38));
+    box-shadow:0 0 12px rgba(239,68,68,0.45);
+  }
+  .medal-target-chip .mt-name{
+    display:block;
+    font-size:8px;
+    letter-spacing:0.6px;
+    margin-bottom:2px;
+  }
+  .medal-target-chip .mt-time{
+    color:#f4f4f0;
+    font-weight:900;
+  }
+
   #rhythmCalloutLayer{
     position:fixed;
     inset:0;
@@ -1094,6 +1237,7 @@
   <div style="font-size:10px;font-weight:bold;color:#4f616b;letter-spacing:0.6px">TIME</div>
   <div id="timerVal">00:00.00</div>
   <div><span id="pbModeLabel">L5 Normal</span> PB: <span id="pbVal">--:--.--</span></div>
+  <div id="pbMedalSlot" style="margin-top:4px"></div>
   <button id="resetPb" type="button">Reset PB</button>
 </div>
 
@@ -1149,28 +1293,34 @@
             <div class="lvl-num">LVL 1</div>
             <div class="lvl-height">5 m</div>
             <div class="lvl-tag">Beat &amp; Balance</div>
+            <div class="lvl-medal-slot" data-medal-slot="1"></div>
           </button>
           <button class="level-card locked" data-level="2" type="button">
             <div class="lvl-num">LVL 2</div>
             <div class="lvl-height">10 m</div>
             <div class="lvl-tag">Hairpins</div>
+            <div class="lvl-medal-slot" data-medal-slot="2"></div>
           </button>
           <button class="level-card locked" data-level="3" type="button">
             <div class="lvl-num">LVL 3</div>
             <div class="lvl-height">25 m</div>
             <div class="lvl-tag">Gravel &amp; Ice</div>
+            <div class="lvl-medal-slot" data-medal-slot="3"></div>
           </button>
           <button class="level-card locked" data-level="4" type="button">
             <div class="lvl-num">LVL 4</div>
             <div class="lvl-height">50 m</div>
             <div class="lvl-tag">Wind &amp; Bridges</div>
+            <div class="lvl-medal-slot" data-medal-slot="4"></div>
           </button>
           <button class="level-card locked" data-level="5" type="button">
             <div class="lvl-num">LVL 5</div>
             <div class="lvl-height">76 m</div>
             <div class="lvl-tag">Jumps &amp; Mix</div>
+            <div class="lvl-medal-slot" data-medal-slot="5"></div>
           </button>
         </div>
+        <div class="medal-targets-box" id="medalTargetsBox"></div>
       </div>
 
       <div class="mode-selector-row" role="group" aria-label="Difficulty Mode">
@@ -3926,7 +4076,7 @@ var NH_LEVEL_SPECS={
           }
           if(bestTimes[lv][m]!=null&&Number(bestTimes[lv][m].toFixed(3))===Number(t.toFixed(3)))lbMarkSynced(lv,m,t);
         });
-        if(changed)renderPb();
+        if(changed){renderPb();updateLevelSelectUI();}
       }
       var lbSyncing=false;
       async function lbSyncAll(){
@@ -4192,6 +4342,39 @@ var NH_LEVEL_SPECS={
       var bestGhosts={};
       var bestGhostDistances={};
 
+      // Medal target times (in seconds) per level & mode: Bronze -> Silver -> Gold -> Apex
+      var MEDAL_TARGETS={
+        1:{normal:{bronze:22.00,silver:17.50,gold:14.20,apex:12.60},easy:{bronze:22.00,silver:17.50,gold:14.20,apex:12.60}},
+        2:{normal:{bronze:29.50,silver:23.50,gold:19.20,apex:17.00},easy:{bronze:29.50,silver:23.50,gold:19.20,apex:17.00}},
+        3:{normal:{bronze:36.00,silver:28.50,gold:23.20,apex:20.40},easy:{bronze:36.00,silver:28.50,gold:23.20,apex:20.40}},
+        4:{normal:{bronze:54.00,silver:43.00,gold:34.80,apex:30.20},easy:{bronze:54.00,silver:43.00,gold:34.80,apex:30.20}},
+        5:{normal:{bronze:92.00,silver:73.00,gold:59.00,apex:51.00},easy:{bronze:92.00,silver:73.00,gold:59.00,apex:51.00}}
+      };
+
+      var MEDAL_ORDER=[
+        {key:'apex',label:'Apex',cls:'medal-apex'},
+        {key:'gold',label:'Gold',cls:'medal-gold'},
+        {key:'silver',label:'Silver',cls:'medal-silver'},
+        {key:'bronze',label:'Bronze',cls:'medal-bronze'}
+      ];
+
+      function getMedalForTime(lvlId,mode,timeSec){
+        var targets=MEDAL_TARGETS[lvlId]&&MEDAL_TARGETS[lvlId][mode];
+        if(!targets||timeSec===null||timeSec===undefined||!isFinite(timeSec))return null;
+        for(var i=0;i<MEDAL_ORDER.length;i++){
+          var m=MEDAL_ORDER[i];
+          if(timeSec<=targets[m.key])return m;
+        }
+        return null;
+      }
+
+      function renderMedalBadgeHTML(medal){
+        if(!medal){
+          return '<span class="medal-pill medal-none"><span class="medal-dot"></span>No Medal</span>';
+        }
+        return '<span class="medal-pill '+medal.cls+'"><span class="medal-dot"></span>'+medal.label+'</span>';
+      }
+
       for(var lid=1;lid<=5;lid++){
         bestTimes[lid]={normal:null,easy:null};
         bestGhosts[lid]={normal:null,easy:null};
@@ -4283,10 +4466,38 @@ var NH_LEVEL_SPECS={
         var m=Math.floor(sec/60),r=sec%60,w=Math.floor(r),h=Math.floor((r-w)*100);
         return String(m).padStart(2,'0')+':'+String(w).padStart(2,'0')+'.'+String(h).padStart(2,'0');
       }
+      function renderMedalTargetsBox(){
+        var box=document.getElementById('medalTargetsBox');
+        if(!box)return;
+        var targets=MEDAL_TARGETS[currentLevelId][gameMode];
+        var pb=bestTimes[currentLevelId][gameMode];
+        var tiers=[
+          {key:'bronze',name:'BRONZE',color:'#f3c69f'},
+          {key:'silver',name:'SILVER',color:'#eef4f8'},
+          {key:'gold',name:'GOLD',color:'#fef08a'},
+          {key:'apex',name:'APEX',color:'#ff8787'}
+        ];
+        box.innerHTML=tiers.map(function(t){
+          var targetVal=targets[t.key];
+          var earned=(pb!==null&&isFinite(pb)&&pb<=targetVal);
+          var earnedCls=earned?(t.key==='apex'?' earned earned-apex':' earned'):'';
+          return '<div class="medal-target-chip'+earnedCls+'">'
+            +'<span class="mt-name" style="color:'+t.color+'">'+(earned?(t.key==='apex'?'◆ ':'★ '):'')+t.name+'</span>'
+            +'<span class="mt-time">'+fmtTime(targetVal)+'</span>'
+            +'</div>';
+        }).join('');
+      }
+
       function renderPb(){
         var modeTitle=gameMode==='easy'?'Easy':'Normal';
+        var pb=bestTimes[currentLevelId][gameMode];
         if(domPbModeLabel)domPbModeLabel.textContent='L'+currentLevelId+' '+modeTitle;
-        if(domPbVal)domPbVal.textContent=fmtTime(bestTimes[currentLevelId][gameMode]);
+        if(domPbVal)domPbVal.textContent=fmtTime(pb);
+        var pbMedalSlot=document.getElementById('pbMedalSlot');
+        if(pbMedalSlot){
+          pbMedalSlot.innerHTML=renderMedalBadgeHTML(getMedalForTime(currentLevelId,gameMode,pb));
+        }
+        renderMedalTargetsBox();
       }
 
       // Checkpoint state for Easy Mode
@@ -4325,8 +4536,15 @@ var NH_LEVEL_SPECS={
             cards[c].classList.toggle('completed',!!completedLevels[cardLvl]);
             cards[c].classList.toggle('locked',!unlocked);
             cards[c].setAttribute('aria-disabled',unlocked?'false':'true');
+
+            var slot=cards[c].querySelector('[data-medal-slot]');
+            if(slot){
+              var lvlPb=bestTimes[cardLvl]?bestTimes[cardLvl][gameMode]:null;
+              slot.innerHTML=renderMedalBadgeHTML(getMedalForTime(cardLvl,gameMode,lvlPb));
+            }
           }
         }
+        renderMedalTargetsBox();
       }
 
       function applyGameModeUI(){
@@ -4418,6 +4636,7 @@ var NH_LEVEL_SPECS={
         }catch(_){}
         ghostBike.visible=false;
         renderPb();
+        updateLevelSelectUI();
         showTestToast('L'+currentLevelId+' '+(gameMode==='easy'?'Easy':'Normal')+' PB Reset');
       });
 
@@ -5706,6 +5925,7 @@ var NH_LEVEL_SPECS={
             updateLevelSelectUI();
 
             var curBest=bestTimes[currentLevelId][gameMode];
+            var prevMedal=getMedalForTime(currentLevelId,gameMode,curBest);
             var modeLabel=gameMode==='easy'?'Easy':'Normal';
             var isNewPb=!developerFinishTest&&(curBest===null||runTime<curBest);
             if(!developerFinishTest){saveBestGhost();awardCompletionXp();}
@@ -5714,7 +5934,12 @@ var NH_LEVEL_SPECS={
               curBest=runTime;
               try{localStorage.setItem(pbStorageKey(currentLevelId,gameMode),runTime.toFixed(3));}catch(_){}
               renderPb();
+              updateLevelSelectUI();
               lbOnNewPb(currentLevelId,gameMode,runTime);
+              var newMedal=getMedalForTime(currentLevelId,gameMode,curBest);
+              if(newMedal&&(!prevMedal||newMedal.key!==prevMedal.key)){
+                showTestToast('NEW MEDAL UNLOCKED: '+newMedal.label.toUpperCase()+' MEDAL!');
+              }
             }
             activeCheckpointIndex=0;
             activeCheckpointU=0;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>NO HANDS — The Ascent</title>
+<title>NO HANDS — The Ascent (v6)</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{
@@ -1230,10 +1230,6 @@
   .nh-medal.nh-medal-gold{background:rgba(250,204,21,.2);border:1px solid #facc15;color:#fde68a}
   .nh-medal.nh-medal-silver{background:rgba(226,232,240,.16);border:1px solid #cbd5e1;color:#f1f5f9}
   .nh-medal.nh-medal-bronze{background:rgba(217,119,6,.2);border:1px solid #d97706;color:#fdba74}
-  .nh-medal.nh-medal-apex{position:relative;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border:1px solid #ff3b4f;border-radius:4px;color:#fff1f2;background:linear-gradient(135deg,#3b050d,#b5122b 48%,#4a0712);box-shadow:0 0 7px rgba(255,35,65,.85),inset 0 0 8px rgba(255,190,195,.22);text-shadow:0 0 7px #ff6678;letter-spacing:.14em;clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)}
-  .nh-medal.nh-medal-apex:before,.nh-medal.nh-medal-apex:after{content:"✦";color:#ffb6c0;font-size:10px;text-shadow:0 0 7px #ff334f}
-  .nh-dot.nh-medal-apex{width:10px;height:10px;border-radius:2px;background:#ed1b35;box-shadow:0 0 8px #ff304d}
-  .nh-apex-mark{display:inline-flex;vertical-align:middle;margin-left:6px}
   .nh-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
   .nh-dot.nh-medal-gold{background:#facc15;box-shadow:0 0 6px #facc15}.nh-dot.nh-medal-silver{background:#cbd5e1;box-shadow:0 0 6px #cbd5e1}.nh-dot.nh-medal-bronze{background:#d97706;box-shadow:0 0 6px #d97706}
   .nhf-actions.nh3{grid-template-columns:1fr 1fr 1fr;gap:7px}.nhf-actions.nh3 .nhf-btn{font-size:11px;letter-spacing:.5px;padding:12px 4px}
@@ -1270,6 +1266,127 @@
   .nhlb-foot{margin-top:8px;font:700 9.5px/1.35 "Courier New",monospace;color:#8f979e}
   @media(max-width:640px){.nhlb-body{grid-template-columns:1fr;overflow:auto}.nhlb-maps{flex-direction:row;overflow-x:auto;flex-shrink:0}.nhlb-map{min-width:150px}}
   button.nh-lb-btn{background:linear-gradient(135deg,#1e293b,#312e81)!important;color:#e0e7ff!important;border:1px solid #818cf8!important}
+
+/* ===================== v6: tidy menu (Ascent main screen / Ranked screen), accounts, Apex ===================== */
+#panel{width:min(800px,95vw)!important;max-height:min(94dvh,980px)!important;padding:clamp(18px,2.6vw,30px) clamp(16px,3vw,34px)!important;text-align:left}
+#panel:before{content:"NO HANDS  /  THE ASCENT"!important;margin-bottom:14px!important}
+body.nh-ranked #panel:before{content:"RANKED  /  ONLINE 1V1  \2022  WINTER + SPRING"!important}
+.panel-header-row{display:flex!important;align-items:center;gap:10px;margin-bottom:6px!important}
+.panel-header-row .panel-wallet{margin-left:auto}
+body.nh-ranked .ascent-only,body:not(.nh-ranked) .ranked-only{display:none!important}
+.nh6-brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 18px}
+.nh6-brand h1{margin:0!important;font-size:clamp(30px,5vw,44px)!important;line-height:1!important}
+.nh6-sub{font:900 12px/1 "Courier New",monospace;letter-spacing:.22em;color:#e2a052}
+body.nh-ranked .nh6-sub{color:#d8b4fe}
+.nh6-sec{margin:0 0 18px;padding:14px 14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.035)}
+.nh6-sec-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.nh6-step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(226,160,82,.22);border:1px solid rgba(226,160,82,.8);font:900 11px/1 "Courier New",monospace;color:#ffe0b7}
+body.nh-ranked .nh6-step{background:rgba(124,58,237,.3);border-color:#c4b5fd;color:#fff}
+.nh6-sec-title{font:900 13px/1 "Courier New",monospace;letter-spacing:.2em;color:#f4f2eb}
+.nh6-sec-meta{margin-left:auto;font:700 12px/1.2 "Courier New",monospace;color:#ffd67d}
+body.nh-ranked .nh6-sec-meta{color:#e9d5ff}
+.level-grid{gap:9px!important}
+.level-card{min-height:96px!important;border-radius:6px!important}
+.nh6-series{display:flex;align-items:center;gap:12px;margin:4px 0 9px;flex-wrap:wrap}
+.nh6-series+.ranked-grid{margin-bottom:14px}
+.nh6-series-tag{padding:5px 10px;border-radius:4px;font:900 11px/1 "Courier New",monospace;letter-spacing:.16em}
+.nh6-winter .nh6-series-tag{background:rgba(96,165,250,.16);border:1px solid rgba(147,197,253,.6);color:#dbeafe}
+.nh6-spring .nh6-series-tag{background:rgba(244,114,182,.16);border:1px solid rgba(249,168,212,.7);color:#fce7f3}
+.nh6-series-note{font:700 10px/1 "Courier New",monospace;color:#f9a8d4;letter-spacing:.06em}
+.ranked-grid{gap:9px!important}
+.ranked-card{min-height:108px!important;border-radius:6px!important}
+.ranked-card.spring{border-color:rgba(249,168,212,.55)!important;background:linear-gradient(180deg,rgba(190,24,93,.38),rgba(80,12,48,.6))!important;color:#fff1f7!important}
+.ranked-card.spring .rk-num{color:#fbcfe8!important}.ranked-card.spring .rk-tag{color:#f9a8d4!important}
+.ranked-card.spring.active{border-color:#fbcfe8!important;box-shadow:0 0 16px rgba(244,114,182,.55)!important;background:linear-gradient(180deg,rgba(219,39,119,.55),rgba(112,20,66,.75))!important}
+.nh6-online{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,rgba(91,33,182,.35),rgba(157,23,77,.3))!important;border-color:rgba(196,181,253,.5)!important}
+.nh6-online-txt{flex:1;display:flex;flex-direction:column;gap:5px;font:600 12px/1.4 system-ui,sans-serif;color:#e9d5ff}
+.nh6-online-txt b{font:900 16px/1 "Courier New",monospace;letter-spacing:.2em;color:#fff}
+.nh6-need{color:#fbcfe8;font-weight:800}
+body.nh-acct-in .nh6-need{display:none}
+.nh6-online-btn{flex:0 0 auto;min-width:200px;padding:16px 18px!important;border-radius:7px!important;background:linear-gradient(135deg,#7c3aed,#db2777)!important;border:1px solid #f5d0fe!important;color:#fff!important;font:900 16px/1 "Courier New",monospace!important;letter-spacing:.14em;box-shadow:0 0 22px rgba(219,39,119,.45)!important;display:flex;flex-direction:column;align-items:center;gap:6px}
+.nh6-online-btn small{font:800 9px/1 "Courier New",monospace;letter-spacing:.16em;opacity:.85}
+.nh6-play{background:rgba(255,255,255,.05)!important}
+.nh6-play-row{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap}
+.nh6-mode{flex:1 1 300px;min-width:0}
+.nh6-mode .mode-selector-row{margin-top:0!important}
+.nh6-hint{margin-top:7px;font:600 11px/1.35 system-ui,sans-serif;color:#9eb2c0}
+.nh6-play-btn{flex:0 0 190px;min-height:58px;font:900 22px/1 "Courier New",monospace!important;letter-spacing:.3em;border-radius:7px!important}
+.nh6-medals{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;min-height:26px;align-items:center}
+.nh6-medal{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:5px;font:800 11px/1 "Courier New",monospace;letter-spacing:.06em;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#e8e5dc}
+.nh6-medal b{font-weight:900;letter-spacing:.12em}
+.nh6-medal.apex{border-color:rgba(167,243,208,.7);background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(168,85,247,.22),rgba(244,114,182,.2));color:#f0fdfa}
+.nh6-medal.apex.unset{opacity:.75;border-style:dashed}
+.nh6-medal.pb{margin-left:auto;border-color:rgba(255,214,125,.6);color:#ffe9b8}
+.nh6-medal.got{box-shadow:0 0 0 1px currentColor inset}
+.nh6-aux{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nh6-aux:empty{display:none}
+.nh6-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.nh6-nav-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:74px;padding:10px 6px!important;border-radius:7px!important;font:900 14px/1 "Courier New",monospace!important;letter-spacing:.16em}
+.nh6-nav-btn small{font:800 8.5px/1 "Courier New",monospace;letter-spacing:.14em;opacity:.7}
+.nh6-ico{font-size:18px;line-height:1;opacity:.9}
+.nh6-go-ranked{background:linear-gradient(135deg,#5b21b6,#9333ea)!important;border:1px solid #c4b5fd!important;color:#fff!important;box-shadow:0 0 18px rgba(168,85,247,.45)!important}
+.nh6-back{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+.nh6-controls-hint{margin:6px 0 10px;text-align:center;font:600 11px/1.6 system-ui,sans-serif;color:#9aa3a0}
+.nh6-controls-hint kbd,.nh6-dev kbd{display:inline-block;min-width:16px;padding:1px 5px;border:1px solid rgba(255,255,255,.3);border-bottom-width:2px;border-radius:3px;font:800 10px/1.3 "Courier New",monospace;color:#f4f2eb;background:rgba(255,255,255,.06)}
+.nh6-dev{margin-top:4px;border-top:1px dashed rgba(255,255,255,.14);padding-top:8px}
+.nh6-dev summary{cursor:pointer;list-style:none;text-align:center;font:800 9.5px/1 "Courier New",monospace;letter-spacing:.24em;color:rgba(255,255,255,.42);padding:4px}
+.nh6-dev summary::-webkit-details-marker{display:none}
+.nh6-dev summary:before{content:"\25B8  "}.nh6-dev[open] summary:before{content:"\25BE  "}
+.nh6-dev-body{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 0 2px}
+.nh6-dev-body button{padding:8px 12px!important;font:800 11px/1 "Courier New",monospace!important;border-radius:5px!important;background:rgba(226,160,82,.16)!important;border:1px solid rgba(226,160,82,.55)!important;color:#ffe0b7!important;width:auto!important;min-height:0!important}
+.nh6-dev-keys{flex-basis:100%;text-align:center;font:600 10.5px/1.7 system-ui,sans-serif;color:#9aa3a0}
+#nhStorageNotice:not([style*="none"])+.nh6-controls-hint{margin-top:10px}
+/* medals: Apex tier above gold */
+.nh-medal.nh-medal-apex{background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(168,85,247,.3),rgba(244,114,182,.28));border:1px solid #a7f3d0;color:#f0fdfa}
+.nh-dot.nh-medal-apex{background:conic-gradient(#22d3ee,#a855f7,#f472b6,#22d3ee);box-shadow:0 0 7px #a855f7}
+.nhlb-board tr.bench-apex b{background:linear-gradient(90deg,#67e8f9,#d8b4fe,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nhlb-board tr.world td{color:#cbd5e1}.nhlb-board tr.world b{color:#e0f2fe}.nhlb-board tr.world-head td{padding:9px 6px 5px;font:900 10px/1 "Courier New",monospace;letter-spacing:.2em;color:#93c5fd;border-top:1px solid rgba(255,255,255,.15)}
+.nhlb-tab[data-t="spring"]{color:#fbcfe8!important;border-color:rgba(249,168,212,.45)!important}
+.nhlb-tab[data-t="spring"].active{background:linear-gradient(135deg,#be185d,#f472b6)!important;border-color:#fce7f3!important;color:#fff!important}
+#nhLb.sp .nhlb-map.active{background:rgba(219,39,119,.3)!important;border-color:#f9a8d4!important}#nhLb.sp .nhlb-map b{color:#fbcfe8}
+/* spring HUD tint */
+body.nh-spring #panel{border-color:rgba(244,114,182,.7)!important;box-shadow:0 28px 90px rgba(0,0,0,.72),0 0 40px rgba(244,114,182,.3),inset 0 1px rgba(255,255,255,.16)!important}
+body.nh-spring #nhProgFill,body.nh-spring #rhProgFill{background:linear-gradient(90deg,rgba(219,39,119,.65),rgba(249,168,212,.92))!important}
+body.nh-spring .nh-bar{border-color:rgba(249,168,212,.6)}
+/* queue dialog: 8 maps in two series */
+.nhq-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.nhq-card-map{min-height:118px!important;padding:9px 6px 8px!important}
+.nhq-m5{background:linear-gradient(180deg,#3a6fb0,#c58aa6 70%,#f3e6ea)}.nhq-m6{background:linear-gradient(180deg,#2a68c8,#b05a6a 70%,#e8d4cc)}
+.nhq-m7{background:linear-gradient(180deg,#1a1440,#a0506a 65%,#f09070)}.nhq-m8{background:linear-gradient(180deg,#2a3a78,#b8806a 65%,#ffc890)}
+.nhq-card-map.sp{border-color:rgba(249,168,212,.5)!important}
+/* account chip + modal */
+.nh-acct-chip{display:inline-flex!important;align-items:center;gap:7px;width:auto!important;min-height:0!important;padding:6px 11px!important;border-radius:20px!important;font:800 11px/1 "Courier New",monospace!important;letter-spacing:.08em;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.28)!important;color:#f4f2eb!important;box-shadow:none!important}
+.nh-acct-chip i{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
+body.nh-acct-in .nh-acct-chip i{background:#4ade80;box-shadow:0 0 6px #4ade80}
+body.nh-acct-in .nh-acct-chip{border-color:rgba(74,222,128,.55)!important}
+#nhAcct{position:fixed;inset:0;z-index:2147483200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
+#nhAcct.show{display:flex}
+.nhacct-card{width:min(420px,94vw);padding:20px 22px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(145deg,rgba(28,30,36,.98),rgba(10,11,15,.98));box-shadow:0 30px 90px rgba(0,0,0,.7);color:#f4f2eb;font-family:system-ui,sans-serif;text-align:left}
+.nhacct-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.nhacct-title{font:900 16px/1 "Courier New",monospace;letter-spacing:.24em}
+.nhacct-tabs{display:flex;gap:8px;margin-bottom:14px}
+.nhacct-tab{flex:1;padding:10px 6px!important;font:900 12px/1 "Courier New",monospace!important;letter-spacing:.14em;border-radius:5px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.2)!important;color:#d9d6cc!important;width:auto!important}
+.nhacct-tab.active{background:rgba(226,160,82,.22)!important;border-color:rgba(226,160,82,.9)!important;color:#fff!important}
+#nhAcctForm label{display:block;margin:10px 0 5px;font:800 10px/1 "Courier New",monospace;letter-spacing:.2em;color:#a6a897}
+#nhAcctForm input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font:600 15px/1.2 system-ui,sans-serif;outline:none}
+#nhAcctForm input:focus{border-color:#e2a052;box-shadow:0 0 0 2px rgba(226,160,82,.3)}
+#nhAcctForm button.primary{width:100%;margin-top:14px;min-height:46px;font:900 15px/1 "Courier New",monospace!important;letter-spacing:.2em}
+.nhacct-msg{min-height:18px;margin-top:10px;font:700 12px/1.35 system-ui,sans-serif;color:#fca5a5}
+.nhacct-msg.ok{color:#86efac}
+.nhacct-note{margin-top:12px;font:500 11.5px/1.45 system-ui,sans-serif;color:#9aa3a0}
+.nhacct-who{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.04)}
+.nhacct-who b{display:block;font:900 17px/1.1 "Courier New",monospace;letter-spacing:.06em}
+.nhacct-who small{display:block;margin-top:4px;font:600 11px/1.3 system-ui,sans-serif;color:#9aa3a0}
+.nhacct-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e2a052,#db2777);font:900 19px/1 "Courier New",monospace;color:#fff;text-transform:uppercase}
+.nhacct-actions{display:flex;gap:8px;margin-top:14px}.nhacct-actions button{flex:1}
+@media(max-width:640px){
+  .nh6-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nh6-online{flex-direction:column;align-items:stretch}.nh6-online-btn{min-width:0}
+  .nh6-play-btn{flex:1 1 100%}
+  .nh6-sec{padding:11px 10px 12px}
+  .nh6-sec-meta{margin-left:0;flex-basis:100%}
+  .nhq-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
 </style>
 </head>
 <body>
@@ -1372,17 +1489,39 @@
     <table class="nhp-board"><thead><tr><th>#</th><th>RIDER</th><th>TIME</th><th style="text-align:right">GAP</th></tr></thead><tbody id="nhpRows"></tbody></table>
     <div class="nhp-lb" id="nhpLb"></div>
     <div class="nhp-note" id="nhpNote">Solo preview: the other 3 lobby slots are simulated racers (SIM) with realistic times for this track until multiplayer launches &mdash; they never ride on the track.</div>
-    <div class="nhp-actions"><button id="nhpAgain" class="nhp-btn primary" type="button">QUEUE RANKED AGAIN<kbd>Q</kbd></button><button id="nhpBoards" class="nhp-btn" type="button">VIEW LEADERBOARD<kbd>B</kbd></button><button id="nhpBack" class="nhp-btn" type="button">BACK TO LOBBY<kbd>M</kbd></button></div>
+    <div class="nhp-actions"><button id="nhpAgain" class="nhp-btn primary" type="button">QUEUE ONLINE AGAIN<kbd>Q</kbd></button><button id="nhpBoards" class="nhp-btn" type="button">VIEW LEADERBOARD<kbd>B</kbd></button><button id="nhpBack" class="nhp-btn" type="button">BACK TO LOBBY<kbd>M</kbd></button></div>
   </div>
 </div>
 <div id="nhLb" role="dialog" aria-modal="true" aria-labelledby="nhlbTitle">
   <div class="nhlb-card">
     <div class="nhlb-head"><div class="nhlb-title" id="nhlbTitle">LEADERBOARDS</div><button id="nhlbClose" class="nhlb-x" type="button" aria-label="Close">&#10005;</button></div>
-    <div class="nhlb-tabs"><button class="nhlb-tab" data-t="ranked" type="button">RANKED<small>4 WINTER MAPS</small></button><button class="nhlb-tab" data-t="ascent" type="button">ASCENT<small>10 TRACKS</small></button><button class="nhlb-tab" data-t="wins" type="button">WINS<small>ONLINE 1V1 TOP 20</small></button></div>
+    <div class="nhlb-tabs"><button class="nhlb-tab" data-t="ascent" type="button">ASCENT<small>10 TRACKS</small></button><button class="nhlb-tab" data-t="ranked" type="button">WINTER<small>R1&ndash;R4</small></button><button class="nhlb-tab" data-t="spring" type="button">SPRING<small>S1&ndash;S4</small></button><button class="nhlb-tab" data-t="wins" type="button">WINS<small>ONLINE 1V1</small></button></div>
     <div class="nhlb-body">
       <div class="nhlb-maps" id="nhlbMaps"></div>
       <div class="nhlb-board"><div class="nhlb-bt" id="nhlbBoardTitle"></div><table><thead id="nhlbHead"><tr><th>#</th><th>RIDER</th><th>TIME</th><th style="text-align:right">GAP</th></tr></thead><tbody id="nhlbRows"></tbody></table>
-      <div class="nhlb-foot" id="nhlbFoot">Separate board per map. Your Normal-mode finishes are saved automatically (top 20 per map, stored in this browser). Gold / Silver / Bronze pace are benchmarks derived from measured full runs of this exact track. Esc / B closes.</div></div>
+      <div class="nhlb-foot" id="nhlbFoot">Separate board per map; Ascent, Winter and Spring are separate leaderboards. APEX = the Apex owner’s live Normal PB (read from the server). WORLD = best online PBs of all accounts. Your Normal-mode finishes are saved automatically (top 20 per map, stored in this browser). Gold / Silver / Bronze pace are benchmarks derived from measured full runs of this exact track. Esc / B closes.</div></div>
+    </div>
+  </div>
+</div>
+<div id="nhAcct" role="dialog" aria-modal="true" aria-labelledby="nhAcctTitle">
+  <div class="nhacct-card">
+    <div class="nhacct-head"><div class="nhacct-title" id="nhAcctTitle">ACCOUNT</div><button id="nhAcctClose" class="nhlb-x" type="button" aria-label="Close">&#10005;</button></div>
+    <div id="nhAcctOut">
+      <div class="nhacct-tabs"><button type="button" class="nhacct-tab active" data-m="login">LOG IN</button><button type="button" class="nhacct-tab" data-m="register">CREATE ACCOUNT</button></div>
+      <form id="nhAcctForm" autocomplete="on" novalidate>
+        <label for="nhAcctUser">USERNAME</label>
+        <input id="nhAcctUser" name="username" type="text" maxlength="16" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="3-16 letters, numbers or _">
+        <label for="nhAcctPass">PASSWORD</label>
+        <input id="nhAcctPass" name="password" type="password" maxlength="72" autocomplete="current-password" placeholder="at least 6 characters">
+        <div class="nhacct-msg" id="nhAcctMsg" role="alert"></div>
+        <button id="nhAcctSubmit" class="primary" type="submit">LOG IN</button>
+        <div class="nhacct-note" id="nhAcctNote">Your coins, skins, levels, PBs, medals, ghosts and ranked wins are saved to your account and load on any device. Progress you made as a guest is merged into a new account.</div>
+      </form>
+    </div>
+    <div id="nhAcctIn" hidden>
+      <div class="nhacct-who"><span class="nhacct-avatar" id="nhAcctAvatar">?</span><div><b id="nhAcctName">rider</b><small id="nhAcctSync">Cloud save: &mdash;</small></div></div>
+      <div class="nhacct-actions"><button id="nhAcctSyncBtn" class="garage-btn" type="button">SYNC NOW</button><button id="nhAcctLogout" class="garage-btn" type="button">LOG OUT</button></div>
+      <div class="nhacct-note">Logging out removes this account's progress from this browser (it stays safe in the cloud) and starts a fresh guest profile.</div>
     </div>
   </div>
 </div>
@@ -1390,135 +1529,93 @@
   <div id="panel">
     <div class="panel-header-row">
       <button id="muteBtnMenu" class="mute-btn" type="button" tabindex="-1" aria-label="Mute sound (N)" title="Sound on - click or press N to mute"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="mw" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mx" d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+      <button id="nhAcctChip" class="nh-acct-chip" type="button" title="Account &amp; cloud save"><i></i>GUEST &bull; LOG IN</button>
       <div class="panel-wallet"><span class="coin-orb"></span><span id="panelCoinCount">0</span> Coins</div>
     </div>
 
     <div id="menuHomeView">
-      <h1>NO HANDS</h1>
-      <div class="nh-tabs" id="nhModeTabs" role="tablist" aria-label="Game mode">
-        <button class="nh-tab active" data-tab="ascent" type="button" role="tab" aria-selected="true">ASCENT<small>10 LEVELS</small></button>
-        <button class="nh-tab" data-tab="ranked" type="button" role="tab" aria-selected="false">RANKED<small>WINTER SERIES</small></button>
-      </div>
-      <div class="ranked-section" id="rankedSection">
-        <div class="ranked-head"><span class="ranked-badge">WINTER SERIES • SOLO TEST</span><span id="rankedSummary">R1 • 544 m lap (Evergreen Circuit)</span></div>
-        <div class="ranked-grid" id="rankedSelectGrid" role="group" aria-label="Ranked Winter Series tracks">
-          <button class="ranked-card active" data-level="11" type="button">
-            <div class="rk-num">R1</div>
-            <div class="rk-len">544 m</div>
-            <div class="rk-name">Evergreen Circuit</div>
-            <div class="rk-tag">Flow &amp; Rhythm</div>
-            <div class="rk-pb">PB --:--.--</div>
-          </button>
-          <button class="ranked-card" data-level="12" type="button">
-            <div class="rk-num">R2</div>
-            <div class="rk-len">594 m</div>
-            <div class="rk-name">Frostpine Chicane</div>
-            <div class="rk-tag">Barrier Chicanes</div>
-            <div class="rk-pb">PB --:--.--</div>
-          </button>
-          <button class="ranked-card" data-level="13" type="button">
-            <div class="rk-num">R3</div>
-            <div class="rk-len">673 m</div>
-            <div class="rk-name">Tinsel Switchback</div>
-            <div class="rk-tag">Double Apex</div>
-            <div class="rk-pb">PB --:--.--</div>
-          </button>
-          <button class="ranked-card" data-level="14" type="button">
-            <div class="rk-num">R4</div>
-            <div class="rk-len">698 m</div>
-            <div class="rk-name">Starlight Grand Prix</div>
-            <div class="rk-tag">Sweepers &amp; Tech</div>
-            <div class="rk-pb">PB --:--.--</div>
-          </button>
-        </div>
-        <div class="ranked-note">Time-trial track tests • no multiplayer yet • separate Ranked PBs &amp; ghosts</div>
-      </div>
-      <div class="level-select-section">
-        <div class="level-select-label">
-          <span>SELECT LEVEL</span>
-          <span id="selectedLevelSummary" style="color:#ffd67d">Level 1 • 5 m (Foothill Cadence)</span>
-        </div>
-        <div class="level-grid" id="levelSelectGrid" role="group" aria-label="Level Select">
-          <button class="level-card active" data-level="1" type="button">
-            <div class="lvl-num">LVL 1</div>
-            <div class="lvl-height">5 m</div>
-            <div class="lvl-name">Foothill Cadence</div>
-            <div class="lvl-tag">Rhythm &amp; Balance</div>
-          </button>
-          <button class="level-card locked" data-level="2" type="button">
-            <div class="lvl-num">LVL 2</div>
-            <div class="lvl-height">10 m</div>
-            <div class="lvl-name">Switchback Pass</div>
-            <div class="lvl-tag">Hairpins</div>
-          </button>
-          <button class="level-card locked" data-level="3" type="button">
-            <div class="lvl-num">LVL 3</div>
-            <div class="lvl-height">20 m</div>
-            <div class="lvl-name">Loose Gravel Gorge</div>
-            <div class="lvl-tag">Gravel &amp; Split Lanes</div>
-          </button>
-          <button class="level-card locked" data-level="4" type="button">
-            <div class="lvl-num">LVL 4</div>
-            <div class="lvl-height">30 m</div>
-            <div class="lvl-name">Black Ice Descent</div>
-            <div class="lvl-tag">Ice &amp; Low Grip</div>
-          </button>
-          <button class="level-card locked" data-level="5" type="button">
-            <div class="lvl-num">LVL 5</div>
-            <div class="lvl-height">45 m</div>
-            <div class="lvl-name">Gale Bridges</div>
-            <div class="lvl-tag">Wind &amp; Bridges</div>
-          </button>
-          <button class="level-card locked" data-level="6" type="button">
-            <div class="lvl-num">LVL 6</div>
-            <div class="lvl-height">60 m</div>
-            <div class="lvl-name">Slalom &amp; Chicanes</div>
-            <div class="lvl-tag">Gates &amp; Boulders</div>
-          </button>
-          <button class="level-card locked" data-level="7" type="button">
-            <div class="lvl-num">LVL 7</div>
-            <div class="lvl-height">76 m</div>
-            <div class="lvl-name">The Skyward Jumps</div>
-            <div class="lvl-tag">Jumps &amp; Full Mix</div>
-          </button>
-          <button class="level-card locked" data-level="8" type="button">
-            <div class="lvl-num">LVL 8</div>
-            <div class="lvl-height">65 m</div>
-            <div class="lvl-name">Rollercoaster Ridge</div>
-            <div class="lvl-tag">Grade Swings</div>
-          </button>
-          <button class="level-card locked" data-level="9" type="button">
-            <div class="lvl-num">LVL 9</div>
-            <div class="lvl-height">60 m</div>
-            <div class="lvl-name">Razor Ledge</div>
-            <div class="lvl-tag">Narrow Ledges</div>
-          </button>
-          <button class="level-card locked" data-level="10" type="button">
-            <div class="lvl-num">LVL 10</div>
-            <div class="lvl-height">75 m</div>
-            <div class="lvl-name">Above the Clouds</div>
-            <div class="lvl-tag">Speedrun Exam</div>
-          </button>
-        </div>
-      </div>
+      <div class="nh6-brand"><h1>NO HANDS</h1><span class="nh6-sub ascent-only">THE ASCENT &bull; 10 LEVELS</span><span class="nh6-sub ranked-only">RANKED</span></div>
 
-      <div class="mode-selector-row" role="group" aria-label="Difficulty Mode">
-        <button id="modeNormalBtn" class="mode-btn normal-mode active" type="button">NORMAL MODE</button>
-        <button id="modeEasyBtn" class="mode-btn easy-mode" type="button">EASY (CHECKPOINTS)</button>
-      </div>
-      <button id="nhOnlineRankedBtn" class="nh-queue-btn nh-online-btn" type="button"><span class="nhq-ico">&#9876;</span>ONLINE 1V1 RANKED<small>REAL OPPONENT &bull; FIRST TO THE LINE WINS</small></button>
-      <div id="modeHintText" style="font-size:11px;color:#9eb2c0;margin-top:6px">Full climb without checkpoints • Separate Normal PB</div>
-      <div id="nhStorageNotice" role="status" style="display:none;margin:8px auto 0;max-width:460px;font:600 11px/1.35 system-ui,sans-serif;color:#ffe2b8;background:rgba(120,60,10,.35);border:1px solid rgba(255,180,90,.45);border-radius:6px;padding:6px 26px 6px 9px;position:relative;text-align:left"><span id="nhStorageNoticeTxt"></span><button id="nhStorageNoticeX" type="button" aria-label="Dismiss" style="position:absolute;right:4px;top:3px;background:none;border:0;color:#ffe2b8;font:700 13px system-ui;cursor:pointer;padding:2px 5px;min-height:0;width:auto;box-shadow:none">&times;</button></div>
-      <div id="message"></div>
-      <div id="resultStats"></div>
-      <div class="menu-cta-row">
-        <button id="respawnCheckpointBtn" class="checkpoint-btn" type="button">RESPAWN CHECKPOINT</button>
-        <button id="start" class="primary" type="button">PLAY</button>
-        <button id="nextLevelBtn" class="checkpoint-btn" style="display:none;background:linear-gradient(135deg,#34d399,#059669);color:#041f15" type="button">NEXT LEVEL</button>
-        <button id="openGarageShopBtn" class="garage-btn" type="button">GARAGE &amp; SHOP</button>
-        <button id="openProfileBtn" class="garage-btn" type="button">PROFILE / XP ROAD</button>
-        <button id="nhLeaderboardsBtn" class="garage-btn nh-lb-btn" type="button">LEADERBOARDS</button>
-      </div>
+      <!-- ===== ASCENT (main screen) ===== -->
+      <section class="nh6-sec ascent-only" aria-label="Ascent levels">
+        <div class="nh6-sec-head"><span class="nh6-step">1</span><span class="nh6-sec-title">CHOOSE A LEVEL</span><span id="selectedLevelSummary" class="nh6-sec-meta">Level 1 &bull; 5 m (Foothill Cadence)</span></div>
+        <div class="level-grid" id="levelSelectGrid" role="group" aria-label="Level Select">
+          <button class="level-card active" data-level="1" type="button"><div class="lvl-num">LVL 1</div><div class="lvl-height">5 m</div><div class="lvl-name">Foothill Cadence</div><div class="lvl-tag">Rhythm &amp; Balance</div></button>
+          <button class="level-card locked" data-level="2" type="button"><div class="lvl-num">LVL 2</div><div class="lvl-height">10 m</div><div class="lvl-name">Switchback Pass</div><div class="lvl-tag">Hairpins</div></button>
+          <button class="level-card locked" data-level="3" type="button"><div class="lvl-num">LVL 3</div><div class="lvl-height">20 m</div><div class="lvl-name">Loose Gravel Gorge</div><div class="lvl-tag">Gravel &amp; Split Lanes</div></button>
+          <button class="level-card locked" data-level="4" type="button"><div class="lvl-num">LVL 4</div><div class="lvl-height">30 m</div><div class="lvl-name">Black Ice Descent</div><div class="lvl-tag">Ice &amp; Low Grip</div></button>
+          <button class="level-card locked" data-level="5" type="button"><div class="lvl-num">LVL 5</div><div class="lvl-height">45 m</div><div class="lvl-name">Gale Bridges</div><div class="lvl-tag">Wind &amp; Bridges</div></button>
+          <button class="level-card locked" data-level="6" type="button"><div class="lvl-num">LVL 6</div><div class="lvl-height">60 m</div><div class="lvl-name">Slalom &amp; Chicanes</div><div class="lvl-tag">Gates &amp; Boulders</div></button>
+          <button class="level-card locked" data-level="7" type="button"><div class="lvl-num">LVL 7</div><div class="lvl-height">76 m</div><div class="lvl-name">The Skyward Jumps</div><div class="lvl-tag">Jumps &amp; Full Mix</div></button>
+          <button class="level-card locked" data-level="8" type="button"><div class="lvl-num">LVL 8</div><div class="lvl-height">65 m</div><div class="lvl-name">Rollercoaster Ridge</div><div class="lvl-tag">Grade Swings</div></button>
+          <button class="level-card locked" data-level="9" type="button"><div class="lvl-num">LVL 9</div><div class="lvl-height">60 m</div><div class="lvl-name">Razor Ledge</div><div class="lvl-tag">Narrow Ledges</div></button>
+          <button class="level-card locked" data-level="10" type="button"><div class="lvl-num">LVL 10</div><div class="lvl-height">75 m</div><div class="lvl-name">Above the Clouds</div><div class="lvl-tag">Speedrun Exam</div></button>
+        </div>
+      </section>
+
+      <!-- ===== RANKED (own screen) ===== -->
+      <section class="nh6-sec nh6-online ranked-only" aria-label="Online 1v1 ranked">
+        <div class="nh6-online-txt"><b>ONLINE 1V1</b><span>Race a real rider. The server picks one of the 8 ranked maps (Winter + Spring). First to the line gets +1 win.</span><span id="nhOnlineNeedAcct" class="nh6-need">Log in to play online &mdash; your wins are saved to your account.</span></div>
+        <button id="nhOnlineRankedBtn" class="nh6-online-btn" type="button">FIND A MATCH<small>ONLINE 1V1 RANKED</small></button>
+      </section>
+      <section class="nh6-sec ranked-only" aria-label="Ranked practice maps">
+        <div class="nh6-sec-head"><span class="nh6-step">&#9654;</span><span class="nh6-sec-title">PRACTICE A MAP</span><span id="rankedSummary" class="nh6-sec-meta">R1 &bull; 544 m lap (Evergreen Circuit)</span></div>
+        <div class="nh6-series nh6-winter"><span class="nh6-series-tag">&#10052; WINTER SERIES</span></div>
+        <div class="ranked-grid" id="rankedSelectGrid" role="group" aria-label="Winter Series tracks">
+          <button class="ranked-card active" data-level="11" type="button"><div class="rk-num">R1</div><div class="rk-len">544 m</div><div class="rk-name">Evergreen Circuit</div><div class="rk-tag">Flow &amp; Rhythm</div><div class="rk-pb">PB --:--.--</div></button>
+          <button class="ranked-card" data-level="12" type="button"><div class="rk-num">R2</div><div class="rk-len">594 m</div><div class="rk-name">Frostpine Chicane</div><div class="rk-tag">Barrier Chicanes</div><div class="rk-pb">PB --:--.--</div></button>
+          <button class="ranked-card" data-level="13" type="button"><div class="rk-num">R3</div><div class="rk-len">673 m</div><div class="rk-name">Tinsel Switchback</div><div class="rk-tag">Double Apex</div><div class="rk-pb">PB --:--.--</div></button>
+          <button class="ranked-card" data-level="14" type="button"><div class="rk-num">R4</div><div class="rk-len">698 m</div><div class="rk-name">Starlight Grand Prix</div><div class="rk-tag">Sweepers &amp; Tech</div><div class="rk-pb">PB --:--.--</div></button>
+        </div>
+        <div class="nh6-series nh6-spring"><span class="nh6-series-tag">&#127800; SPRING SERIES &bull; 桜</span><span class="nh6-series-note">no obstacles &bull; pure line &amp; cadence</span></div>
+        <div class="ranked-grid spring-grid" id="springSelectGrid" role="group" aria-label="Spring Series tracks">
+          <button class="ranked-card spring" data-level="15" type="button"><div class="rk-num">S1</div><div class="rk-len">&nbsp;</div><div class="rk-name">Sakura Avenue</div><div class="rk-tag">Flowing Sweepers</div><div class="rk-pb">PB --:--.--</div></button>
+          <button class="ranked-card spring" data-level="16" type="button"><div class="rk-num">S2</div><div class="rk-len">&nbsp;</div><div class="rk-name">Dragon Gate Chicane</div><div class="rk-tag">Lefty Chicanes</div><div class="rk-pb">PB --:--.--</div></button>
+          <button class="ranked-card spring" data-level="17" type="button"><div class="rk-num">S3</div><div class="rk-len">&nbsp;</div><div class="rk-name">Lantern Hairpins</div><div class="rk-tag">Double Hairpins</div><div class="rk-pb">PB --:--.--</div></button>
+          <button class="ranked-card spring" data-level="18" type="button"><div class="rk-num">S4</div><div class="rk-len">&nbsp;</div><div class="rk-name">Golden Pagoda GP</div><div class="rk-tag">Fast &amp; Technical</div><div class="rk-pb">PB --:--.--</div></button>
+        </div>
+      </section>
+
+      <!-- ===== shared: mode + medal targets + PLAY ===== -->
+      <section class="nh6-sec nh6-play" aria-label="Play">
+        <div class="nh6-play-row">
+          <div class="nh6-mode">
+            <div class="mode-selector-row" role="group" aria-label="Difficulty Mode">
+              <button id="modeNormalBtn" class="mode-btn normal-mode active" type="button">NORMAL</button>
+              <button id="modeEasyBtn" class="mode-btn easy-mode" type="button">EASY &bull; CHECKPOINTS</button>
+            </div>
+            <div id="modeHintText" class="nh6-hint">Full climb without checkpoints &bull; Separate Normal PB</div>
+          </div>
+          <button id="start" class="primary nh6-play-btn" type="button">PLAY</button>
+        </div>
+        <div id="nhMedalLine" class="nh6-medals" aria-live="polite"></div>
+        <div class="nh6-aux">
+          <button id="respawnCheckpointBtn" class="checkpoint-btn" type="button">RESPAWN CHECKPOINT</button>
+          <button id="nextLevelBtn" class="checkpoint-btn" style="display:none;background:linear-gradient(135deg,#34d399,#059669);color:#041f15" type="button">NEXT LEVEL</button>
+        </div>
+        <div id="message"></div>
+        <div id="resultStats"></div>
+      </section>
+
+      <!-- ===== navigation ===== -->
+      <nav class="nh6-nav" aria-label="Menu">
+        <button id="nhGoRanked" class="nh6-nav-btn nh6-go-ranked ascent-only" type="button"><span class="nh6-ico">&#9876;</span>RANKED<small>ONLINE 1V1 &bull; 8 MAPS</small></button>
+        <button id="nhBackAscent" class="nh6-nav-btn nh6-back ranked-only" type="button"><span class="nh6-ico">&#8249;</span>BACK<small>TO THE ASCENT</small></button>
+        <button id="openGarageShopBtn" class="nh6-nav-btn garage-btn" type="button"><span class="nh6-ico">&#9881;</span>GARAGE<small>SKINS &amp; SHOP</small></button>
+        <button id="openProfileBtn" class="nh6-nav-btn garage-btn" type="button"><span class="nh6-ico">&#9733;</span>PROFILE<small>XP ROAD</small></button>
+        <button id="nhLeaderboardsBtn" class="nh6-nav-btn garage-btn nh-lb-btn" type="button"><span class="nh6-ico">&#9776;</span>BOARDS<small>LEADERBOARDS</small></button>
+      </nav>
+      <div id="nhStorageNotice" role="status" style="display:none;margin:10px auto 0;max-width:520px;font:600 11px/1.35 system-ui,sans-serif;color:#ffe2b8;background:rgba(120,60,10,.35);border:1px solid rgba(255,180,90,.45);border-radius:6px;padding:6px 26px 6px 9px;position:relative;text-align:left"><span id="nhStorageNoticeTxt"></span><button id="nhStorageNoticeX" type="button" aria-label="Dismiss" style="position:absolute;right:4px;top:3px;background:none;border:0;color:#ffe2b8;font:700 13px system-ui;cursor:pointer;padding:2px 5px;min-height:0;width:auto;box-shadow:none">&times;</button></div>
+      <div class="nh6-controls-hint"><kbd>K</kbd><kbd>L</kbd> pedal (alternate) &nbsp;&bull;&nbsp; <kbd>A</kbd><kbd>D</kbd> lean &nbsp;&bull;&nbsp; <kbd>R</kbd> retry &nbsp;&bull;&nbsp; <kbd>M</kbd> menu &nbsp;&bull;&nbsp; <kbd>N</kbd> mute</div>
+
+      <details class="nh6-dev" id="nhDevTools">
+        <summary>DEV / TEST TOOLS</summary>
+        <div class="nh6-dev-body">
+          <button id="nhDevCoinsBtn" type="button">+100M COINS</button>
+          <button id="maxXpBtn" type="button">MAX XP (TEST)</button>
+          <div class="nh6-dev-keys"><kbd>Shift</kbd>+<kbd>T</kbd> +100M coins &nbsp; <kbd>Shift</kbd>+<kbd>H</kbd> max XP &nbsp; <kbd>Shift</kbd>+<kbd>F</kbd> finish test (never counts online) &nbsp; <kbd>B</kbd> boards</div>
+        </div>
+      </details>
     </div>
 
     <div id="profileView">
@@ -1552,7 +1649,7 @@
       </div>
       <div class="profile-section-title">RANK ROAD • BLACK HOLE AT LVL 10</div>
       <div class="xp-road" id="xpRoad"></div>
-      <div class="profile-actions"><button id="maxXpBtn" type="button">MAX XP (TEST)</button><button id="backFromProfileBtn" type="button">BACK</button></div>
+      <div class="profile-actions"><button id="backFromProfileBtn" type="button">BACK</button></div>
     </div>
 
     <div id="garageShopView">
@@ -1599,6 +1696,11 @@
   // #####################################################################################
   var NH_SUPABASE_URL='https://jypreanxufahnktimuwx.supabase.co';
   var NH_SUPABASE_ANON_KEY='sb_publishable_7yFq7O-75Ss8wYVNb2vmBA_TRvnCvTL'; // publishable (public) key - safe to ship
+  // v6 accounts: username + password (Supabase Auth with a synthetic, never-mailed email <username>@<domain>)
+  var NH_ACCOUNT_EMAIL_DOMAIN='players.nohands.invalid';
+  var NH_REGISTER_VIA='function';      // 'function' = edge function nh-register (admin-created, pre-confirmed: no email is ever sent); 'signup' needs email confirmation OFF
+  // Apex medal = this player's LIVE Normal-mode PB on every map, fetched from the server (never hardcoded)
+  var NH_APEX_USERNAME='rlrayzen';
   // ##################################  END CONFIG  #####################################
 
   // v5: supabase-js v2 (pinned) from a CDN, loaded in parallel with Three.js and only when configured.
@@ -1650,12 +1752,12 @@ function NHOnlineCore(cfg){
     if(S.initP)return S.initP;
     S.state='connecting';
     S.initP=Promise.resolve().then(function(){
-      S.client=cfg.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'nh_sb_auth_v5'}});
+      S.client=cfg.createClient(cfg.url,cfg.key,null); // v6: the shared client (one auth session for accounts + online)
       return S.client.auth.getSession();
     }).then(function(r){
       var ses=r&&r.data&&r.data.session;
-      if(ses&&ses.user)return ses.user;
-      return S.client.auth.signInAnonymously().then(function(a){if(a.error)throw a.error;return a.data.user;});
+      if(ses&&ses.user&&!ses.user.is_anonymous)return ses.user; // v6: online 1v1 needs a real account (no anonymous sign-in)
+      throw new Error('account required');
     }).then(function(u){S.user=u;S.state='idle';return true;})
       .catch(function(e){S.state='unavailable';S.lastError=err(e);S.initP=null;return false;});
     return S.initP;
@@ -1765,7 +1867,9 @@ function NHOnlineCore(cfg){
   function clearMatch(){stopPing();closeChannel();S.match=null;S.mh=null;if(S.state!=='unavailable')S.state=S.user?'idle':'off';}
   function serverNow(){return now()+S.offset;}
   function leaderboard(n){
-    return init().then(function(ok){if(!ok)throw new Error(S.lastError||'unavailable');return rpc('nh_wins_leaderboard',{p_limit:n||20});});
+    if(!S.configured)return Promise.reject(new Error('not configured'));
+      if(!S.client){try{S.client=cfg.createClient(cfg.url,cfg.key,null);}catch(e){return Promise.reject(e);}} // public board: no sign-in needed
+      return rpc('nh_wins_leaderboard',{p_limit:n||20});
   }
   function setName(name){return init().then(function(ok){if(!ok)return null;return rpc('nh_set_display_name',{p_name:name}).catch(function(){return null;});});}
   return {S:S,init:init,queue:queue,cancelQueue:cancelQueue,ready:ready,sendProgress:sendProgress,finish:finish,forfeit:forfeit,
@@ -1841,7 +1945,7 @@ function NHOnlineCore(cfg){
       for(var i=0;i<ks.length;i++){var k=ks[i];if(k===protect||k===SCHEMA_KEY)continue;
         var tier=-1,at=0,m;
         if((m=/^no_hands_v4_ghost_(\d+)_(normal|easy)$/.exec(k))){tier=m[2]==='easy'?3:4;try{at=JSON.parse(ls.getItem(k)).at||0;}catch(_){at=0;tier=0;}}
-        else if((m=/^no_hands_ascent_lvl(\d+)_(normal|easy)_ghost_v10$/.exec(k))||(m=/^no_hands_ranked_winter_r(\d)_(normal|easy)_ghost_v1$/.exec(k))){
+        else if((m=/^no_hands_ascent_lvl(\d+)_(normal|easy)_ghost_v10$/.exec(k))||(m=/^no_hands_ranked_winter_r(\d)_(normal|easy)_ghost_v1$/.exec(k))||(m=/^no_hands_ranked_spring_s(\d)_(normal|easy)_ghost_v1$/.exec(k))){
           var lid=/^no_hands_ranked/.test(k)?10+(+m[1]):+m[1];
           tier=(GHOST_V4_PREFIX+lid+'_'+m[2]===protect||get(GHOST_V4_PREFIX+lid+'_'+m[2]))?1:2;} // 1 = already migrated duplicate
         else if(/^no_hands_/.test(k)&&/ghost/.test(k)&&!/_dist/.test(k))tier=2; // ghosts written by older builds (p1/p2 era)
@@ -1859,7 +1963,7 @@ function NHOnlineCore(cfg){
       v=String(v);opt=opt||{};
       if(!ok){mem[k]=v;if(!opt.quiet)flag('off');return false;}
       for(var tries=0;tries<40;tries++){
-        try{ls.setItem(k,v);if(has(mem,k))delete mem[k];return true;}
+        try{ls.setItem(k,v);if(has(mem,k))delete mem[k];hook(k);return true;}
         catch(e){if(!isQuota(e)||!evictOne(k))break;}
       }
       mem[k]=v; // keep it for this session so the game keeps behaving
@@ -1867,7 +1971,8 @@ function NHOnlineCore(cfg){
       warn('f_'+k,'could not save "'+k+'" (storage full)');
       return false;
     }
-    function remove(k){if(has(mem,k))delete mem[k];if(!ok)return;try{ls.removeItem(k);}catch(_){}}
+    function remove(k){if(has(mem,k))delete mem[k];if(!ok)return;try{ls.removeItem(k);hook(k);}catch(_){}}
+    function hook(k){if(window.__nhStoreHook)try{window.__nhStoreHook(k);}catch(_){}} // v6: cloud-save debounce
     function flag(kind,what){if(issue==='off')return;issue={kind:kind,what:what||'progress'};dismissed=false;renderNotice();}
     function renderNotice(){
       var el=document.getElementById('nhStorageNotice'),tx=document.getElementById('nhStorageNoticeTxt');if(!el||!tx)return;
@@ -1885,6 +1990,248 @@ function NHOnlineCore(cfg){
       info:function(){return {ok:ok,issue:issue,evicted:evicted.slice(),corrupt:corrupt.slice(),memKeys:Object.keys(mem),usage:usage()};}};
   })();
   window.NHStore=NHStore;window.NHGhostCodec=NHGhostCodec;
+
+/* NO HANDS v6 — accounts + cloud save + Apex/PB sync (Supabase Auth, username + password).
+   Game-agnostic and unit-testable like NHOnlineCore: the game glue only calls this API.
+   - Supabase Auth needs an email, so a username maps to a synthetic address <username>@<emailDomain>.
+   - The whole local profile (every no_hands_* / noHands* storage key: coins, skins, XP, levels, PBs, medals,
+     leaderboards, ghosts, settings) is saved as one JSON blob per account (table nh_saves, RLS: owner only).
+   - Normal-mode PBs are also pushed to nh_pbs (one row per map) for the online map boards and the Apex medal. */
+function NHAccountCore(cfg){
+  cfg=cfg||{};
+  var now=cfg.now||function(){return Date.now();};
+  var later=cfg.setTimeout||function(f,ms){return setTimeout(f,ms);};
+  var cancel=cfg.clearTimeout||function(t){clearTimeout(t);};
+  var store=cfg.store,DOMAIN=cfg.emailDomain||'players.nohands.invalid',META='no_hands_cloud_meta_v6';
+  var DEBOUNCE=cfg.debounceMs||3000,BUDGET=cfg.budget||900000;
+  var S={configured:!!cfg.getClient,state:'off',client:null,user:null,username:null,rev:0,lastSync:0,lastError:null,
+    syncing:false,flushT:null,initP:null,applying:false,apex:{},apexAt:0,apexP:null,apexUser:cfg.apexUser||'',listeners:[]};
+  function err(e){return e&&e.message?e.message:String(e);}
+  function emit(){for(var i=0;i<S.listeners.length;i++){try{S.listeners[i](S);}catch(_){}}}
+  function meta(){var m=null;try{m=JSON.parse(store.get(META)||'null');}catch(_){m=null;}return (m&&typeof m==='object')?m:{uid:null,rev:0,dirty:false,pushed:{}};}
+  function setMeta(m){S.applying=true;try{store.set(META,JSON.stringify(m),{quiet:true});}finally{S.applying=false;}}
+  // ---------------- keys / snapshot / merge ----------------
+  function syncable(k){return typeof k==='string'&&(/^no_hands_/.test(k)||/^noHands/.test(k))&&k!==META&&k!=='no_hands_storage_schema';}
+  function isGhost(k){return /ghost/.test(k)&&!/_dist/.test(k);}
+  function localKeys(){var o={},ks=store.keys();for(var i=0;i<ks.length;i++){var k=ks[i];if(!syncable(k))continue;var v=store.get(k);if(v!==null&&v!==undefined)o[k]=String(v);}return o;}
+  function snapshot(){
+    var keys=localKeys(),size=JSON.stringify(keys).length,dropped=[];
+    if(size>BUDGET){ // too big for one row: drop ghosts (largest first) until it fits; everything else always syncs
+      var gs=Object.keys(keys).filter(isGhost).sort(function(a,b){return keys[b].length-keys[a].length;});
+      for(var i=0;i<gs.length&&size>BUDGET;i++){size-=keys[gs[i]].length+gs[i].length+6;dropped.push(gs[i]);delete keys[gs[i]];}
+    }
+    return {v:1,at:now(),keys:keys,dropped:dropped};
+  }
+  function num(v){var x=parseFloat(v);return isFinite(x)?x:null;}
+  function js(v){try{return JSON.parse(v);}catch(_){return undefined;}}
+  function ghostT(v){var o=js(v);return o&&isFinite(o.t)?+o.t:(o&&isFinite(o.bestTime)?+o.bestTime:null);}
+  // merge one key: progress only ever goes up (best PB, more coins/XP, union of unlocks), plain settings come from the cloud
+  function mergeKey(k,a,b){
+    if(a===undefined)return b;if(b===undefined)return a;if(a===b)return a;
+    if(/_pb_v\d+$/.test(k)){var x=num(a),y=num(b);if(x===null||x<=0)return b;if(y===null||y<=0)return a;return x<=y?a:b;}
+    if(/_coins_v\d+$/.test(k)||/_xp_v\d+$/.test(k)||/bestprog_|bestclimb_/.test(k)){var c=num(a),d=num(b);return (c||0)>=(d||0)?a:b;}
+    if(/unlocked_skins/.test(k)){var ua=js(a),ub=js(b);if(Array.isArray(ua)&&Array.isArray(ub)){var u=ub.slice();ua.forEach(function(s){if(u.indexOf(s)===-1)u.push(s);});return JSON.stringify(u);}return b;}
+    if(/completed_levels/.test(k)){var ca=js(a),cb=js(b);if(ca&&cb&&typeof ca==='object'&&typeof cb==='object'){var o={};for(var q in cb)o[q]=cb[q];for(var r in ca)if(ca[r])o[r]=ca[r];return JSON.stringify(o);}return b;}
+    if(/test_unlock_all/.test(k))return (a==='1'||b==='1')?'1':b;
+    if(/^no_hands_leaderboards/.test(k)){var la=js(a),lb=js(b);if(la&&lb&&typeof la==='object'&&typeof lb==='object'){var out={},ids={};[lb,la].forEach(function(src){for(var m in src){if(!Array.isArray(src[m]))continue;out[m]=out[m]||[];src[m].forEach(function(e){if(!e||!isFinite(e.t))return;var id=e.id||(m+':'+e.t+':'+e.d);if(ids[m+'|'+id])return;ids[m+'|'+id]=1;out[m].push(e);});}});
+      for(var mm in out){out[mm].sort(function(p,q){return p.t-q.t;});out[mm]=out[mm].slice(0,20);}return JSON.stringify(out);}return b;}
+    if(isGhost(k)){var ta=ghostT(a),tb=ghostT(b);if(ta===null)return b;if(tb===null)return a;return ta<=tb?a:b;}
+    return b; // settings, equipped skin, profile name...: the account's copy wins
+  }
+  function merge(local,cloud){var out={},k;for(k in cloud)out[k]=cloud[k];for(k in local)out[k]=mergeKey(k,local[k],cloud[k]);return out;}
+  function applyKeys(keys,replace){
+    S.applying=true;
+    try{
+      if(replace){var cur=store.keys();for(var i=0;i<cur.length;i++)if(syncable(cur[i])&&!(cur[i] in keys))store.remove(cur[i]);}
+      for(var k in keys)if(syncable(k))store.set(k,keys[k],{quiet:true});
+    }finally{S.applying=false;}
+  }
+  function clearLocal(){S.applying=true;try{var cur=store.keys();for(var i=0;i<cur.length;i++)if(syncable(cur[i]))store.remove(cur[i]);store.remove(META);}finally{S.applying=false;}}
+  // ---------------- client / session ----------------
+  function rpc(name,args){return Promise.resolve(S.client.rpc(name,args||{})).then(function(r){if(r&&r.error)throw r.error;return r?r.data:null;});}
+  function nameOf(u){if(!u)return null;var m=u.user_metadata||{};if(m.username)return String(m.username);var e=u.email||'';var i=e.indexOf('@');return i>0?e.slice(0,i):null;}
+  function isAccount(u){return !!(u&&!u.is_anonymous&&u.email&&u.email.slice(-DOMAIN.length-1).toLowerCase()==='@'+DOMAIN);}
+  function client(){
+    if(S.client)return Promise.resolve(S.client);
+    return Promise.resolve(cfg.getClient()).then(function(c){if(!c)throw new Error('offline');S.client=c;return c;});
+  }
+  function init(){
+    if(!S.configured){S.state='off';emit();return Promise.resolve(false);}
+    if(S.initP)return S.initP;
+    S.state='connecting';emit();
+    S.initP=client().then(function(c){return c.auth.getSession();}).then(function(r){
+      var ses=r&&r.data&&r.data.session,u=ses&&ses.user;
+      if(isAccount(u)){S.user=u;S.username=nameOf(u);S.state='in';emit();return startupSync().then(function(){return true;});}
+      S.user=null;S.username=null;S.state='guest';emit();return true;
+    }).catch(function(e){S.state='offline';S.lastError=err(e);S.initP=null;emit();return false;});
+    return S.initP;
+  }
+  function cleanName(u){return String(u||'').trim().toLowerCase();}
+  function validate(u,p){
+    if(!/^[a-z0-9_]{3,16}$/.test(u))return 'Username: 3-16 letters, numbers or underscores.';
+    if(typeof p!=='string'||p.length<6)return 'Password: at least 6 characters.';
+    if(p.length>72)return 'Password: at most 72 characters.';
+    return null;
+  }
+  function friendly(e){var m=err(e);
+    if(/invalid login credentials/i.test(m))return 'Wrong username or password.';
+    if(/already registered|already exists|duplicate|username_taken/i.test(m))return 'That username is taken.';
+    if(/email not confirmed/i.test(m))return 'The server still requires email confirmation (turn it off in Supabase Auth settings).';
+    if(/rate limit|too many/i.test(m))return 'Too many attempts. Wait a minute and try again.';
+    if(/fetch|network|offline/i.test(m))return 'Could not reach the server.';
+    return m;}
+  function register(username,password){
+    var u=cleanName(username),bad=validate(u,password);if(bad)return Promise.reject(new Error(bad));
+    S.state='busy';emit();
+    return client().then(function(c){
+      if(cfg.registerVia==='function')return Promise.resolve(c.functions.invoke('nh-register',{body:{username:u,password:password}})).then(function(r){if(r&&r.error)throw r.error;if(r&&r.data&&r.data.error)throw new Error(r.data.error);return c.auth.signInWithPassword({email:u+'@'+DOMAIN,password:password});});
+      return c.auth.signUp({email:u+'@'+DOMAIN,password:password,options:{data:{username:u}}}).then(function(r){
+        if(r.error)throw r.error;
+        if(r.data&&r.data.session)return r;
+        // no session back = email confirmation is on (or the address already exists): try a direct login so the error is clear
+        return c.auth.signInWithPassword({email:u+'@'+DOMAIN,password:password});
+      });
+    }).then(function(r){if(r.error)throw r.error;return afterLogin(r.data.user,true);})
+      .catch(function(e){S.state=S.user?'in':'guest';S.lastError=friendly(e);emit();throw new Error(S.lastError);});
+  }
+  function login(username,password){
+    var u=cleanName(username);if(!u||!password)return Promise.reject(new Error('Enter your username and password.'));
+    S.state='busy';emit();
+    return client().then(function(c){return c.auth.signInWithPassword({email:u+'@'+DOMAIN,password:password});})
+      .then(function(r){if(r.error)throw r.error;return afterLogin(r.data.user,true);})
+      .catch(function(e){S.state=S.user?'in':'guest';S.lastError=friendly(e);emit();throw new Error(S.lastError);});
+  }
+  function afterLogin(user,explicit){
+    S.user=user;S.username=nameOf(user);S.state='in';S.lastError=null;S.initP=Promise.resolve(true);emit();
+    if(cfg.onAuth)try{cfg.onAuth(S);}catch(_){}
+    return firstSync(explicit);
+  }
+  function logout(){
+    var p=S.state==='in'?flush().catch(function(){}):Promise.resolve();
+    return p.then(function(){return client();}).then(function(c){return c.auth.signOut();}).catch(function(){}).then(function(){
+      S.user=null;S.username=null;S.state='guest';S.rev=0;clearLocal();emit();
+      if(cfg.onAuth)try{cfg.onAuth(S);}catch(_){}
+      if(cfg.reload)cfg.reload('logout');return true;
+    });
+  }
+  // ---------------- sync ----------------
+  function load(){return rpc('nh_load_profile',{}).then(function(d){d=d||{};return {rev:+d.rev||0,data:(d.data&&d.data.keys)?d.data:null,updated_at:d.updated_at||null};});}
+  function upload(keys,baseRev,force){
+    var snap=snapshot();if(keys)snap.keys=keys;
+    return rpc('nh_save_profile',{p_data:{v:1,at:snap.at,keys:snap.keys},p_base_rev:force?null:baseRev}).then(function(d){d=d||{};return {rev:+d.rev||0,conflict:!!d.conflict,data:d.data||null,dropped:snap.dropped};});
+  }
+  // explicit login: first sync decides how local (guest or same-account) progress and the cloud profile combine
+  function firstSync(explicit){
+    var m=meta(),uid=S.user.id;
+    return load().then(function(c){
+      var local=localKeys(),localIsGuest=!m.uid,localIsMine=m.uid===uid;
+      if(!c.data){ // brand-new account: guest progress becomes the account's profile; another account's leftovers do not
+        if(!localIsGuest&&!localIsMine){clearLocal();local={};}
+        return upload(local,0,true).then(function(r){setMeta({uid:uid,rev:r.rev,dirty:false,pushed:{},at:now()});S.rev=r.rev;S.lastSync=now();emit();return pushPbs().then(function(){return {action:'uploaded',reload:!localIsGuest&&!localIsMine};});});
+      }
+      var result;
+      if(localIsGuest)result=merge(local,c.data.keys);                       // guest -> account: keep the best of both
+      else if(localIsMine)result=(m.dirty&&c.rev<=m.rev)?merge(c.data.keys,local):c.data.keys; // same account, this device has unsaved changes
+      else result=c.data.keys;                                              // another account was on this device: the cloud copy wins
+      var changedLocal=JSON.stringify(sortObj(result))!==JSON.stringify(sortObj(local));
+      var changedCloud=JSON.stringify(sortObj(result))!==JSON.stringify(sortObj(c.data.keys));
+      applyKeys(result,true);
+      var up=changedCloud?upload(result,c.rev,true):Promise.resolve({rev:c.rev});
+      return up.then(function(r){setMeta({uid:uid,rev:r.rev,dirty:false,pushed:(localIsMine&&m.pushed)||{},at:now()});S.rev=r.rev;S.lastSync=now();emit();
+        return pushPbs().then(function(){return {action:localIsGuest?'merged':'loaded',reload:changedLocal};});});
+    }).then(function(res){if(res.reload&&cfg.reload)cfg.reload('login');return res;})
+      .catch(function(e){S.lastError=err(e);emit();throw e;});
+  }
+  // page load with a saved session: pull a newer cloud copy (saved from another device), push local unsaved changes
+  function startupSync(){
+    var m=meta(),uid=S.user.id;
+    if(m.uid!==uid)return firstSync(false).catch(function(){});
+    return load().then(function(c){
+      if(c.data&&c.rev>m.rev){
+        var result=m.dirty?merge(c.data.keys,localKeys()):c.data.keys;
+        var changedLocal=JSON.stringify(sortObj(result))!==JSON.stringify(sortObj(localKeys()));
+        applyKeys(result,true);
+        var up=m.dirty?upload(result,c.rev,true):Promise.resolve({rev:c.rev});
+        return up.then(function(r){setMeta({uid:uid,rev:r.rev,dirty:false,pushed:m.pushed||{},at:now()});S.rev=r.rev;S.lastSync=now();emit();
+          if(changedLocal&&cfg.reload)cfg.reload('cloud-newer');});
+      }
+      S.rev=m.rev;S.lastSync=m.at||0;emit();
+      if(m.dirty||!c.data)return flush();
+    }).then(function(){return pushPbs();}).catch(function(e){S.lastError=err(e);emit();});
+  }
+  function sortObj(o){var r={},ks=Object.keys(o||{}).sort();for(var i=0;i<ks.length;i++)r[ks[i]]=o[ks[i]];return r;}
+  function markDirty(k){
+    if(S.applying||(k!==undefined&&!syncable(k)))return;
+    var m=meta();if(!m.dirty){m.dirty=true;setMeta(m);}
+    if(S.state!=='in')return;
+    if(S.flushT)cancel(S.flushT);
+    S.flushT=later(function(){S.flushT=null;flush().catch(function(){});},DEBOUNCE);
+  }
+  function flush(){
+    if(S.state!=='in'||!S.client)return Promise.resolve(false);
+    if(S.syncing){S.again=true;return S.syncing;}
+    var m=meta();
+    S.syncing=upload(null,m.rev,false).then(function(r){
+      if(r.conflict&&r.data&&r.data.keys){ // another device saved first: keep the best of both and save again
+        var merged=merge(localKeys(),r.data.keys);applyKeys(merged,false);
+        return upload(merged,r.rev,true);
+      }
+      return r;
+    }).then(function(r){var mm=meta();mm.uid=S.user.id;mm.rev=r.rev;mm.dirty=false;mm.at=now();setMeta(mm);S.rev=r.rev;S.lastSync=now();S.lastError=null;emit();return pushPbs();})
+      .then(function(){S.syncing=false;if(S.again){S.again=false;return flush();}return true;},
+            function(e){S.syncing=false;S.lastError=err(e);emit();throw e;});
+    return S.syncing;
+  }
+  // ---------------- PBs (Normal mode) -> nh_pbs, Apex, online map boards ----------------
+  function pbLid(k){var m;
+    if((m=/^no_hands_ascent_lvl(\d+)_normal_pb_v10$/.exec(k)))return +m[1];
+    if((m=/^no_hands_ranked_winter_r(\d)_normal_pb_v1$/.exec(k)))return 10+(+m[1]);
+    if((m=/^no_hands_ranked_spring_s(\d)_normal_pb_v1$/.exec(k)))return 14+(+m[1]);
+    return null;}
+  function localPbs(){var o={},ks=store.keys();for(var i=0;i<ks.length;i++){var lid=pbLid(ks[i]);if(lid===null)continue;var v=num(store.get(ks[i]));if(v&&v>0&&v<3600)o[lid]=Math.round(v*1000);}return o;}
+  function pushPbs(){
+    if(S.state!=='in'||!S.client)return Promise.resolve(0);
+    var m=meta(),pushed=m.pushed||{},pb=localPbs(),list=[];
+    for(var lid in pb)if(!pushed[lid]||pb[lid]<pushed[lid])list.push({map_lid:+lid,time_ms:pb[lid]});
+    if(!list.length)return Promise.resolve(0);
+    return rpc('nh_submit_pbs',{p_pbs:list}).then(function(){var mm=meta();mm.pushed=mm.pushed||{};list.forEach(function(e){mm.pushed[e.map_lid]=e.time_ms;});setMeta(mm);
+      if(S.username&&S.apexUser&&S.username===S.apexUser){list.forEach(function(e){var cur=S.apex[e.map_lid];if(!cur||e.time_ms/1000<cur)S.apex[e.map_lid]=e.time_ms/1000;});emit();}
+      return list.length;}).catch(function(e){S.lastError=err(e);return 0;});
+  }
+  // Apex = the Apex owner's live Normal-mode PB on every map, always read fresh from the server (never hardcoded)
+  function fetchApex(force){
+    if(!S.configured||!S.apexUser)return Promise.resolve(S.apex);
+    if(S.apexP)return S.apexP;
+    if(!force&&now()-S.apexAt<2500)return Promise.resolve(S.apex);
+    S.apexP=client().then(function(){return rpc('nh_apex_pbs',{p_username:S.apexUser});}).then(function(rows){
+      var o={};(rows||[]).forEach(function(r){if(r&&r.map_lid&&r.time_ms>0)o[r.map_lid]=r.time_ms/1000;});S.apex=o;S.apexAt=now();S.apexOk=true;S.apexP=null;emit();return o;
+    },function(e){S.apexP=null;S.apexAt=now();S.apexOk=false;S.lastApexError=err(e);emit();return S.apex;});
+    return S.apexP;
+  }
+  function mapBoard(lid,n){return client().then(function(){return rpc('nh_map_leaderboard',{p_map_lid:lid,p_limit:n||20});});}
+  return {S:S,init:init,register:register,login:login,logout:logout,markDirty:markDirty,flush:flush,pushPbs:pushPbs,
+    fetchApex:fetchApex,apex:function(lid){var v=S.apex[lid];return (v&&v>0)?v:null;},mapBoard:mapBoard,
+    isIn:function(){return S.state==='in';},username:function(){return S.username;},onChange:function(f){S.listeners.push(f);},
+    _merge:merge,_mergeKey:mergeKey,_snapshot:snapshot,_localKeys:localKeys,_meta:meta,_validate:validate,_syncable:syncable,_pbLid:pbLid};
+}
+
+  // =====================================================================================
+  // v6: accounts + cloud save (one shared Supabase client, persisted session 'nh_sb_auth_v6')
+  // =====================================================================================
+  function nhSbClient(){
+    if(!NH_SUPABASE_URL||!NH_SUPABASE_ANON_KEY||!window.supabase||!window.supabase.createClient)return null;
+    if(!window.__nhSb)window.__nhSb=window.supabase.createClient(NH_SUPABASE_URL,NH_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'nh_sb_auth_v6'}});
+    return window.__nhSb;
+  }
+  try{localStorage.removeItem('nh_sb_auth_v5');}catch(_){} // v5 anonymous sessions are gone (accounts were reset in v6)
+  var NHAccount=NHAccountCore({
+    getClient:function(){return nhSbReady.then(function(ok){return ok?nhSbClient():null;});},
+    store:NHStore,emailDomain:NH_ACCOUNT_EMAIL_DOMAIN,apexUser:NH_APEX_USERNAME,registerVia:NH_REGISTER_VIA,
+    reload:function(why){window.__nhReloadWhy=why;setTimeout(function(){location.reload();},why==='logout'?80:700);}
+  });
+  window.NHAccount=NHAccount;
+  window.__nhStoreHook=function(k){NHAccount.markDirty(k);};
+  if(NH_SUPABASE_URL&&NH_SUPABASE_ANON_KEY){NHAccount.init();NHAccount.fetchApex(true);}
 
 (function(){
   'use strict';
@@ -2678,9 +3025,11 @@ function NHOnlineCore(cfg){
 
 
       // ---- v10: ten-level order (P2 L4 -> L5, P2 L5 -> L7) ----
-      var NH_LEVEL_COUNT=10,NH_RANKED_FIRST=11,NH_MAX_LEVEL_ID=14;
-      function nhShort(l){return l>=NH_RANKED_FIRST?'R'+(l-10):'L'+l;}
-      function nhLong(l){return l>=NH_RANKED_FIRST?'Ranked R'+(l-10):'Level '+l;}
+      var NH_LEVEL_COUNT=10,NH_RANKED_FIRST=11,NH_WINTER_LAST=14,NH_SPRING_FIRST=15,NH_MAX_LEVEL_ID=18; // v6: + Spring Series S1-S4 (15-18)
+      function nhShort(l){return l>=NH_SPRING_FIRST?'S'+(l-14):l>=NH_RANKED_FIRST?'R'+(l-10):'L'+l;}
+      function nhLong(l){return l>=NH_SPRING_FIRST?'Spring S'+(l-14):l>=NH_RANKED_FIRST?'Ranked R'+(l-10):'Level '+l;}
+      function nhSeriesLast(l){return l>=NH_SPRING_FIRST?NH_MAX_LEVEL_ID:l>=NH_RANKED_FIRST?NH_WINTER_LAST:NH_LEVEL_COUNT;}
+      function nhRkPrefix(l){return l>=NH_SPRING_FIRST?'no_hands_ranked_spring_s'+(l-14):'no_hands_ranked_winter_r'+(l-10);}
       var NH_LEVEL_META={
         1:{name:'Foothill Cadence',height:5,baseHalfW:5.2,topHalfW:4.6},
         2:{name:'Switchback Pass',height:10,baseHalfW:4.9,topHalfW:4.0},
@@ -2696,7 +3045,12 @@ function NHOnlineCore(cfg){
         11:{name:'Evergreen Circuit',height:3,baseHalfW:4.6,topHalfW:4.4},
         12:{name:'Frostpine Chicane',height:4,baseHalfW:4.4,topHalfW:4.2},
         13:{name:'Tinsel Switchback',height:5,baseHalfW:4.4,topHalfW:4.2},
-        14:{name:'Starlight Grand Prix',height:6,baseHalfW:4.6,topHalfW:4.2}
+        14:{name:'Starlight Grand Prix',height:6,baseHalfW:4.6,topHalfW:4.2},
+        // v6 Ranked: Spring Series (cherry-blossom racetracks, no obstacles)
+        15:{name:'Sakura Avenue',height:3,baseHalfW:4.6,topHalfW:4.4},
+        16:{name:'Dragon Gate Chicane',height:4,baseHalfW:4.5,topHalfW:4.3},
+        17:{name:'Lantern Hairpins',height:5,baseHalfW:4.5,topHalfW:4.3},
+        18:{name:'Golden Pagoda GP',height:6,baseHalfW:4.6,topHalfW:4.3}
       };
       (function(){for(var k=1;k<=NH_MAX_LEVEL_ID;k++){var m=NH_LEVEL_META[k];var c=LEVELS[k]||{id:k,segments:300,gateUs:[],waypoints:[new THREE.Vector3(-84,0,-22),new THREE.Vector3(-84,1,20)],obstacles:[]};c.id=k;c.name=m.name;c.height=m.height;c.baseHalfW=m.baseHalfW;c.topHalfW=m.topHalfW;LEVELS[k]=c;}})();
       // ---- P2 path builder ----
@@ -2934,6 +3288,10 @@ var NH_LEVEL_SPECS={
 // gentle raised-cosine rolls ('elev') and side-by-side start/finish straights.
 (function(){var R={"11":{"height":3,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":40,"b":240,"h":3},{"a":300,"b":480,"h":2}],"ops":[{"s":46},{"t":50,"r":34},{"t":-50,"r":34},{"s":16,"f":[{"type":"gate","a":6}]},{"t":100,"r":22},{"s":12},{"t":-45,"r":26},{"t":125,"r":20},{"s":86.8,"f":[{"type":"gate","a":8},{"type":"barrier","a":40,"lat":-0.42},{"type":"barrier","a":62,"lat":0.42}]},{"t":45,"r":26},{"t":-45,"r":26},{"t":90,"r":20},{"s":75.6,"f":[{"type":"gate","a":10},{"type":"barrier","a":42,"lat":0.4}]},{"t":90,"r":20},{"s":30}]},"12":{"height":4,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":60,"b":280,"h":4},{"a":330,"b":520,"h":2.5}],"ops":[{"s":78,"f":[{"type":"gate","a":40}]},{"t":30,"r":30},{"t":-120,"r":18},{"s":20},{"t":40,"r":15},{"t":-40,"r":15},{"s":24},{"t":-90,"r":16},{"s":40,"f":[{"type":"wall","a":13,"lat0":-1,"lat1":0.05},{"type":"wall","a":31,"lat0":-0.05,"lat1":1}]},{"t":60,"r":15},{"t":-60,"r":15},{"s":37.2,"f":[{"type":"gate","a":3},{"type":"wall","a":14,"lat0":-0.05,"lat1":1},{"type":"wall","a":30,"lat0":-1,"lat1":0.05}]},{"t":-50,"r":15},{"t":50,"r":15},{"s":20,"f":[{"type":"barrier","a":11,"lat":0}]},{"t":-90,"r":16},{"s":30,"f":[{"type":"gap2","a":14,"c":0.3}]},{"t":45,"r":15},{"t":-45,"r":15},{"s":25.9,"f":[{"type":"gate","a":6}]},{"t":-90,"r":20},{"s":70}]},"13":{"height":5,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":30,"b":300,"h":5},{"a":360,"b":600,"h":3}],"ops":[{"s":34},{"t":90,"r":20},{"s":46,"f":[{"type":"gate","a":6}]},{"t":-90,"r":13,"f":[{"type":"width","a":-6,"b":57,"hw":5}]},{"s":10},{"t":-90,"r":13},{"s":50,"f":[{"type":"width","a":7,"b":43,"hw":2.8}]},{"t":90,"r":13,"f":[{"type":"width","a":-6,"b":57,"hw":5}]},{"s":10},{"t":90,"r":13},{"s":72,"f":[{"type":"gate","a":2},{"type":"width","a":8,"b":68,"hw":3.4},{"type":"gap2","a":22,"c":0.3},{"type":"gap2","a":40,"c":-0.3},{"type":"gap2","a":58,"c":0.3}]},{"t":90,"r":24},{"s":104,"f":[{"type":"gate","a":20},{"type":"barrier","a":50,"lat":-0.4},{"type":"barrier","a":72,"lat":0.4}]},{"t":90,"r":22},{"s":86,"f":[{"type":"wall","a":30,"lat0":-1,"lat1":0.05},{"type":"wall","a":48,"lat0":-0.05,"lat1":1}]},{"t":90,"r":22},{"s":30}]},"14":{"height":6,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":60,"b":380,"h":6},{"a":430,"b":640,"h":3.5}],"ops":[{"s":100,"f":[{"type":"gate","a":60}]},{"t":50,"r":60},{"s":40},{"t":60,"r":55},{"s":40,"f":[{"type":"gate","a":6}]},{"t":-60,"r":16},{"t":60,"r":16},{"t":70,"r":20},{"s":28.2,"f":[{"type":"barrier","a":14,"lat":0}]},{"t":60,"r":50},{"s":160.5,"f":[{"type":"gate","a":8},{"type":"wall","a":46,"lat0":-1,"lat1":0.05},{"type":"wall","a":64,"lat0":-0.05,"lat1":1},{"type":"width","a":80,"b":118,"hw":3.4},{"type":"gap2","a":90,"c":0.3},{"type":"gap2","a":108,"c":-0.3},{"type":"barrier","a":138,"lat":0}]},{"t":-50,"r":16},{"t":50,"r":16},{"t":120,"r":18},{"s":32}]}};for(var k in R)NH_LEVEL_SPECS[k]=R[k];})();
 
+// NO HANDS v6 Ranked — Spring Series circuits (ids 15-18): cherry-blossom racetracks, NO obstacles (no barrier / wall / gap2),
+// same start grid and lap closure as the winter circuits; 'gate' features are the Easy-mode checkpoints (torii arches).
+(function(){var R={"15":{"height":3,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":50,"b":230,"h":2.5},{"a":300,"b":470,"h":3}],"ops":[{"s":50},{"t":40,"r":40},{"t":-40,"r":40},{"s":20,"f":[{"type":"gate","a":8}]},{"t":90,"r":26},{"s":26.1},{"t":-60,"r":30},{"t":150,"r":24},{"s":95.3,"f":[{"type":"gate","a":10}]},{"t":45,"r":30},{"t":-45,"r":30},{"t":90,"r":22},{"s":60,"f":[{"type":"gate","a":12}]},{"t":-30,"r":40},{"t":30,"r":40},{"t":90,"r":20},{"s":28}]},"16":{"height":4,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":40,"b":260,"h":3.5},{"a":320,"b":540,"h":3}],"ops":[{"s":70,"f":[{"type":"gate","a":36}]},{"t":-35,"r":30},{"t":70,"r":16},{"t":-125,"r":20},{"s":30.8},{"t":-45,"r":15},{"t":45,"r":15},{"s":26},{"t":-90,"r":18},{"s":128.5,"f":[{"type":"gate","a":6}]},{"t":50,"r":16},{"t":-50,"r":16},{"t":-90,"r":22},{"s":60},{"t":-45,"r":15},{"t":45,"r":15},{"s":24,"f":[{"type":"gate","a":6}]},{"t":-90,"r":20},{"s":64}]},"17":{"height":5,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":40,"b":310,"h":5},{"a":370,"b":610,"h":3.5}],"ops":[{"s":36},{"t":90,"r":20},{"s":40,"f":[{"type":"gate","a":6}]},{"t":-90,"r":13,"f":[{"type":"width","a":-6,"b":57,"hw":5}]},{"s":10},{"t":-90,"r":13},{"s":44},{"t":90,"r":13,"f":[{"type":"width","a":-6,"b":57,"hw":5}]},{"s":10},{"t":90,"r":13},{"s":31.6,"f":[{"type":"gate","a":4}]},{"t":45,"r":30},{"t":-45,"r":30},{"t":90,"r":24},{"s":80.4,"f":[{"type":"gate","a":20}]},{"t":90,"r":22},{"s":58},{"t":-30,"r":30},{"t":30,"r":30},{"t":90,"r":22},{"s":30}]},"18":{"height":6,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":60,"b":390,"h":6},{"a":440,"b":660,"h":3.5}],"ops":[{"s":104,"f":[{"type":"gate","a":60}]},{"t":45,"r":62},{"s":34},{"t":65,"r":52},{"s":36,"f":[{"type":"gate","a":8}]},{"t":-55,"r":18},{"t":55,"r":18},{"t":70,"r":22},{"s":39.8},{"t":60,"r":48},{"s":147.4,"f":[{"type":"gate","a":12}]},{"t":-45,"r":17},{"t":45,"r":17},{"t":120,"r":19},{"s":32}]}};for(var k in R)NH_LEVEL_SPECS[k]=R[k];})();
+
       // ===== P2: designed level layouts, terrain, gradient cadence =====
       // Each level is built from a spec of straights/arcs (pathlib) plus placed features.
       // Feature distances are metres along the road; they are converted to u (0..1) once at boot.
@@ -2948,10 +3306,14 @@ var NH_LEVEL_SPECS={
         8:{tag:'Grade Swings',intro:'L8 Rollercoaster Ridge: steep climbs drop straight into blind descents. Snap your beat slow, fast, slow with the slope.'},
         9:{tag:'Narrow Ledges',intro:'L9 Razor Ledge: ledges barely wider than the bike, double-apex hairpins and icy inside shortcuts. Zero margin for wobble.'},
         10:{tag:'Speedrun Exam',intro:'L10 Above the Clouds: no recovery straights. Gusty bridge, icy hairpin, blind jump into gates, then the summit push.'},
-        11:{tag:'Flow & Rhythm',intro:'R1 Evergreen Circuit (Ranked solo test): flowing S-bends and sweeping apexes. Clean pavement, so it is all cadence and line.'},
-        12:{tag:'Barrier Chicanes',intro:'R2 Frostpine Chicane (Ranked solo test): barrier-lined chicanes and tight corner entries. Set your line before each wall.'},
-        13:{tag:'Double Apex',intro:'R3 Tinsel Switchback (Ranked solo test): double-apex hairpins, narrow precision straights and staggered barrier gates.'},
-        14:{tag:'Sweepers & Tech',intro:'R4 Starlight Grand Prix (Ranked solo test): fast sweepers feed tight barrier sections. Pure time-trial mastery.'}
+        11:{tag:'Flow & Rhythm',intro:'R1 Evergreen Circuit (Winter Series): flowing S-bends and sweeping apexes. Clean pavement, so it is all cadence and line.'},
+        12:{tag:'Barrier Chicanes',intro:'R2 Frostpine Chicane (Winter Series): barrier-lined chicanes and tight corner entries. Set your line before each wall.'},
+        13:{tag:'Double Apex',intro:'R3 Tinsel Switchback (Winter Series): double-apex hairpins, narrow precision straights and staggered barrier gates.'},
+        14:{tag:'Sweepers & Tech',intro:'R4 Starlight Grand Prix (Winter Series): fast sweepers feed tight barrier sections. Pure time-trial mastery.'},
+        15:{tag:'Flowing Sweepers',intro:'S1 Sakura Avenue (Spring Series): cherry-blossom S-bends under torii gates. No obstacles at all, just cadence and line.'},
+        16:{tag:'Lefty Chicanes',intro:'S2 Dragon Gate Chicane (Spring Series): a left-handed lap of quick chicanes. Watch for the paper dragon near the finish.'},
+        17:{tag:'Double Hairpins',intro:'S3 Lantern Hairpins (Spring Series): Lantern Festival dusk, narrow double hairpins and long lantern-lit straights.'},
+        18:{tag:'Fast & Technical',intro:'S4 Golden Pagoda GP (Spring Series): fast sweepers round the five-tier pagoda, tight esses and New Year fireworks.'}
       };
       function p2JumpNeed(len){
         // minimum take-off speed for a 0.9 m lip (slope 0.225) and a landing 1.5 m lower, plus 0.8 m margin
@@ -3544,6 +3906,7 @@ var NH_LEVEL_SPECS={
         if(nhWX.pengIM&&nhWX.pengIM.lid===k)nhWX.pengIM=null;
         if(nhWX.santa&&nhWX.santa.lid===k)nhWX.santa=null;
         if(nhWX.tree&&nhWX.tree.lid===k)nhWX.tree=null;
+        nhSPRelease(k);
         if(k===5)nhWorld.moorPines=null;
       }
       // ghost: a rigid translucent copy -> no shadow casting, parts merged per shading class (Santa hat kept separate so it can still toggle)
@@ -3689,6 +4052,8 @@ var NH_LEVEL_SPECS={
           nhMerge(grp,mist2,new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0.34,depthWrite:false,roughness:1,flatShading:false}),false);
         }else if(kind==='winter'){
           nhBuildWinterProps(lid,grp);
+        }else if(kind==='spring'){
+          nhBuildSpringProps(lid,grp);
         }else if(kind==='clouds'){
           var cs=[],cs2=[];
           for(var t3=0;t3<1100;t3++){var x=-620+nhRand(seed+t3)*1240,z=-560+nhRand(seed+t3*1.9)*1240,r=8+nhRand(seed+t3*2.7)*22;if(!nhTrackClear(x,z,r*0.9+3))continue;(t3%3?cs:cs2).push(nhGeo(new THREE.IcosahedronGeometry(1,2),x,-4.5+nhRand(t3*5)*3.5,z,r,r*0.42,r*(0.7+nhRand(t3)*0.5),nhRand(t3*7)*3));}
@@ -3732,6 +4097,7 @@ var NH_LEVEL_SPECS={
         if(P){nhParticles.material.color.setHex(P.color);nhParticles.material.size=P.size;nhParticles.material.opacity=P.opacity;nhParticles.userData=P;}
         nhBiomeCur=lid;
         nhWXOnBiome(lid);
+        nhSPOnBiome(lid);
       }
       function nhBiomeAnimate(now){
         nhWinterAnimate(now);
@@ -4363,7 +4729,392 @@ var NH_LEVEL_SPECS={
           nhWinterAnim.push({lid:lid,kind:'aurora',bands:bands});
         }
       }
+
+      // ===== v6 Ranked Spring Series (S1-S4 = level ids 15-18): Japanese cherry-blossom circuits with Lunar New Year details =====
+      // Purely visual (no colliders, no obstacles). Static props are merged per material like the winter maps; the dragon,
+      // petals and fireworks are the only per-frame objects.
+      var nhSP={stats:{},petals:null,dragon:null,fw:null,last:0};
+      window.__nhSpring=nhSP.stats;
+      function nhIsSpringLevel(l){return l>=NH_SPRING_FIRST&&l<=NH_MAX_LEVEL_ID;}
+      function nhSPStat(lid){return nhSP.stats[lid]||(nhSP.stats[lid]={});}
+      var NH_CJK_FONT='"Noto Serif CJK JP","Noto Sans CJK JP","Hiragino Mincho ProN","Yu Mincho","MS Mincho","Songti SC",serif';
+      // canvas text texture that can draw kanji (vertical = one glyph per row, for nobori banners)
+      function nhKanjiTex(txt,bg,fg,trim,w,h,vertical,sub){
+        var cv=document.createElement('canvas');cv.width=w||256;cv.height=h||256;var cx=cv.getContext('2d');
+        cx.fillStyle=bg;cx.fillRect(0,0,cv.width,cv.height);
+        if(trim){cx.strokeStyle=trim;cx.lineWidth=Math.max(6,cv.width*0.035);cx.strokeRect(cx.lineWidth/2+4,cx.lineWidth/2+4,cv.width-cx.lineWidth-8,cv.height-cx.lineWidth-8);}
+        cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='middle';
+        if(vertical){var ch=Array.from(txt),n=ch.length,step=(cv.height*0.84)/n,fs=Math.min(cv.width*0.7,step*0.92);cx.font='900 '+Math.round(fs)+'px '+NH_CJK_FONT;
+          for(var i=0;i<n;i++)cx.fillText(ch[i],cv.width/2,cv.height*0.08+step*(i+0.5));}
+        else{var fs2=Math.round(cv.height*(sub?0.5:0.62));cx.font='900 '+fs2+'px '+NH_CJK_FONT;cx.fillText(txt,cv.width/2,cv.height*(sub?0.4:0.53));
+          if(sub){cx.font='800 '+Math.round(cv.height*0.2)+'px "Courier New",monospace';cx.fillText(sub,cv.width/2,cv.height*0.8);}}
+        var t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return t;
+      }
+      function nhPetalTex(){
+        if(nhPetalTex.t)return nhPetalTex.t;
+        var cv=document.createElement('canvas');cv.width=cv.height=32;var cx=cv.getContext('2d');
+        cx.translate(16,16);cx.rotate(0.5);var g=cx.createRadialGradient(0,2,0,0,2,14);g.addColorStop(0,'rgba(255,240,246,1)');g.addColorStop(0.7,'rgba(255,183,206,0.95)');g.addColorStop(1,'rgba(255,160,190,0)');
+        cx.fillStyle=g;cx.beginPath();cx.moveTo(0,13);cx.bezierCurveTo(11,7,10,-8,3,-12);cx.lineTo(0,-8);cx.lineTo(-3,-12);cx.bezierCurveTo(-10,-8,-11,7,0,13);cx.fill();
+        nhPetalTex.t=new THREE.CanvasTexture(cv);return nhPetalTex.t;
+      }
+      // spring biomes (sky / light / ground palettes) — see NH_BIOMES[11..14] for the winter equivalents
+      (function(){
+        var base={rock:0x7d7a78,granite:0x9a9692,snow:0xffffff,river:0x6fb4b0,bank:0xb8c4a0,trunk:0x4a3222,props:'spring',hide:['meadow','river','bank']};
+        function S(o){var r={};for(var k in base)r[k]=base[k];for(var k2 in o)r[k2]=o[k2];return r;}
+        NH_BIOMES[15]=S({name:'Sakura Morning',sky:[0x3a6fb0,0x7fb0e0,0xf8dbe6,0xf3e6ea],bg:0x9cc4e8,fog:[0xf2dde6,0.0030],hemi:[0xfff0f5,0x8aa070,0.95],sun:[0xfff0dc,1.45,-140,90,80],rim:[0xffc8dc,0.45],exp:1.0,
+          valley:0x9cc67c,meadow:0xa8cf86,dpeak:0x8fa6c4,dsnow:0xfafafe,pineD:0x2f5d3a,pineL:0x46784a,cliff:0x8e8a84,
+          particles:{color:0xffd3e2,count:700,size:0.12,fall:0.55,drift:0.9,opacity:0.9},
+          sp:{seed:15,trees:170,far:230,lanternEvery:24,redEvery:34,strings:1,houses:6,bridges:2,pagoda:3,firecrackers:0,zodiac:0,fireworks:0,
+            nobori:['桜','春','福','祭'],signs:[[0.18,'桜坂','SAKURA HILL'],[0.52,'花見','HANAMI BEND'],[0.8,'福','GOOD FORTUNE']],plaque:'福',tag:'桜 SAKURA',stars:0}});
+        NH_BIOMES[16]=S({name:'Dragon Gate Noon',sky:[0x2a68c8,0x5d9ae0,0xd4e8f6,0xe8eedd],bg:0x7fb0e0,fog:[0xdfe8ee,0.0028],hemi:[0xf4f8ff,0x86a06a,1.0],sun:[0xfff6e6,1.6,-90,120,60],rim:[0xffd2b0,0.4],exp:0.98,
+          valley:0x8fc070,meadow:0x9ccc7c,dpeak:0x86a0c0,dsnow:0xfafafe,pineD:0x2a5634,pineL:0x3f7044,cliff:0x8a8680,
+          particles:{color:0xffe0ea,count:700,size:0.12,fall:0.6,drift:1.0,opacity:0.9},
+          sp:{seed:16,trees:150,far:220,lanternEvery:26,redEvery:24,strings:0,houses:8,bridges:3,pagoda:3,firecrackers:1,zodiac:0,fireworks:0,dragon:1,
+            nobori:['龍','福','春','門'],signs:[[0.14,'龍門','DRAGON GATE'],[0.47,'舞龍','DRAGON DANCE'],[0.78,'爆竹','FIRECRACKERS']],plaque:'龍',tag:'龍 DRAGON',stars:0}});
+        NH_BIOMES[17]=S({name:'Lantern Festival Dusk',sky:[0x1a1440,0x4a2a6a,0xf09070,0x6a3a5a],bg:0x4a2a6a,fog:[0x8a5a78,0.0042],hemi:[0xffd0c0,0x3a3050,0.78],sun:[0xff9a5a,0.95,-160,22,-60],rim:[0xffa0d0,0.55],exp:1.1,
+          valley:0x7a9a6a,meadow:0x86a676,dpeak:0x6a5a8a,dsnow:0xf0dce8,pineD:0x22402e,pineL:0x30563c,cliff:0x7a6a74,
+          particles:{color:0xffc6da,count:700,size:0.12,fall:0.5,drift:0.8,opacity:0.88},
+          sp:{seed:17,trees:150,far:210,lanternEvery:16,redEvery:18,strings:1,houses:7,bridges:2,pagoda:3,firecrackers:1,zodiac:0,fireworks:0,
+            nobori:['灯','祭','福','春'],signs:[[0.12,'灯籠','LANTERN ROW'],[0.42,'元宵','LANTERN FESTIVAL'],[0.74,'福','GOOD FORTUNE']],plaque:'福',tag:'灯 LANTERNS',stars:160}});
+        NH_BIOMES[18]=S({name:'Golden Pagoda Hour',sky:[0x2a3a78,0x6a70b0,0xffc890,0xe8b890],bg:0x6a70b0,fog:[0xf0c8a0,0.0034],hemi:[0xffe8d0,0x7a7a5a,0.9],sun:[0xffc070,1.35,-150,40,70],rim:[0xffb0a0,0.5],exp:1.04,
+          valley:0x9ab872,meadow:0xa6c47e,dpeak:0x8a86a8,dsnow:0xfff0e4,pineD:0x2c4e30,pineL:0x426a40,cliff:0x8a7c6c,
+          particles:{color:0xffd6e2,count:700,size:0.12,fall:0.55,drift:0.9,opacity:0.9},
+          sp:{seed:18,trees:170,far:240,lanternEvery:22,redEvery:28,strings:0,houses:6,bridges:2,pagoda:5,firecrackers:0,zodiac:1,fireworks:1,
+            nobori:['金','福','春','祭'],signs:[[0.16,'五重塔','FIVE-STOREY PAGODA'],[0.5,'新年','LUNAR NEW YEAR'],[0.82,'福','GOOD FORTUNE']],plaque:'福',tag:'塔 PAGODA',stars:60}});
+      })();
+
+      function nhBuildSpringProps(lid,grp){
+        var B=NH_BIOMES[lid],C=B.sp,seed=lid*1000+11;
+        var _st0=nhSPStat(lid);for(var _k0 in _st0)delete _st0[_k0];var st=nhSPStat(lid);
+        var VERM=0xd8362a,BLACK=0x1d1b1b,GOLD=0xf2c443,STONE=0x9a958c,WOOD=0x6b4a2e;
+        var M={bl:[nhMat(0xf9b4c9,{roughness:0.85,emissive:0xf9b4c9,emissiveIntensity:0.08}),nhMat(0xfcd3df,{roughness:0.85,emissive:0xfcd3df,emissiveIntensity:0.08}),nhMat(0xf48fb1,{roughness:0.85,emissive:0xf48fb1,emissiveIntensity:0.07}),nhMat(0xffe8ef,{roughness:0.85,emissive:0xffe8ef,emissiveIntensity:0.08})],
+          bark:nhMat(0x4a3024),carpet:nhMat(0xf7c6d4,{roughness:1,flatShading:false}),verm:nhMat(VERM,{roughness:0.55}),black:nhMat(BLACK,{roughness:0.6}),gold:nhMat(GOLD,{metalness:0.5,roughness:0.35,emissive:0x5a3a00,emissiveIntensity:0.5}),
+          stone:nhMat(STONE),stoneD:nhMat(0x77726a),wood:nhMat(WOOD),wall:nhMat(0xf2ead8,{roughness:0.8}),roof:nhMat(0x3a3f4a,{roughness:0.7}),pond:new THREE.MeshStandardMaterial({color:0x5aa49c,roughness:0.15,metalness:0.2,transparent:true,opacity:0.92}),
+          koi:nhMat(0xff7a2a,{roughness:0.5}),lamp:new THREE.MeshBasicMaterial({color:0xffd27a}),red:new THREE.MeshBasicMaterial({color:0xe23a2a}),win:new THREE.MeshBasicMaterial({color:0xffc070}),
+          kerbR:nhMat(0xd8342c,{roughness:0.7,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),kerbW:nhMat(0xf2f2ee,{roughness:0.7,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),grass:nhMat(0x7fb060)};
+        var L={bl:[[],[],[],[]],bark:[],carpet:[],verm:[],black:[],gold:[],stone:[],stoneD:[],wood:[],wall:[],roof:[],pond:[],koi:[],lamp:[],red:[],win:[],kR:[],kW:[],grass:[]};
+        var glowWarm=[],glowRed=[],glowGold=[];
+        var occ=[],N=samples.length-1,cen=nhGiantTreeSpot();
+        var pagSpot=(C.pagoda===5&&cen.clr>=13)?cen:null;
+        if(pagSpot)occ.push([pagSpot.x,pagSpot.z,12]);
+        function nearGate(u,du){for(var i=0;i<gateUs.length;i++)if(Math.abs(gateUs[i]-u)<du)return true;return u<du||u>0.992-du;}
+        // 1) cherry trees: dark trunk + two branches + clusters of blossom in four pinks, petal carpet underneath
+        var trees=0;
+        function sakura(x,z,h,r,big){
+          if(!nhFree(occ,x,z,1.2*h))return;occ.push([x,z,1.4*h]);trees++;
+          var lean=(r-0.5)*0.6,tx=x+Math.cos(r*6.3)*lean*h,tz=z+Math.sin(r*6.3)*lean*h,ty=-0.85+2.3*h;
+          L.bark.push(nhRod(x,-0.9,z,tx,ty,tz,0.2*h,6));
+          var nb=big?4:3;for(var b=0;b<nb;b++){var a=r*9+b*(6.283/nb),bx=tx+Math.cos(a)*1.5*h,bz=tz+Math.sin(a)*1.5*h,by=ty+0.7*h+nhRand(x+b)*0.6*h;
+            L.bark.push(nhRod(tx,ty-0.3*h,tz,bx,by,bz,0.1*h,5));
+            L.bl[(b+Math.floor(r*4))%4].push(nhGeo(new THREE.IcosahedronGeometry(1,0),bx,by+0.35*h,bz,(1.25+nhRand(z+b)*0.5)*h,(0.95+nhRand(x*z+b)*0.3)*h,(1.25+nhRand(b-z)*0.5)*h,a));}
+          L.bl[Math.floor(r*4)%4].push(nhGeo(new THREE.IcosahedronGeometry(1,0),tx,ty+1.35*h,tz,1.55*h,1.15*h,1.55*h,r*3));
+          if(big)L.carpet.push(nhGeo(new THREE.CircleGeometry(1,10).rotateX(-Math.PI/2),tx,-0.82,tz,2.6*h,1,2.1*h,r*5));
+        }
+        nhScatter(C.trees,seed,4.5,48,3.2).forEach(function(p){sakura(p.x,p.z,0.95+p.r*0.6,p.r,true);});
+        nhScatter(C.far,seed+1,48,180,7).forEach(function(p){sakura(p.x,p.z,1.4+p.r*1.1,p.r,false);});
+        // two signature trees right beside the start and the finish
+        [0.035,0.97].forEach(function(u,j){var s=sampleAtU(u);for(var sd=-1;sd<=1;sd+=2){var q=s.pt.clone().addScaledVector(s.right,sd*(s.halfW+4.6));if(nhTrackClear(q.x,q.z,3.4))sakura(q.x,q.z,1.35,0.3+j*0.4,true);}});
+        st.cherryTrees=trees;
+        // 2) racetrack kerbs on the apexes (red / white) and low grass verges
+        for(var i=3;i<N-3;i++){
+          var s=samples[i],a=samples[i-3],b=samples[i+3];
+          var dx=b.tan.x-a.tan.x,dz=b.tan.z-a.tan.z,ds=b.pt.distanceTo(a.pt)||1,k=Math.hypot(dx,dz)/ds;
+          var inside=Math.sign(dx*s.right.x+dz*s.right.z)||1,hw=s.halfW;
+          if(k>1/48){var kp=s.pt.clone().addScaledVector(s.right,inside*(hw-0.26));((i%2)?L.kR:L.kW).push(nhGeo(new THREE.BoxGeometry(0.5,0.05,0.95),kp.x,s.pt.y+0.02,kp.z,1,1,1,s.yaw));}
+        }
+        // 3) stone toro lanterns lining the circuit (warm light)
+        var dS=(samples[1].pt.distanceTo(samples[0].pt))||0.9,step=Math.max(6,Math.round(C.lanternEvery/dS)),toro=0;
+        for(var li=Math.round(step/2),side=1;li<N-2;li+=step,side=-side){
+          var s2=samples[li];if(nearGate(s2.u!==undefined?s2.u:li/N,0.012))continue;
+          var lp=s2.pt.clone().addScaledVector(s2.right,side*(s2.halfW+1.2)),y0=s2.pt.y-0.1,ry=s2.yaw;
+          L.stoneD.push(nhGeo(new THREE.BoxGeometry(0.56,y0+0.85,0.56),lp.x,(y0-0.85)/2,lp.z,1,1,1,ry));
+          L.stone.push(nhGeo(new THREE.BoxGeometry(0.7,0.25,0.7),lp.x,y0+0.12,lp.z,1,1,1,ry));
+          L.stone.push(nhGeo(new THREE.CylinderGeometry(0.14,0.18,1.1,8),lp.x,y0+0.8,lp.z));
+          L.stoneD.push(nhGeo(new THREE.BoxGeometry(0.62,0.14,0.62),lp.x,y0+1.4,lp.z,1,1,1,ry));
+          L.lamp.push(nhGeo(new THREE.BoxGeometry(0.42,0.42,0.42),lp.x,y0+1.68,lp.z,1,1,1,ry));
+          L.stoneD.push(nhGeo(new THREE.ConeGeometry(0.62,0.42,4),lp.x,y0+2.1,lp.z,1,1,1,ry+0.785));
+          L.stone.push(nhGeo(new THREE.SphereGeometry(0.1,6,4),lp.x,y0+2.38,lp.z));
+          glowWarm.push(lp.x,y0+1.68,lp.z);toro++;
+        }
+        st.stoneLanterns=toro;
+        // 4) Lunar New Year: red paper lanterns on black poles (+ firecracker strings on S2 / S3), gold 福 tags
+        var stepR=Math.max(8,Math.round(C.redEvery/dS)),reds=0,crackers=0;
+        for(var ri=Math.round(stepR*0.75),side2=-1;ri<N-4;ri+=stepR,side2=-side2){
+          var s3=samples[ri];if(nearGate(ri/N,0.01))continue;
+          var rp=s3.pt.clone().addScaledVector(s3.right,side2*(s3.halfW+1.8)),top=s3.pt.y+3.4,bot=-0.85;
+          L.black.push(nhGeo(new THREE.BoxGeometry(0.12,top-bot,0.12),rp.x,(top+bot)/2,rp.z,1,1,1,s3.yaw));
+          var arm=rp.clone().addScaledVector(s3.right,-side2*0.75);
+          L.black.push(nhRod(rp.x,top-0.05,rp.z,arm.x,top-0.05,arm.z,0.045,5));
+          L.red.push(nhGeo(new THREE.SphereGeometry(0.42,10,8),arm.x,top-0.72,arm.z,1,1.22,1));
+          L.gold.push(nhGeo(new THREE.CylinderGeometry(0.2,0.2,0.1,10),arm.x,top-0.2,arm.z));L.gold.push(nhGeo(new THREE.CylinderGeometry(0.2,0.2,0.1,10),arm.x,top-1.24,arm.z));
+          L.red.push(nhGeo(new THREE.BoxGeometry(0.05,0.45,0.05),arm.x,top-1.5,arm.z));
+          glowRed.push(arm.x,top-0.72,arm.z);reds++;
+          if(C.firecrackers&&reds%2===0){ // a hanging string of firecrackers on the pole
+            for(var f=0;f<9;f++){var fy=top-0.6-f*0.24;[-1,1].forEach(function(e){var fx=rp.x+s3.right.x*side2*0.0+Math.cos(s3.yaw)*e*0.13,fz=rp.z-Math.sin(s3.yaw)*e*0.13;L.red.push(nhGeo(new THREE.CylinderGeometry(0.045,0.045,0.2,6),fx,fy,fz,1,1,1,0));});L.gold.push(nhGeo(new THREE.BoxGeometry(0.06,0.04,0.06),rp.x,fy+0.1,rp.z));}
+            crackers++;
+          }
+        }
+        st.redLanterns=reds;st.firecrackerStrings=crackers;
+        // 5) red lantern strings across the straights (S1 / S3)
+        var strings=0;
+        if(C.strings){var lastS=-999;
+          for(var si=30;si<N-30;si++){if(si-lastS<Math.round(44/dS))continue;var sA=samples[si-6],sB=samples[si+6];if(Math.hypot(sB.tan.x-sA.tan.x,sB.tan.z-sA.tan.z)>0.05)continue;if(nearGate(si/N,0.03))continue;
+            var s4=samples[si];lastS=si;strings++;var span=s4.halfW+1.6,yT=s4.pt.y+5.0;
+            [-1,1].forEach(function(sd){var q=s4.pt.clone().addScaledVector(s4.right,sd*span);L.black.push(nhGeo(new THREE.BoxGeometry(0.13,yT+0.85,0.13),q.x,(yT-0.85)/2,q.z,1,1,1,s4.yaw));});
+            for(var e=1;e<=8;e++){var fr=e/9,q2=s4.pt.clone().addScaledVector(s4.right,-span+2*span*fr),yy=yT-0.15-Math.sin(Math.PI*fr)*0.9;
+              L.red.push(nhGeo(new THREE.SphereGeometry(0.26,8,6),q2.x,yy-0.3,q2.z,1,1.25,1));L.gold.push(nhGeo(new THREE.CylinderGeometry(0.12,0.12,0.07,8),q2.x,yy-0.02,q2.z));glowRed.push(q2.x,yy-0.3,q2.z);}
+            for(var e2=0;e2<16;e2++){var f1=e2/16,f2=(e2+1)/16,p1=s4.pt.clone().addScaledVector(s4.right,-span+2*span*f1),p2=s4.pt.clone().addScaledVector(s4.right,-span+2*span*f2);
+              L.black.push(nhRod(p1.x,yT-0.15-Math.sin(Math.PI*f1)*0.9,p1.z,p2.x,yT-0.15-Math.sin(Math.PI*f2)*0.9,p2.z,0.02,4));}
+          }}
+        st.lanternStrings=strings;
+        // 6) torii gates: one at every checkpoint (the Easy-mode checkpoints, same gate positions system as the winter maps) + start / finish
+        var plaqueMat=new THREE.MeshBasicMaterial({map:nhKanjiTex(C.plaque,'#1d1b1b','#f2c443','#f2c443',128,192),side:THREE.DoubleSide});
+        function torii(u,label,sub){
+          var s5=sampleAtU(u),span=s5.halfW+1.2,y=s5.pt.y,H=5.7,ry=s5.yaw;
+          [-1,1].forEach(function(sd){var q=s5.pt.clone().addScaledVector(s5.right,sd*span);
+            L.verm.push(nhGeo(new THREE.CylinderGeometry(0.3,0.36,y+H+0.85,12),q.x,(y+H-0.85)/2,q.z));L.black.push(nhGeo(new THREE.CylinderGeometry(0.42,0.42,0.5,12),q.x,y-0.1,q.z));});
+          L.verm.push(nhGeo(new THREE.BoxGeometry(span*2+1.0,0.34,0.32),s5.pt.x,y+H-1.35,s5.pt.z,1,1,1,ry)); // nuki
+          L.verm.push(nhGeo(new THREE.BoxGeometry(span*2+2.0,0.32,0.5),s5.pt.x,y+H-0.25,s5.pt.z,1,1,1,ry)); // shimaki
+          L.black.push(nhGeo(new THREE.BoxGeometry(span*2+2.2,0.36,0.62),s5.pt.x,y+H+0.08,s5.pt.z,1,1,1,ry)); // kasagi
+          [-1,1].forEach(function(sd){var q=s5.pt.clone().addScaledVector(s5.right,sd*(span+1.25));L.black.push(nhGeoE(new THREE.BoxGeometry(0.9,0.34,0.62),q.x,y+H+0.2,q.z,0,ry,sd*0.32));});
+          L.verm.push(nhGeo(new THREE.BoxGeometry(0.22,0.9,0.22),s5.pt.x,y+H-0.8,s5.pt.z,1,1,1,ry)); // gakuzuka strut
+          var pl=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.92),plaqueMat);pl.position.set(s5.pt.x,y+H-0.8,s5.pt.z);pl.position.addScaledVector(s5.tan,-0.13);pl.rotation.y=ry+Math.PI;grp.add(pl);
+          var pl2=pl.clone();pl2.position.addScaledVector(s5.tan,0.26);grp.add(pl2);
+          if(label){var ban=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(span*1.5,6.6),0.95),new THREE.MeshBasicMaterial({map:nhTextTex(label,'#b3221c','#f5d77a','#f2c443'),side:THREE.DoubleSide}));
+            ban.position.set(s5.pt.x,y+H-2.05,s5.pt.z);ban.rotation.y=ry+Math.PI;grp.add(ban);
+            var sb=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(span*1.3,5.6),0.42),new THREE.MeshBasicMaterial({map:nhKanjiTex(sub,'#1d1b1b','#ffffff','#d8362a',512,96),side:THREE.DoubleSide}));
+            sb.position.set(s5.pt.x,y+H-2.78,s5.pt.z);sb.position.addScaledVector(s5.tan,-0.05);sb.rotation.y=ry+Math.PI;grp.add(sb);}
+          // gold 福 diamonds + a red lantern on each pillar (Lunar New Year)
+          [-1,1].forEach(function(sd){var q=s5.pt.clone().addScaledVector(s5.right,sd*(span-0.02));q.addScaledVector(s5.tan,-0.4);L.red.push(nhGeo(new THREE.SphereGeometry(0.36,10,8),q.x,y+2.6,q.z,1,1.2,1));glowRed.push(q.x,y+2.6,q.z);});
+        }
+        torii(0.002,'START','SPRING SERIES  春');torii(0.992,'FINISH','SPRING SERIES  春');
+        (gateUs||[]).forEach(function(gu){torii(gu,null,null);});
+        st.torii=2+(gateUs||[]).length;
+        // checkered start / finish line (same as winter)
+        [0.002,0.992].forEach(function(u){var s6=sampleAtU(u),aw=s6.halfW;
+          var cv=document.createElement('canvas');cv.width=128;cv.height=16;var cx=cv.getContext('2d');for(var cc=0;cc<16;cc++)for(var rr=0;rr<2;rr++){cx.fillStyle=((cc+rr)%2)?'#111':'#f4f4f4';cx.fillRect(cc*8,rr*8,8,8);}
+          var cl=new THREE.Mesh(new THREE.PlaneGeometry(aw*2,1.0),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv),roughness:0.8,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
+          cl.rotation.x=-Math.PI/2;var hold=new THREE.Group();hold.add(cl);hold.position.set(s6.pt.x,s6.pt.y+0.02,s6.pt.z);hold.rotation.y=s6.yaw;grp.add(hold);});
+        // 7) nobori banners (tall vertical flags) along the circuit
+        var nobMats=C.nobori.map(function(t,i){var cols=[['#b3221c','#ffffff'],['#f5f0e6','#b3221c'],['#1f2a5a','#f2c443'],['#f2c443','#7a1010']][i%4];return new THREE.MeshStandardMaterial({map:nhKanjiTex(t+'\u3000'+t,cols[0],cols[1],null,96,320,true),side:THREE.DoubleSide,roughness:0.75,emissive:0x220404,emissiveIntensity:0.25});});
+        var nob=0;
+        for(var bi=Math.round(18/dS),bs=1,bk=0;bi<N-12;bi+=Math.round(27/dS),bs=-bs,bk++){var s7=samples[bi];if(nearGate(bi/N,0.012))continue;var bp=s7.pt.clone().addScaledVector(s7.right,bs*(s7.halfW+2.4));
+          if(!nhTrackClear(bp.x,bp.z,1.8))continue;
+          L.black.push(nhGeo(new THREE.BoxGeometry(0.09,s7.pt.y+4.8,0.09),bp.x,(s7.pt.y+4.8-0.85)/2-0.4,bp.z,1,1,1,s7.yaw));
+          var arm2=bp.clone().addScaledVector(s7.right,-bs*0.45);L.black.push(nhRod(bp.x,s7.pt.y+3.95,bp.z,arm2.x,s7.pt.y+3.95,arm2.z,0.03,4));
+          var fl=new THREE.Mesh(new THREE.PlaneGeometry(0.75,2.5),nobMats[bk%nobMats.length]);var fq=bp.clone().addScaledVector(s7.right,-bs*0.42);fl.position.set(fq.x,s7.pt.y+2.7,fq.z);fl.rotation.y=s7.yaw+Math.PI/2;grp.add(fl);nob++;}
+        st.nobori=nob;
+        // 8) wooden kanban signboards (kanji + English) at fixed points of the lap
+        var signs=0;
+        (C.signs||[]).forEach(function(S,i){var p=nhSideSpot(S[0],i%2?1:-1,[2.6,3.4,4.6],1.8,occ,1.6);if(!p)return;
+          var ry=Math.atan2(p.s.pt.x-p.s.tan.x*8-p.x,p.s.pt.z-p.s.tan.z*8-p.z);var W=nhLocal(p,ry,1);
+          [-1,1].forEach(function(e){var q=W(e*1.15,0,0);L.wood.push(nhGeo(new THREE.BoxGeometry(0.14,2.6,0.14),q.x,0.45,q.z,1,1,1,ry));});
+          L.wood.push(nhGeo(new THREE.BoxGeometry(2.7,0.16,0.3),p.x,1.86,p.z,1,1,1,ry));L.roof.push(nhGeo(new THREE.BoxGeometry(2.9,0.1,0.5),p.x,2.0,p.z,1,1,1,ry));
+          var bd=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.05),new THREE.MeshStandardMaterial({map:nhKanjiTex(S[1],'#e9d9b8','#2a1a10','#6b4a2e',512,240,false,S[2]),side:THREE.DoubleSide,roughness:0.9}));
+          bd.position.set(p.x,1.18,p.z);bd.rotation.y=ry;grp.add(bd);signs++;});
+        st.signs=signs;
+        // 9) arched red taiko bridges over small koi ponds
+        var bridges=0;
+        nhScatter(C.bridges*6,seed+31,9,34,9.5).forEach(function(p,k){
+          if(bridges>=C.bridges||!nhFree(occ,p.x,p.z,8.5))return;occ.push([p.x,p.z,9]);bridges++;
+          var ry=Math.atan2(p.s.tan.x,p.s.tan.z)+(nhRand(seed+k)-0.5)*0.6,W=nhLocal(p,ry,1),len=11,wd=1.7;
+          L.pond.push(nhGeo(new THREE.CircleGeometry(1,24).rotateX(-Math.PI/2),p.x,-0.8,p.z,6.6,1,4.6,ry));
+          for(var rk=0;rk<14;rk++){var ra=rk/14*6.283,rq=W(Math.cos(ra)*6.9,0,Math.sin(ra)*4.9);L.stone.push(nhGeoE(new THREE.DodecahedronGeometry(0.38,0),rq.x,-0.72,rq.z,0,ra,0,1.2,0.6,1));}
+          for(var kk=0;kk<5;kk++){var ka=nhRand(seed+k*7+kk)*6.283,kq=W(Math.cos(ka)*3.6,0,Math.sin(ka)*2.4);L.koi.push(nhGeoE(new THREE.SphereGeometry(0.22,6,4),kq.x,-0.76,kq.z,0,ka,0,1,0.45,2.2));}
+          var seg=12;for(var sgI=0;sgI<seg;sgI++){var f0=sgI/seg,f1=(sgI+1)/seg,z0=-len/2+len*f0,z1=-len/2+len*f1,y0=-0.6+1.9*Math.sin(Math.PI*f0),y1=-0.6+1.9*Math.sin(Math.PI*f1);
+            var A=W(0,0,z0),Bq=W(0,0,z1),segL=len/seg,mc=W(0,0,(z0+z1)/2);
+            L.verm.push(nhGeoE(new THREE.BoxGeometry(wd,0.18,Math.hypot(segL,y1-y0)+0.05),mc.x,(y0+y1)/2,mc.z,-Math.atan2(y1-y0,segL),ry,0));
+            [-1,1].forEach(function(e){var a1=W(e*wd*0.5,0,z0),b1=W(e*wd*0.5,0,z1);L.verm.push(nhRod(a1.x,y0+0.85,a1.z,b1.x,y1+0.85,b1.z,0.06,5));if(sgI%2===0){L.verm.push(nhRod(a1.x,y0,a1.z,a1.x,y0+0.85,a1.z,0.07,5));L.gold.push(nhGeo(new THREE.SphereGeometry(0.11,6,5),a1.x,y0+0.95,a1.z));}});}
+        });
+        st.bridges=bridges;
+        // 10) pagoda: the golden five-storey pagoda at the circuit centre on S4, a three-storey one further out elsewhere
+        function pagoda(x,z,tiers,sc,ry){
+          occ.push([x,z,6*sc]);var y=-0.85,w=5.2*sc;
+          L.stone.push(nhGeo(new THREE.BoxGeometry(w*1.5,0.7,w*1.5),x,y+0.35,z,1,1,1,ry));y+=0.7;
+          for(var t=0;t<tiers;t++){var bw=w*(1-t*0.11),bh=2.1*sc;
+            L.wall.push(nhGeo(new THREE.BoxGeometry(bw,bh,bw),x,y+bh/2,z,1,1,1,ry));
+            for(var cp=0;cp<4;cp++){var ca2=ry+0.785+cp*1.5708,cr2=bw*0.7071;L.verm.push(nhGeo(new THREE.BoxGeometry(0.3*sc,bh,0.3*sc),x+Math.sin(ca2)*cr2,y+bh/2,z+Math.cos(ca2)*cr2,1,1,1,ry));}
+            L.win.push(nhGeo(new THREE.BoxGeometry(bw*0.3,bh*0.4,bw+0.12),x,y+bh*0.45,z,1,1,1,ry));
+            y+=bh;var rw=bw*1.75;
+            L.roof.push(nhGeo(new THREE.ConeGeometry(rw*0.72,1.15*sc,4,1,false),x,y+0.45*sc,z,1,1,1,ry+0.785));
+            L.gold.push(nhGeo(new THREE.BoxGeometry(rw*1.0,0.12*sc,0.12*sc),x,y-0.05,z,1,1,1,ry));L.gold.push(nhGeo(new THREE.BoxGeometry(0.12*sc,0.12*sc,rw*1.0),x,y-0.05,z,1,1,1,ry));
+            for(var cn=0;cn<4;cn++){var ca=ry+0.785+cn*1.5708,cr=rw*0.7;glowWarm.push(x+Math.sin(ca)*cr,y-0.35,z+Math.cos(ca)*cr);}
+            y+=0.6*sc;}
+          L.gold.push(nhGeo(new THREE.CylinderGeometry(0.08*sc,0.12*sc,3.4*sc,8),x,y+1.6*sc,z));
+          for(var rg=0;rg<6;rg++)L.gold.push(nhGeo(new THREE.TorusGeometry(0.32*sc*(1-rg*0.08),0.06*sc,5,12).rotateX(Math.PI/2),x,y+0.5*sc+rg*0.42*sc,z));
+          glowGold.push(x,y+3.4*sc,z);return y;
+        }
+        if(pagSpot){st.pagoda={tiers:5,x:+pagSpot.x.toFixed(1),z:+pagSpot.z.toFixed(1),top:+pagoda(pagSpot.x,pagSpot.z,5,1.25,0.3).toFixed(1)};}
+        else{var pg=nhScatter(30,seed+41,30,90,14).filter(function(p){return nhFree(occ,p.x,p.z,9);})[0];if(pg)st.pagoda={tiers:C.pagoda,x:+pg.x.toFixed(1),z:+pg.z.toFixed(1),top:+pagoda(pg.x,pg.z,C.pagoda,1.0,Math.atan2(pg.s.pt.x-pg.x,pg.s.pt.z-pg.z)).toFixed(1)};}
+        // 11) machiya houses: white walls, dark hip roofs, warm windows, red noren + a lantern by the door
+        var houses=0;
+        nhScatter(C.houses*3,seed+5,11,42,9).forEach(function(p,k){
+          if(houses>=C.houses||!nhFree(occ,p.x,p.z,5.5))return;occ.push([p.x,p.z,5.5]);houses++;
+          var ry=Math.atan2(p.s.pt.x-p.x,p.s.pt.z-p.z),w=5.0+p.r*2,h=2.8+p.r*0.6,d=4.4+nhRand(k)*1.4,W=nhLocal(p,ry,1);
+          L.wall.push(nhGeo(new THREE.BoxGeometry(w,h,d),p.x,-0.85+h/2,p.z,1,1,1,ry));
+          L.wood.push(nhGeo(new THREE.BoxGeometry(w+0.06,0.22,d+0.06),p.x,-0.85+0.11,p.z,1,1,1,ry));L.wood.push(nhGeo(new THREE.BoxGeometry(w+0.06,0.14,d+0.06),p.x,-0.85+h-0.07,p.z,1,1,1,ry));
+          var rf=new THREE.ConeGeometry(1,1,4,1,false);rf.rotateY(Math.PI/4);L.roof.push(nhGeoE(rf,p.x,-0.85+h+0.75,p.z,0,ry,0,(w+1.4)*0.72,1.5,(d+1.4)*0.72));
+          [-w*0.28,w*0.28].forEach(function(lx){var q=W(lx,0,d/2+0.03);L.win.push(nhGeo(new THREE.BoxGeometry(1.2,0.85,0.06),q.x,-0.85+h*0.55,q.z,1,1,1,ry));glowWarm.push(q.x,-0.85+h*0.55,q.z);});
+          var dq=W(0,0,d/2+0.05);L.verm.push(nhGeo(new THREE.BoxGeometry(1.1,0.7,0.05),dq.x,-0.85+1.75,dq.z,1,1,1,ry));L.wood.push(nhGeo(new THREE.BoxGeometry(1.0,1.6,0.06),dq.x,-0.85+0.8,dq.z,1,1,1,ry));
+          var lq=W(0.85,0,d/2+0.35);L.red.push(nhGeo(new THREE.SphereGeometry(0.24,8,6),lq.x,-0.85+2.0,lq.z,1,1.25,1));glowRed.push(lq.x,-0.85+2.0,lq.z);
+        });
+        st.houses=houses;
+        // 12) S4 zodiac: the twelve Lunar New Year animals on a ring of red banners near the start straight
+        if(C.zodiac){var Z='子丑寅卯辰巳午未申酉戌亥',zc=0;
+          for(var zi=0;zi<12;zi++){var u=0.05+zi*0.074;var p=nhSideSpot(u,zi%2?1:-1,[5.2,6.4,7.8],2.4,occ,1.0);if(!p)continue;
+            L.black.push(nhGeo(new THREE.BoxGeometry(0.1,3.6,0.1),p.x,0.95,p.z));L.gold.push(nhGeo(new THREE.SphereGeometry(0.12,6,5),p.x,2.8,p.z));
+            var zm=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshStandardMaterial({map:nhKanjiTex(Z.charAt(zi),'#b3221c','#f2c443','#f2c443',192,192),side:THREE.DoubleSide,roughness:0.7,emissive:0x2a0402,emissiveIntensity:0.4}));
+            zm.position.set(p.x,2.1,p.z);zm.rotation.y=p.ry;zm.rotateZ(Math.PI/4);grp.add(zm);zc++;}
+          st.zodiacBanners=zc;}
+        // merge
+        for(var bc=0;bc<4;bc++)nhMerge(grp,L.bl[bc],M.bl[bc],true);
+        nhMerge(grp,L.bark,M.bark,true);nhMerge(grp,L.carpet,M.carpet,false);nhMerge(grp,L.verm,M.verm,true);nhMerge(grp,L.black,M.black,true);nhMerge(grp,L.gold,M.gold,true);
+        nhMerge(grp,L.stone,M.stone,true);nhMerge(grp,L.stoneD,M.stoneD,true);nhMerge(grp,L.wood,M.wood,true);nhMerge(grp,L.wall,M.wall,true);nhMerge(grp,L.roof,M.roof,true);
+        nhMerge(grp,L.pond,M.pond,false);nhMerge(grp,L.koi,M.koi,false);nhMerge(grp,L.lamp,M.lamp,false);nhMerge(grp,L.red,M.red,false);nhMerge(grp,L.win,M.win,false);
+        nhMerge(grp,L.kR,M.kerbR,false);nhMerge(grp,L.kW,M.kerbW,false);
+        var gw=nhGlowPoints(grp,glowWarm,0xffc46a,lid===17?3.0:2.2,0.8),gr=nhGlowPoints(grp,glowRed,0xff4a2a,lid===17?2.6:1.8,0.85),gg=nhGlowPoints(grp,glowGold,0xffd27a,6,0.9);
+        nhWinterAnim.push({lid:lid,kind:'twinkle',pts:[gr,gg].filter(Boolean),warm:gw});
+        if(C.stars){var bx=cen.cx,bz=cen.cz,sts=[];for(var sI=0;sI<C.stars;sI++){var th=nhRand(seed+sI*3)*6.283,ph=0.25+nhRand(seed+sI*5)*1.2,R=470;sts.push(bx+Math.cos(th)*Math.cos(ph)*R,Math.sin(ph)*R*0.9,bz+Math.sin(th)*Math.cos(ph)*R);}
+          var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sts,3));var spp=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:1.3,sizeAttenuation:false,transparent:true,opacity:0.5,fog:false,depthWrite:false}));spp.frustumCulled=false;grp.add(spp);}
+        if(C.fireworks)nhSPFireworks(lid,grp,cen);
+        if(C.dragon)nhSPDragon(lid,cen);
+        st.built=true;
+      }
+      // ---- S4: Lunar New Year fireworks over the circuit (one pooled Points object) ----
+      function nhSPFireworks(lid,grp,cen){
+        var N=900,g=new THREE.BufferGeometry(),pos=new Float32Array(N*3),col=new Float32Array(N*3);for(var j=0;j<N;j++)pos[j*3+1]=-1e4;
+        g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+        var pts=new THREE.Points(g,new THREE.PointsMaterial({size:1.6,map:nhGlowTex(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));pts.frustumCulled=false;pts.userData.nhDyn=true;grp.add(pts);
+        nhSP.fw={lid:lid,pts:pts,N:N,vel:new Float32Array(N*3),life:new Float32Array(N),base:new Float32Array(N*3),next:0,timer:1.2,bursts:0,cx:cen.cx,cz:cen.cz};
+        nhSPStat(lid).fireworks=nhSP.fw;
+      }
+      // ---- S2: the paper dragon (head + instanced accordion body). Roams around the rider while you ride and swoops in
+      //      close beside you near the finish line — the spring twin of Santa's sleigh on R4 (same trigger: lap u >= 0.85).
+      function nhSPDragon(lid,cen){
+        var D=new THREE.Group();D.name='nhDragon';D.visible=false;D.userData.nhDyn=true;
+        var red=nhMat(0xd8282a,{roughness:0.55,emissive:0x4a0606,emissiveIntensity:0.45,flatShading:true}),gold=nhMat(0xf2c443,{metalness:0.55,roughness:0.3,emissive:0x5a3a00,emissiveIntensity:0.6}),
+          white=new THREE.MeshBasicMaterial({color:0xffffff}),black=new THREE.MeshBasicMaterial({color:0x111111}),green=nhMat(0x2fae6a,{roughness:0.6,emissive:0x0a3a1a,emissiveIntensity:0.4}),pink=nhMat(0xff7aa8,{roughness:0.6});
+        var head=new THREE.Group();D.add(head);
+        function hb(m,g,x,y,z,rx,ry,rz){var o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx||0,ry||0,rz||0);head.add(o);return o;}
+        hb(red,new THREE.BoxGeometry(1.5,1.1,1.6),0,0,0);hb(red,new THREE.BoxGeometry(1.1,0.7,1.2),0,-0.05,1.2);hb(gold,new THREE.BoxGeometry(1.16,0.12,1.26),0,0.31,1.2);
+        var jaw=hb(red,new THREE.BoxGeometry(1.0,0.28,1.3),0,-0.55,1.05,0.28);hb(white,new THREE.BoxGeometry(0.9,0.12,0.12),0,-0.33,1.75);
+        [-1,1].forEach(function(e){hb(white,new THREE.SphereGeometry(0.22,10,8),e*0.48,0.32,0.62);hb(black,new THREE.SphereGeometry(0.11,8,6),e*0.52,0.36,0.8);
+          hb(gold,new THREE.ConeGeometry(0.12,1.3,6),e*0.42,0.95,-0.35,-0.7,0,e*-0.3);hb(gold,new THREE.ConeGeometry(0.08,0.5,6),e*0.62,0.8,-0.1,-0.5,0,e*-0.9);
+          hb(gold,new THREE.CylinderGeometry(0.03,0.02,1.8,4),e*0.75,-0.15,2.0,1.35,0,e*0.9); // whiskers
+          hb(pink,new THREE.SphereGeometry(0.1,6,5),e*0.28,0.05,1.82);});
+        for(var mi=0;mi<9;mi++){var ma=(mi/8-0.5)*2.6;hb(mi%2?green:gold,new THREE.ConeGeometry(0.18,0.9,5),Math.sin(ma)*0.85,Math.cos(ma)*0.55,-0.75,-1.9,0,-ma*0.6);}
+        var tongue=hb(pink,new THREE.BoxGeometry(0.22,0.06,0.7),0,-0.42,1.6,0.25);
+        // accordion body: red barrels + gold ribs + green/gold dorsal fins, one instanced draw each
+        var NB=24,segG=new THREE.CylinderGeometry(0.62,0.62,1.0,12,1,true).rotateX(Math.PI/2),ribG=new THREE.TorusGeometry(0.64,0.07,5,14),finG=new THREE.ConeGeometry(0.22,0.75,4).translate(0,0.95,0);
+        var segM=red.clone();segM.side=THREE.DoubleSide;
+        var bodyIM=new THREE.InstancedMesh(segG,segM,NB),ribIM=new THREE.InstancedMesh(ribG,gold,NB),finIM=new THREE.InstancedMesh(finG,green,NB);
+        [bodyIM,ribIM,finIM].forEach(function(im){im.frustumCulled=false;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.userData.nhDyn=true;});
+        var tail=new THREE.Mesh(new THREE.ConeGeometry(0.7,1.8,6).rotateX(Math.PI/2),gold);
+        // paper-dragon dance poles under the body (like a dragon-dance troupe's poles, purely decorative)
+        var poleIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05,0.05,2.2,5).translate(0,-1.4,0),nhMat(0x5a3a22),NB/4|0);poleIM.frustumCulled=false;poleIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        scene.add(D);scene.add(bodyIM);scene.add(ribIM);scene.add(finIM);scene.add(tail);scene.add(poleIM);
+        var SC=1.7;D.scale.setScalar(SC);
+        nhSP.dragon={lid:lid,g:D,head:head,jaw:jaw,body:bodyIM,rib:ribIM,fin:finIM,tail:tail,pole:poleIM,NB:NB,SC:SC,spacing:1.02*SC,
+          trail:[],pos:new THREE.Vector3(cen.cx,30,cen.cz),vel:new THREE.Vector3(),ctr:new THREE.Vector3(cen.cx,0,cen.cz),th:0,
+          state:'roam',t0:0,triggerU:0.85,approaches:0,minDist:1e9,minDistBike:1e9,inView:0,frames:0,nearFinishFrames:0,side:1,firedAtU:null};
+        nhSPStat(lid).dragon=nhSP.dragon;
+        nhSPDragonVisible(false);
+      }
+      function nhSPDragonVisible(on){var Dr=nhSP.dragon;if(!Dr)return;[Dr.g,Dr.body,Dr.rib,Dr.fin,Dr.tail,Dr.pole].forEach(function(o){o.visible=on;});}
+      function nhSPRelease(k){
+        var Dr=nhSP.dragon;
+        if(Dr&&Dr.lid===k){[Dr.g,Dr.body,Dr.rib,Dr.fin,Dr.tail,Dr.pole].forEach(function(o){scene.remove(o);try{nhDisposeDeep(o);}catch(_){}});nhSP.dragon=null;}
+        if(nhSP.fw&&nhSP.fw.lid===k)nhSP.fw=null;
+      }
+      function nhSPOnBiome(lid){
+        var on=nhIsSpringLevel(lid);
+        if(on&&!nhSP.petals){
+          var N=650,g=new THREE.BufferGeometry(),p=new Float32Array(N*3);for(var i=0;i<N;i++){p[i*3]=(nhRand(i*1.3+11)-0.5)*60;p[i*3+1]=nhRand(i*2.9+13)*24-4;p[i*3+2]=(nhRand(i*3.7+17)-0.5)*60;}
+          g.setAttribute('position',new THREE.BufferAttribute(p,3));
+          nhSP.petals=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:0.34,map:nhPetalTex(),transparent:true,opacity:0.95,depthWrite:false,alphaTest:0.03}));nhSP.petals.frustumCulled=false;scene.add(nhSP.petals);
+        }
+        if(nhSP.petals)nhSP.petals.visible=on;
+        var Dr=nhSP.dragon;if(Dr){nhSPDragonVisible(lid===Dr.lid);if(lid!==Dr.lid){Dr.state='roam';}}
+        var st=nhSPStat(lid);st.petalLayers=on?((nhParticles&&nhParticles.visible?1:0)+(nhSP.petals&&nhSP.petals.visible?1:0)):0;
+      }
+      var nhSPv1=new THREE.Vector3(),nhSPv2=new THREE.Vector3(),nhSPv3=new THREE.Vector3(),nhSPm=new THREE.Matrix4(),nhSPq=new THREE.Quaternion(),nhSPs=new THREE.Vector3(1,1,1),nhSPup=new THREE.Vector3(0,1,0),nhSPc=new THREE.Color();
+      function nhSPAnimate(now){
+        var t=now/1000,dt=nhSP.last?Math.min(0.1,Math.max(0,(now-nhSP.last)/1000)):0.016;nhSP.last=now;
+        var lid=nhBiomeCur;if(!nhIsSpringLevel(lid))return;
+        var bp=(typeof bike!=='undefined'&&bike)?bike.position:camera.position;
+        // falling cherry petals around the camera (slow, fluttering)
+        if(nhSP.petals&&nhSP.petals.visible){var a=nhSP.petals.geometry.attributes.position.array,cx=camera.position.x,cy=camera.position.y,cz=camera.position.z;
+          for(var j=0;j<a.length;j+=3){a[j+1]-=(0.55+(j%5)*0.07)*dt;a[j]+=(Math.sin(t*1.3+j*0.31)*0.9+0.35)*dt;a[j+2]+=Math.cos(t*1.1+j*0.17)*0.6*dt;
+            var dx=a[j]-cx,dy=a[j+1]-cy,dz=a[j+2]-cz;if(dx>30)a[j]-=60;else if(dx<-30)a[j]+=60;if(dz>30)a[j+2]-=60;else if(dz<-30)a[j+2]+=60;if(dy<-6)a[j+1]+=24;else if(dy>18)a[j+1]-=24;}
+          nhSP.petals.geometry.attributes.position.needsUpdate=true;}
+        // fireworks (S4)
+        var FW=nhSP.fw;
+        if(FW&&FW.lid===lid){FW.timer-=dt;var pa=FW.pts.geometry.attributes.position.array,ca=FW.pts.geometry.attributes.color.array;
+          if(FW.timer<=0){FW.timer=1.6+Math.random()*1.8;FW.bursts++;var ang=Math.random()*6.283,rr=50+Math.random()*60,ox=bp.x+Math.cos(ang)*rr,oz=bp.z+Math.sin(ang)*rr,oy=bp.y+38+Math.random()*22;
+            var cols=[[1,0.25,0.2],[1,0.82,0.3],[1,0.45,0.75],[0.6,0.9,1]],cc=cols[FW.bursts%4];
+            for(var e=0;e<110;e++){var ii=FW.next;FW.next=(FW.next+1)%FW.N;var u1=Math.random()*2-1,th=Math.random()*6.283,s1=Math.sqrt(1-u1*u1),sp=9+Math.random()*4;
+              pa[ii*3]=ox;pa[ii*3+1]=oy;pa[ii*3+2]=oz;FW.vel[ii*3]=s1*Math.cos(th)*sp;FW.vel[ii*3+1]=u1*sp;FW.vel[ii*3+2]=s1*Math.sin(th)*sp;FW.life[ii]=1.6+Math.random()*0.6;FW.base[ii*3]=cc[0];FW.base[ii*3+1]=cc[1];FW.base[ii*3+2]=cc[2];}}
+          for(var k=0;k<FW.N;k++){if(FW.life[k]<=0){if(pa[k*3+1]>-1e3){pa[k*3+1]=-1e4;}continue;}FW.life[k]-=dt;FW.vel[k*3+1]-=4.5*dt;FW.vel[k*3]*=(1-0.9*dt);FW.vel[k*3+2]*=(1-0.9*dt);
+            pa[k*3]+=FW.vel[k*3]*dt;pa[k*3+1]+=FW.vel[k*3+1]*dt;pa[k*3+2]+=FW.vel[k*3+2]*dt;var f=Math.max(0,Math.min(1,FW.life[k]/1.2));ca[k*3]=FW.base[k*3]*f;ca[k*3+1]=FW.base[k*3+1]*f;ca[k*3+2]=FW.base[k*3+2]*f;}
+          FW.pts.geometry.attributes.position.needsUpdate=true;FW.pts.geometry.attributes.color.needsUpdate=true;}
+        // the paper dragon (S2)
+        var Dr=nhSP.dragon;
+        if(Dr&&Dr.lid===lid){
+          var u=(typeof hintU!=='undefined')?hintU:0,running=(typeof active!=='undefined')?active:true,yw=(typeof yaw!=='undefined')?yaw:0;
+          var fx=Math.sin(yw),fz=Math.cos(yw),rx=-fz,rz=fx; // forward + right (same frame as the Santa code)
+          if(Dr.state==='roam'&&running&&u>=Dr.triggerU&&u<0.99){Dr.state='approach';Dr.t0=t;Dr.approaches++;Dr.firedAtU=u;Dr.side=(Math.sin(t)>0)?1:-1;}
+          if(Dr.state!=='roam'&&Dr.state!=='depart'&&(u<0.3||(!running&&t-Dr.t0>2.5&&u<0.97))){Dr.state='roam';}
+          if((Dr.state==='approach'||Dr.state==='escort')&&(u>=0.995||t-Dr.t0>16)){Dr.state='depart';Dr.t1=t;}
+          if(Dr.state==='depart'&&t-Dr.t1>5)Dr.state=u<0.3?'roam':'done';
+          if(Dr.state==='done'&&u<0.3)Dr.state='roam';
+          var tgt=nhSPv1;
+          // lagged orbit centre that follows the rider, so the dragon is always circling nearby while you ride
+          Dr.ctr.x+=(bp.x-Dr.ctr.x)*Math.min(1,dt*0.35);Dr.ctr.z+=(bp.z-Dr.ctr.z)*Math.min(1,dt*0.35);
+          if(Dr.state==='roam'||Dr.state==='done'||Dr.state==='depart'){
+            Dr.th+=dt*0.16;var R=38+8*Math.sin(t*0.21);
+            tgt.set(Dr.ctr.x+Math.cos(Dr.th)*R,bp.y+20+5*Math.sin(t*0.37),Dr.ctr.z+Math.sin(Dr.th)*R);
+            if(Dr.state==='depart')tgt.y+=Math.min(1,(t-Dr.t1)/3)*8;
+          }else{
+            // close escort: ahead of the rider and a few metres to the side, weaving down to rider height near the line
+            var k2=Math.min(1,(t-Dr.t0)/3.2);Dr.state=k2>=1?'escort':'approach';
+            var lat=Dr.side*(6.2+1.2*Math.sin(t*1.7)),fw=11+2*Math.sin(t*0.9),h=3.6+1.2*Math.sin(t*2.1);
+            tgt.set(bp.x+fx*fw-rx*lat,bp.y+h,bp.z+fz*fw-rz*lat);
+          }
+          var follow=(Dr.state==='escort')?6.0:(Dr.state==='approach'?2.4:1.1);
+          nhSPv2.copy(tgt).sub(Dr.pos).multiplyScalar(Math.min(1,dt*follow));
+          var maxStep=(Dr.state==='escort'?45:30)*dt;if(nhSPv2.length()>maxStep)nhSPv2.setLength(maxStep);
+          Dr.pos.add(nhSPv2);
+          if(dt>0)Dr.vel.copy(nhSPv2).divideScalar(dt);
+          // trail polyline for the body
+          var tr=Dr.trail,last=tr.length?tr[0]:null;
+          if(!last||last.distanceToSquared(Dr.pos)>0.09){tr.unshift(Dr.pos.clone());var maxLen=(Dr.NB+3)*Dr.spacing;var acc=0;for(var q=1;q<tr.length;q++){acc+=tr[q].distanceTo(tr[q-1]);if(acc>maxLen){tr.length=q+1;break;}}}
+          // head: face the flight direction, bob, open/close the jaw
+          Dr.g.position.copy(Dr.pos);Dr.g.position.y+=Math.sin(t*3.2)*0.25;
+          var lookV=nhSPv3.copy(Dr.pos);if(tr.length>2)lookV.add(nhSPv2.copy(Dr.pos).sub(tr[Math.min(3,tr.length-1)]).normalize());else lookV.add(nhSPv2.set(fx,0,fz));
+          Dr.g.lookAt(lookV);Dr.jaw.rotation.x=0.28+0.22*Math.abs(Math.sin(t*2.6));
+          // body segments along the trail with a travelling vertical wave
+          var pi=0,segD=0,need=Dr.spacing,prev=tr[0]||Dr.pos,pIdx=0;
+          for(var s=0;s<Dr.NB;s++){
+            var want=(s+1)*Dr.spacing,p=null,pn=null;
+            while(pIdx<tr.length-1){var d=tr[pIdx].distanceTo(tr[pIdx+1]);if(segD+d>=want){var f2=(want-segD)/(d||1);p=nhSPv1.copy(tr[pIdx]).lerp(tr[pIdx+1],f2);pn=tr[pIdx];break;}segD+=d;pIdx++;}
+            if(!p){p=nhSPv1.copy(tr[tr.length-1]||Dr.pos).addScaledVector(nhSPv2.set(-fx,0,-fz),(s+1)*0.2);pn=Dr.pos;}
+            var wave=Math.sin(t*4.2-s*0.55)*0.45*Dr.SC;
+            var sc=s<Dr.NB-5?1:(1-(s-(Dr.NB-5))*0.14);
+            nhSPm.lookAt(p,pn,nhSPup);nhSPq.setFromRotationMatrix(nhSPm);nhSPs.set(sc*Dr.SC,sc*Dr.SC,Dr.SC);
+            nhSPv3.set(p.x,p.y+wave,p.z);nhSPm.compose(nhSPv3,nhSPq,nhSPs);
+            Dr.body.setMatrixAt(s,nhSPm);Dr.rib.setMatrixAt(s,nhSPm);Dr.fin.setMatrixAt(s,nhSPm);
+            if(s%4===0&&(s>>2)<Dr.pole.count)Dr.pole.setMatrixAt(s>>2,nhSPm);
+            if(s===Dr.NB-1){Dr.tail.position.copy(nhSPv3);Dr.tail.quaternion.copy(nhSPq);Dr.tail.scale.setScalar(Dr.SC*0.9);}
+          }
+          Dr.body.instanceMatrix.needsUpdate=true;Dr.rib.instanceMatrix.needsUpdate=true;Dr.fin.instanceMatrix.needsUpdate=true;Dr.pole.instanceMatrix.needsUpdate=true;
+          Dr.frames++;var cd=camera.position.distanceTo(Dr.pos);Dr.minDist=Math.min(Dr.minDist,cd);
+          if(Dr.state==='escort'||Dr.state==='approach'){Dr.minDistBike=Math.min(Dr.minDistBike,bp.distanceTo(Dr.pos));if(u>=0.95)Dr.nearFinishFrames++;}
+          nhSPv2.copy(Dr.pos).project(camera);if(Math.abs(nhSPv2.x)<1&&Math.abs(nhSPv2.y)<1&&nhSPv2.z<1)Dr.inView++;
+        }
+      }
+
       function nhWinterAnimate(now){
+        nhSPAnimate(now);
         var t=now/1000;
         nhWXAnimate(now);
         for(var i=0;i<nhWinterAnim.length;i++){var A=nhWinterAnim[i];if(A.lid!==nhBiomeCur)continue;
@@ -5900,14 +6651,10 @@ var NH_LEVEL_SPECS={
         var dn=cleanDisplayName(domProfileNameInput.value),un=cleanUsername(domProfileUsernameInput.value);
         if(!dn){domProfileEditError.textContent='Display name can\u2019t be empty.';return;}
         if(!validUsername(un)){domProfileEditError.textContent='Username must be 3\u201316 letters, numbers or underscores.';return;}
-        if(!window.NHCloudUpdateProfile){domProfileEditError.textContent='Cloud profile is still starting. Try again.';return;}
-        domProfileEditError.textContent='Saving profile to cloud…';
-        window.NHCloudUpdateProfile(dn,un).then(function(){
-          profile.displayName=dn;profile.username=un;
-          try{NHStore.set(PROFILE_KEY,JSON.stringify(profile));}catch(_){}
-          closeProfileEdit();renderProfile();showTestToast('CLOUD PROFILE UPDATED');
-          try{if(typeof NHOnline!=='undefined'&&NHOnline&&NHOnline.myId())NHOnline.setName(profile.displayName);}catch(_){}
-        }).catch(function(err){domProfileEditError.textContent=(err&&err.message)||'Cloud profile update failed.';});
+        profile.displayName=dn;profile.username=un;
+        try{NHStore.set(PROFILE_KEY,JSON.stringify(profile));}catch(_){}
+        closeProfileEdit();renderProfile();showTestToast('PROFILE UPDATED');
+        try{if(typeof NHOnline!=='undefined'&&NHOnline&&NHOnline.myId())NHOnline.setName(profile.displayName);}catch(_){}
       }
       if(domEditProfileBtn)domEditProfileBtn.addEventListener('click',openProfileEdit);
       if(domProfileCancelBtn)domProfileCancelBtn.addEventListener('click',closeProfileEdit);
@@ -5927,16 +6674,7 @@ var NH_LEVEL_SPECS={
         if(domProfileTotalXp)domProfileTotalXp.textContent=totalXp.toLocaleString();
         if(domXpRoad){domXpRoad.innerHTML='';for(var n=1;n<=MAX_PLAYER_LEVEL;n++){var node=document.createElement('div');node.className='xp-node'+(lvl>=n?' done':'')+(n===MAX_PLAYER_LEVEL?' reward':'');node.textContent='LVL '+n+(n===MAX_PLAYER_LEVEL?(lvl>=MAX_PLAYER_LEVEL?' ★✓':' ★'):'');if(n===MAX_PLAYER_LEVEL)node.title='Reward: Black Hole mythic skin';domXpRoad.appendChild(node);}}
       }
-      function openProfile(){
-        // Public profile pages are available only after a cloud account has been
-        // successfully created or an existing account has been authenticated.
-        if(window.NH_ACCOUNT_READY!==true){
-          try{if(window.NHOpenAccount)window.NHOpenAccount();}catch(_){}
-          try{showTestToast('CREATE OR LOG IN TO AN ACCOUNT TO HAVE A PUBLIC PROFILE');}catch(_){}
-          return;
-        }
-        domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();
-      }
+      function openProfile(){domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();}
       var domOpenProfileBtn=document.getElementById('openProfileBtn');
       if(domOpenProfileBtn)domOpenProfileBtn.addEventListener('click',openProfile);
       if(domBackFromProfileBtn)domBackFromProfileBtn.addEventListener('click',function(){closeProfileEdit();domProfileView.style.display='none';domMenuHomeView.style.display='block';});
@@ -5948,9 +6686,9 @@ var NH_LEVEL_SPECS={
         if(nhIsPlainObj(savedComp))completedLevels=savedComp;
       }catch(_){}
 
-      function pbStorageKey(lvlId,mode){if(lvlId>=NH_RANKED_FIRST)return 'no_hands_ranked_winter_r'+(lvlId-10)+'_'+mode+'_pb_v1';return 'no_hands_ascent_lvl'+lvlId+'_'+mode+'_pb_v10';}
-      function ghostStorageKey(lvlId,mode){if(lvlId>=NH_RANKED_FIRST)return 'no_hands_ranked_winter_r'+(lvlId-10)+'_'+mode+'_ghost_v1';return 'no_hands_ascent_lvl'+lvlId+'_'+mode+'_ghost_v10';}
-      function ghostDistStorageKey(lvlId,mode){if(lvlId>=NH_RANKED_FIRST)return 'no_hands_ranked_winter_r'+(lvlId-10)+'_'+mode+'_ghost_dist_v1';return 'no_hands_ascent_lvl'+lvlId+'_'+mode+'_ghost_dist_v10';}
+      function pbStorageKey(lvlId,mode){if(lvlId>=NH_RANKED_FIRST)return nhRkPrefix(lvlId)+'_'+mode+'_pb_v1';return 'no_hands_ascent_lvl'+lvlId+'_'+mode+'_pb_v10';}
+      function ghostStorageKey(lvlId,mode){if(lvlId>=NH_RANKED_FIRST)return nhRkPrefix(lvlId)+'_'+mode+'_ghost_v1';return 'no_hands_ascent_lvl'+lvlId+'_'+mode+'_ghost_v10';}
+      function ghostDistStorageKey(lvlId,mode){if(lvlId>=NH_RANKED_FIRST)return nhRkPrefix(lvlId)+'_'+mode+'_ghost_dist_v1';return 'no_hands_ascent_lvl'+lvlId+'_'+mode+'_ghost_dist_v10';}
 
       // v4: compact ghosts (no_hands_v4_ghost_<lvl>_<mode>), legacy v3 JSON ghosts are read + migrated
       function nhGhostV4Key(lvlId,mode){return NHStore.GHOST_V4_PREFIX+lvlId+'_'+mode;}
@@ -6065,18 +6803,15 @@ var NH_LEVEL_SPECS={
         try{nhSyncRankedUI();}catch(_){}
       }
 
-      // Winter Series arch checkpoints work in every mode, including Ranked.
-      // Non-winter Ascent tracks do not use the arch checkpoint system.
-      function nhHasArchCheckpoints(){return currentLevelId>=NH_RANKED_FIRST&&currentLevelId<=NH_MAX_LEVEL_ID;}
-      function nhCanUseCheckpoint(){return nhHasArchCheckpoints()&&activeCheckpointIndex>0;}
+      // Checkpoint state for Easy Mode
       var activeCheckpointIndex=0;
       var activeCheckpointU=0;
 
       function updateCheckpointVisuals(){
-        var checkpointsOn=nhHasArchCheckpoints();
-        cpBeaconGroup.visible=checkpointsOn;
+        var isEasy=gameMode==='easy';
+        cpBeaconGroup.visible=isEasy;
         if(domCheckpointHud){
-          domCheckpointHud.style.display=checkpointsOn?'block':'none';
+          domCheckpointHud.style.display=isEasy?'block':'none';
           domCheckpointHud.textContent=activeCheckpointIndex>0
             ?('Checkpoint: Arch '+activeCheckpointIndex+' / '+gateUs.length+' ('+Math.round(climbMetersAtU(activeCheckpointU))+' m)')
             :('Checkpoint: Start (0 / '+gateUs.length+')');
@@ -6094,7 +6829,7 @@ var NH_LEVEL_SPECS={
       function updateLevelSelectUI(){
         var cfg=LEVELS[currentLevelId];
         var rkd=cfg.id>=NH_RANKED_FIRST;
-        if(domHudLevelTitle)domHudLevelTitle.textContent=(rkd?'RANKED R'+(cfg.id-10):'LVL '+cfg.id)+': '+cfg.name.toUpperCase();
+        if(domHudLevelTitle)domHudLevelTitle.textContent=(rkd?(cfg.id>=NH_SPRING_FIRST?'SPRING ':'RANKED ')+nhShort(cfg.id):'LVL '+cfg.id)+': '+cfg.name.toUpperCase();
         if(domSelectedLevelSummary&&!rkd)domSelectedLevelSummary.textContent='Level '+cfg.id+' • '+cfg.height+' m ('+cfg.name+')';
         nhSyncRankedUI();
         if(domLevelSelectGrid){
@@ -6115,18 +6850,16 @@ var NH_LEVEL_SPECS={
         if(domModeNormalBtn)domModeNormalBtn.classList.toggle('active',!isEasy);
         if(domModeEasyBtn)domModeEasyBtn.classList.toggle('active',isEasy);
         if(domModeHintText){
-          domModeHintText.textContent=nhHasArchCheckpoints()
-            ?'Winter Series: Pass through the archways to save checkpoints • Works in Normal and Easy, including Ranked'
-            :(isEasy
-              ?'Easy Mode: Pass through any of the '+gateUs.length+' archways to save a checkpoint • Separate '+nhShort(currentLevelId)+' Easy PB'
-              :'Normal Mode: Full climb without checkpoints • Separate '+nhShort(currentLevelId)+' Normal PB');
+          domModeHintText.textContent=isEasy
+            ?'Easy Mode: Pass through any of the '+gateUs.length+' archways to save a checkpoint • Separate '+nhShort(currentLevelId)+' Easy PB'
+            :'Normal Mode: Full '+(currentLevelId>=NH_RANKED_FIRST?'lap':'climb')+' without checkpoints • Separate '+nhShort(currentLevelId)+' Normal PB';
         }
         if(domHudModeBadge){
           domHudModeBadge.textContent=isEasy?'EASY':'NORMAL';
           domHudModeBadge.className='mode-badge '+(isEasy?'easy':'normal');
         }
         if(domRespawnCheckpointBtn){
-          domRespawnCheckpointBtn.style.display=nhCanUseCheckpoint()?'inline-block':'none';
+          domRespawnCheckpointBtn.style.display=(isEasy&&activeCheckpointIndex>0)?'inline-block':'none';
         }
         updateLevelSelectUI();
         updateCheckpointVisuals();
@@ -6140,6 +6873,7 @@ var NH_LEVEL_SPECS={
           return;
         }
         buildLevelTrack(newLvlId);
+        nhApexRefresh(false); // v6: Apex = live server PB, re-read on every map load
         try{
           if(newLvlId>=NH_RANKED_FIRST){NHStore.set(NH_RANKED_SEL_KEY,String(newLvlId));NHStore.set(NH_TAB_KEY,'ranked');}
           else{NHStore.set(LEVEL_KEY,String(newLvlId));NHStore.set(NH_TAB_KEY,'ascent');}
@@ -6182,8 +6916,10 @@ var NH_LEVEL_SPECS={
           if(pb){var bt=(typeof bestTimes!=='undefined'&&bestTimes&&bestTimes[lid])?bestTimes[lid][typeof gameMode!=='undefined'?gameMode:'normal']:null;pb.textContent='PB '+fmtTime(bt);}
         }
         var rs=document.getElementById('rankedSummary');
-        if(rs&&rk){var cr=LEVELS[currentLevelId];rs.textContent='R'+(currentLevelId-10)+' • '+cr.height+' m lap ('+cr.name+')';}
+        if(rs&&rk){var cr=LEVELS[currentLevelId];rs.textContent=nhShort(currentLevelId)+' • '+cr.height+' m lap ('+cr.name+')';}
         var lab=document.getElementById('rhProgLab');if(lab)lab.textContent=rk?'LAP':'CLIMB';
+        document.body.classList.toggle('nh-spring',currentLevelId>=NH_SPRING_FIRST);
+        nhMedalLineRender();
       }
       function nhSetTab(tab){
         if(tab==='ranked'){
@@ -6206,7 +6942,7 @@ var NH_LEVEL_SPECS={
       if(domNextLevelBtn){
         domNextLevelBtn.addEventListener('click',function(e){
           e.preventDefault();
-          var nextId=currentLevelId>=NH_RANKED_FIRST?Math.min(NH_MAX_LEVEL_ID,currentLevelId+1):Math.min(NH_LEVEL_COUNT,currentLevelId+1);
+          var nextId=Math.min(nhSeriesLast(currentLevelId),currentLevelId+1); // v6: NEXT stays inside the series (L / R / S)
           selectLevel(nextId);
           reset(true,false);
         });
@@ -6297,7 +7033,7 @@ var NH_LEVEL_SPECS={
       var rhEl={};
       ['rhProgFill','rhProgTxt','rhBest','rhProg','rhBeatLab','rhBeatTxt','rhMark','rhGhost','rhPow','rhLean','rhLeanFill','rhLeanDot','rhLeanTxt','rhEdge','rhEdgeFill','rhEdgeDot','rhEdgeTxt','dangerVignette','retryBanner','rbTitle','rbMsg','rbAct','rbSub'].forEach(function(id){rhEl[id]=document.getElementById(id);});
       function hudKeyNow(){return currentLevelId+'_'+gameMode;}
-      function hudBestStorageKey(k){return (currentLevelId>=NH_RANKED_FIRST?'no_hands_ranked_winter_bestprog_':'no_hands_v10_bestclimb_')+k;}
+      function hudBestStorageKey(k){return (currentLevelId>=NH_SPRING_FIRST?'no_hands_ranked_spring_bestprog_':currentLevelId>=NH_RANKED_FIRST?'no_hands_ranked_winter_bestprog_':'no_hands_v10_bestclimb_')+k;}
       function hudCommitBest(){
         if(!hudRunKey)return;
         if(runBestDistance>hudBestClimb+0.01){
@@ -6393,11 +7129,10 @@ var NH_LEVEL_SPECS={
           nhOnlineFinished(om,nhFinishRecord(false));return;
         }
         var nhLbI=nhFinishRecord(devTest);
-        if(nhQ.match&&!devTest){nhQ.match=null;nhOpenPodium(nhLbI);return;}
         if(nhQ.match)nhQ.match=null;
         var rk=currentLevelId>=NH_RANKED_FIRST,lvlName=LEVELS[currentLevelId].name;
-        nhEl.nhfKicker.textContent=devTest?'DEVELOPER FINISH TEST':(rk?'RANKED • LAP COMPLETE':(currentLevelId===NH_LEVEL_COUNT?'SUMMIT REACHED':'LEVEL COMPLETE'));
-        nhEl.nhfTitle.textContent=(rk?('R'+(currentLevelId-10)):('LVL '+currentLevelId))+' \u2022 '+lvlName+(gameMode==='easy'?' (Easy)':'');
+        nhEl.nhfKicker.textContent=devTest?'DEVELOPER FINISH TEST':(rk?(currentLevelId>=NH_SPRING_FIRST?'SPRING SERIES • LAP COMPLETE':'WINTER SERIES • LAP COMPLETE'):(currentLevelId===NH_LEVEL_COUNT?'SUMMIT REACHED':'LEVEL COMPLETE'));
+        nhEl.nhfTitle.textContent=(rk?nhShort(currentLevelId):('LVL '+currentLevelId))+' \u2022 '+lvlName+(gameMode==='easy'?' (Easy)':'');
         nhEl.nhfTime.textContent=fmtTime(runTime);
         nhEl.nhfPb.innerHTML=isNewPb?'<span class="nhf-pb">NEW PB</span>Personal best':('PB '+(curBest===null||curBest===undefined?'--:--.--':fmtTime(curBest)));
         nhFinishBoardsUI(nhLbI,devTest);
@@ -6414,6 +7149,7 @@ var NH_LEVEL_SPECS={
         reset(false);
         setGarageShopVisible(false);
         nhSyncRankedUI();
+        nhApexRefresh(true);
         return true;
       }
       function updateRunHud(){
@@ -6467,7 +7203,7 @@ var NH_LEVEL_SPECS={
           rhEl.rbAct.innerHTML='Back to the start… <kbd>K</kbd> / <kbd>L</kbd> to go now';rhEl.rbSub.textContent='Race clock keeps running';
           rhEl.retryBanner.classList.add('show');return;
         }
-        var cp=nhCanUseCheckpoint();
+        var cp=gameMode==='easy'&&activeCheckpointIndex>0;
         rhEl.rbTitle.textContent=(crashPendingStatus||'CRASHED').toUpperCase();
         rhEl.rbMsg.textContent=crashPendingMsg||'';
         if(isTouchLike()){
@@ -6497,7 +7233,7 @@ var NH_LEVEL_SPECS={
         return true;
       }
       function pedalRetryAllowed(){return failActive&&(performance.now()/1000-crashStartedAt)>=0.28;}
-      rhEl.retryBanner.addEventListener('pointerdown',function(e){e.preventDefault();instantRetry(nhCanUseCheckpoint());});
+      rhEl.retryBanner.addEventListener('pointerdown',function(e){e.preventDefault();instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);});
       nhEl.nhfRetry.addEventListener('click',function(e){e.preventDefault();nhEl.nhfRetry.blur();reset(true,false);});
       nhEl.nhfSelect.addEventListener('click',function(e){e.preventDefault();nhEl.nhfSelect.blur();nhReturnToMenu();});
       // --- per-stroke feedback (HUD ghost mark + audio tick) ---
@@ -6614,7 +7350,7 @@ var NH_LEVEL_SPECS={
         refreshCoinUI();
         if(domNextLevelBtn)domNextLevelBtn.style.display='none';
         var modeTitle=gameMode==='easy'?'Easy':'Normal';
-        var canRespawnCp=nhCanUseCheckpoint();
+        var canRespawnCp=(gameMode==='easy'&&activeCheckpointIndex>0);
         if(domRespawnCheckpointBtn){
           domRespawnCheckpointBtn.style.display=canRespawnCp?'inline-block':'none';
           if(canRespawnCp){
@@ -6835,7 +7571,7 @@ var NH_LEVEL_SPECS={
         hudCommitBest();
         nhHideFinish();
         NHC.pending=false;NHC.post=false;
-        var useCp=!!(fromCheckpoint&&nhCanUseCheckpoint());
+        var useCp=!!(fromCheckpoint&&gameMode==='easy'&&activeCheckpointIndex>0);
         speed=0;lean=0;leanVel=0;leanInput=0;yaw=0;yawVel=0;steerAngle=0;lateralSpeed=0;phase=0;
         lastStrokeTime=-Infinity;lastStrokeSide=null;rhythmQuality=0;fallen=false;nhPedalArmed=false;
         crashing=false;crashTimer=0;crashShake=0;
@@ -6971,7 +7707,7 @@ var NH_LEVEL_SPECS={
           var homeView=domOverlay.style.display==='none'||domMenuHomeView.style.display!=='none';
           if(k==='r'){instantRetry(false);return;}
           if(homeView&&pedalRetryAllowed()&&(k==='k'||k==='l'||k===' '||e.key==='Enter')){
-            instantRetry(nhCanUseCheckpoint());
+            instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);
             if(k==='k'||k==='l'){registerStroke(k==='k'?'left':'right');keys[k]=true;}
             return;
           }
@@ -6981,7 +7717,7 @@ var NH_LEVEL_SPECS={
           return;
         }
         if(k==='r'&&!e.repeat){reset(true,false);return;}
-        if(k==='c'&&!e.repeat&&nhCanUseCheckpoint()){reset(true,true);return;}
+        if(k==='c'&&!e.repeat&&gameMode==='easy'&&activeCheckpointIndex>0){reset(true,true);return;}
         if(!e.repeat&&(k==='k'||k==='l'))registerStroke(k==='k'?'left':'right');
         keys[k]=true;
       });
@@ -7025,7 +7761,7 @@ var NH_LEVEL_SPECS={
           e.preventDefault();
           activePointer=e.pointerId;
           try{el.setPointerCapture(e.pointerId);}catch(_){}
-          if(pedalRetryAllowed())instantRetry(nhCanUseCheckpoint());
+          if(pedalRetryAllowed())instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);
           if(!keys[keyName])registerStroke(side);
           keys[keyName]=true;
           el.classList.add('pressed');
@@ -7675,8 +8411,8 @@ var NH_LEVEL_SPECS={
           runBestDistance=Math.max(runBestDistance,currentClimb);
           syncClimbCoins(runBestDistance);
 
-          // Winter Series archway checkpoints: active in Normal, Easy, and Ranked.
-          if(nhHasArchCheckpoints()){
+          // Easy Mode archway checkpoint detection
+          if(gameMode==='easy'){
             for(var gCheck=0;gCheck<gateUs.length;gCheck++){
               var archNum=gCheck+1;
               if(archNum>activeCheckpointIndex&&curRoad.u>=gateUs[gCheck]){
@@ -7767,9 +8503,9 @@ var NH_LEVEL_SPECS={
             updateCheckpointVisuals();
             if(domRespawnCheckpointBtn)domRespawnCheckpointBtn.style.display='none';
             if(domNextLevelBtn){
-              if(currentLevelId<NH_LEVEL_COUNT||(currentLevelId>=NH_RANKED_FIRST&&currentLevelId<NH_MAX_LEVEL_ID)){
+              if(currentLevelId<nhSeriesLast(currentLevelId)){
                 domNextLevelBtn.style.display='inline-block';
-                domNextLevelBtn.textContent='NEXT: '+(currentLevelId>=NH_RANKED_FIRST?'R'+(currentLevelId-9):'LVL '+(currentLevelId+1))+' ('+LEVELS[currentLevelId+1].height+' m)';
+                domNextLevelBtn.textContent='NEXT: '+(currentLevelId>=NH_RANKED_FIRST?nhShort(currentLevelId+1):'LVL '+(currentLevelId+1))+' ('+LEVELS[currentLevelId+1].height+' m)';
               }else{
                 domNextLevelBtn.style.display='none';
               }
@@ -7815,21 +8551,10 @@ var NH_LEVEL_SPECS={
           camera.lookAt(midCrash.x,midCrash.y+0.85,midCrash.z);
 
           if(nhInMatchRace()&&(performance.now()/1000-crashStartedAt>=NH_MATCH_RESPAWN_S||crashTimer>=crashDuration)){
-            crashing=false;hideRetryBanner();reset(true,nhCanUseCheckpoint()); // Ranked Winter: resume at latest arch; race clock keeps running
+            crashing=false;hideRetryBanner();reset(true); // v5: back to the start, still in the round
           }else if(crashTimer>=crashDuration){
             crashing=false;
-            if(nhCanUseCheckpoint()){
-              // Preserve the run and its clock; the retry banner resumes at the saved checkpoint.
-              active=false;
-              domOverlay.style.display='none';
-              domOverlay.style.pointerEvents='none';
-              if(domResultStats)domResultStats.style.display='none';
-              hideRetryBanner();
-              showRetryBanner();
-              domStatus.textContent=crashPendingStatus||'Fallen';
-            }else{
-              showFailOverlay(crashPendingMsg,crashPendingStatus);
-            }
+            showFailOverlay(crashPendingMsg,crashPendingStatus);
           }
         }else if(gameStartedOnce||!bootComplete){
           tmpBehind.set(0,3.35,-7.8).applyAxisAngle(upAxis,yaw);
@@ -7917,36 +8642,37 @@ var NH_LEVEL_SPECS={
       // =====================================================================================
       // v3: per-map leaderboards (localStorage) for the 4 Ranked winter maps + the 10 Ascent tracks
       // =====================================================================================
-      var NH_LB_KEY='no_hands_leaderboards_v1';
+      var NH_LB_KEY='no_hands_leaderboards_v1',NH_LB_SPRING_KEY='no_hands_leaderboards_spring_v1'; // v6: Spring Series has its own leaderboard store
       var NH_LB_BENCH={"1": [31.56, 37.2, 43.85], "2": [38.83, 46.3, 54.81], "3": [49.33, 56.85, 66.91], "4": [57.21, 67.92, 80.76], "5": [65.26, 77.88, 92.72], "6": [86.36, 97.48, 113.24], "7": [105.71, 120.28, 139.81], "8": [82.1, 99.08, 117.05], "9": [80.28, 96.23, 114.97], "10": [78.35, 89.83, 104.3], "11": [49.97, 59.35, 70.28], "12": [56.57, 65.17, 76.79], "13": [63.67, 73.7, 88.48], "14": [65.22, 75.73, 90.8]};
-      var NH_RK_TAGS={11:'Flow & Rhythm',12:'Barrier Chicanes',13:'Double Apex',14:'Sweepers & Tech'};
-      var nhLbData=(function(){var o=NHStore.getJSON(NH_LB_KEY,{},nhIsPlainObj);for(var k in o){if(!Array.isArray(o[k]))delete o[k];else o[k]=o[k].filter(function(e){return e&&typeof e==='object'&&isFinite(e.t)&&e.t>0;}).slice(0,20);}return o;})();
+      var NH_RK_TAGS={11:'Flow & Rhythm',12:'Barrier Chicanes',13:'Double Apex',14:'Sweepers & Tech',15:'Flowing Sweepers',16:'Lefty Chicanes',17:'Double Hairpins',18:'Fast & Technical'};
+      // Spring Series benchmarks: provisional pace from the lap length (winter ratio ~0.091 s/m for gold), until measured runs replace them
+      (function(){for(var l=NH_SPRING_FIRST;l<=NH_MAX_LEVEL_ID;l++){var L=LEVELS[l]&&LEVELS[l].height;if(!(L>50))L=640;var g=L*0.091;NH_LB_BENCH[l]=[+g.toFixed(2),+(g*1.165).toFixed(2),+(g*1.39).toFixed(2)];}})();
+      var nhLbData=(function(){var o={};[NH_LB_KEY,NH_LB_SPRING_KEY].forEach(function(key){var src=NHStore.getJSON(key,{},nhIsPlainObj),sp=key===NH_LB_SPRING_KEY;for(var k in src){var l=+k;if(sp!==(l>=NH_SPRING_FIRST))continue;if(!Array.isArray(src[k]))continue;o[k]=src[k].filter(function(e){return e&&typeof e==='object'&&isFinite(e.t)&&e.t>0;}).slice(0,20);}});return o;})();
       var nhLbLast=null;
-      function nhLbSave(){NHStore.set(NH_LB_KEY,JSON.stringify(nhLbData),{what:'leaderboard'});}
+      function nhLbSave(){var a={},sp={};for(var k in nhLbData)((+k>=NH_SPRING_FIRST)?sp:a)[k]=nhLbData[k];NHStore.set(NH_LB_KEY,JSON.stringify(a),{what:'leaderboard'});NHStore.set(NH_LB_SPRING_KEY,JSON.stringify(sp),{what:'leaderboard'});}
       function nhLbRuns(lid){var a=nhLbData[lid];return Array.isArray(a)?a.filter(function(e){return e&&isFinite(e.t)&&e.t>0;}):[];}
-      function nhLbBench(lid){var b=NH_LB_BENCH[lid]||[0,0,0];return [{bench:'gold',name:'GOLD PACE',t:b[0]},{bench:'silver',name:'SILVER PACE',t:b[1]},{bench:'bronze',name:'BRONZE PACE',t:b[2]}];}
+      function nhLbBench(lid){var b=NH_LB_BENCH[lid]||[0,0,0],ax=NHAccount.apex(lid),ap=ax?[{bench:'apex',name:'APEX • '+NH_APEX_USERNAME.toUpperCase(),t:ax}]:[];return ap.concat([{bench:'gold',name:'GOLD PACE',t:b[0]},{bench:'silver',name:'SILVER PACE',t:b[1]},{bench:'bronze',name:'BRONZE PACE',t:b[2]}]);}
       function nhLbBoard(lid){
-        var rows=nhLbRuns(lid).map(function(e){return {you:true,t:e.t,d:e.d,q:e.q,s:e.s,u:e.u,id:e.id};}).concat(nhLbBench(lid));
+        var rows=nhLbRuns(lid).map(function(e){return {you:true,t:e.t,d:e.d,q:e.q,s:e.s,id:e.id};}).concat(nhLbBench(lid));
         rows.sort(function(a,b){return (a.t-b.t)||(a.you?-1:1);});return rows;
       }
       function nhLbBest(lid){var r=nhLbRuns(lid),b=null;for(var i=0;i<r.length;i++)if(b===null||r[i].t<b)b=r[i].t;return b;}
-      function nhMedalFor(lid,t){var b=NH_LB_BENCH[lid];if(!b)return null;if(t<=b[0])return 'gold';if(t<=b[1])return 'silver';if(t<=b[2])return 'bronze';return null;}
-      function nhIsApexRun(row){return !!(row&&row.u==='rlrayzen');}
+      function nhMedalFor(lid,t){var ax=NHAccount.apex(lid);if(ax&&t<=ax+0.0005)return 'apex';var b=NH_LB_BENCH[lid];if(!b)return null;if(t<=b[0])return 'gold';if(t<=b[1])return 'silver';if(t<=b[2])return 'bronze';return null;}
       function nhLbRecord(lid,t,queued){
         var prevBoard=nhLbBoard(lid),prevTop=prevBoard[0],prevBest=nhLbBest(lid);
-        var e={t:+t.toFixed(3),d:Date.now(),q:queued?1:0,s:equippedSkinId,u:profile.username,id:Date.now().toString(36)+'-'+Math.floor(Math.random()*1e9).toString(36)};
+        var e={t:+t.toFixed(3),d:Date.now(),q:queued?1:0,s:equippedSkinId,id:Date.now().toString(36)+'-'+Math.floor(Math.random()*1e9).toString(36)};
         var runs=nhLbRuns(lid);runs.push(e);runs.sort(function(a,b){return a.t-b.t;});nhLbData[lid]=runs.slice(0,20);nhLbSave();
         var board=nhLbBoard(lid),rank=0;
         for(var i=0;i<board.length;i++)if(board[i].id===e.id){rank=i+1;break;}
         if(!rank){rank=1;for(var j=0;j<board.length;j++)if(board[j].t<e.t)rank++;}
         nhLbLast={lid:lid,id:e.id};
-        return {lid:lid,t:e.t,rank:rank,of:board.length,newTop:rank===1&&(!prevTop||!prevTop.you||e.t<prevTop.t),pb:prevBest===null||e.t<prevBest,prevBest:prevBest,id:e.id,medal:nhMedalFor(lid,e.t),apex:nhIsApexRun(e),queued:!!queued};
+        return {lid:lid,t:e.t,rank:rank,of:board.length,newTop:rank===1&&(!prevTop||!prevTop.you||e.t<prevTop.t),pb:prevBest===null||e.t<prevBest,prevBest:prevBest,id:e.id,medal:nhMedalFor(lid,e.t),queued:!!queued};
       }
       function nhFinishRecord(devTest){
         if(devTest||gameMode!=='normal')return null;
         return nhLbRecord(currentLevelId,runTime,!!(nhQ&&nhQ.match));
       }
-      var NH_MEDAL_LAB={gold:'GOLD',silver:'SILVER',bronze:'BRONZE',apex:'APEX'};
+      var NH_MEDAL_LAB={apex:'APEX',gold:'GOLD',silver:'SILVER',bronze:'BRONZE'};
       function nhFinishBoardsUI(info,devTest){
         var rs=document.getElementById('nhfRankSub'),ms=document.getElementById('nhfMedalSub');
         if(!info){
@@ -7956,11 +8682,11 @@ var NH_LEVEL_SPECS={
         nhEl.nhfRank.innerHTML=(info.newTop?'<span class="nhf-pb nh-new1">NEW #1</span>':'')+'#'+info.rank;
         if(rs)rs.textContent='of '+info.of+' \u2022 '+nhShort(info.lid)+' leaderboard';
         var b=NH_LB_BENCH[info.lid]||[0,0,0];
-        if(info.apex){nhEl.nhfMedal.innerHTML='<span class="nh-medal nh-medal-apex">APEX</span>';}
-        else if(info.medal){nhEl.nhfMedal.innerHTML='<span class="nh-medal nh-medal-'+info.medal+'">'+NH_MEDAL_LAB[info.medal]+'</span>';}
+        if(info.medal){nhEl.nhfMedal.innerHTML='<span class="nh-medal nh-medal-'+info.medal+'">'+NH_MEDAL_LAB[info.medal]+'</span>';}
         else nhEl.nhfMedal.textContent='\u2014';
         if(ms){
-          if(info.medal==='gold')ms.textContent='Beat gold pace '+fmtTime(b[0]);
+          if(info.medal==='apex')ms.textContent='Matched '+NH_APEX_USERNAME+'’s live PB';
+          else if(info.medal==='gold'){var axm=NHAccount.apex(info.lid);ms.textContent=axm?('Apex '+fmtTime(axm)+' (-'+(info.t-axm).toFixed(2)+'s)'):'Beat gold pace • Apex unset';}
           else if(info.medal==='silver')ms.textContent='Gold pace '+fmtTime(b[0])+' (-'+(info.t-b[0]).toFixed(2)+'s)';
           else if(info.medal==='bronze')ms.textContent='Silver pace '+fmtTime(b[1])+' (-'+(info.t-b[1]).toFixed(2)+'s)';
           else ms.textContent='Bronze pace '+fmtTime(b[2])+' (-'+(info.t-b[2]).toFixed(2)+'s)';
@@ -7987,23 +8713,23 @@ var NH_LEVEL_SPECS={
       function nhLbRenderWins(){
         document.getElementById('nhlbHead').innerHTML='<tr><th>#</th><th>RIDER</th><th>WINS</th><th style="text-align:right">W–L</th></tr>';
         document.getElementById('nhlbFoot').textContent='Online 1v1 ranked: first to the finish line wins. Wins are credited by the server only (dev finishes never count). Top 20 by wins. Esc / B closes.';
-        var me=NHOnline.myId(),mine=null,h='';
+        var me=NHOnline.myId()||(NHAccount.S.user&&NHAccount.S.user.id),mine=null,h='';
         if(nhWins.err)h='<tr><td colspan="4" style="padding:14px;color:#fca5a5">'+nhEsc(nhWins.err)+'</td></tr>';
         else if(nhWins.loading&&!nhWins.rows)h='<tr><td colspan="4" style="padding:14px">Loading…</td></tr>';
         else if(!nhWins.rows||!nhWins.rows.length)h='<tr><td colspan="4" style="padding:14px">No online wins yet — be the first!</td></tr>';
         else nhWins.rows.forEach(function(r,i){var you=me&&r.id===me;if(you)mine=r;
           h+='<tr class="'+(you?'you':'bench')+'"><td class="rk">#'+(r.rank||i+1)+'</td><td><b>'+nhEsc(r.display_name)+(you?' (YOU)':'')+'</b><small>'+(r.matches||0)+' MATCH'+((r.matches||0)===1?'':'ES')+'</small></td><td class="tm">'+(r.wins||0)+'</td><td class="gp">'+(r.wins||0)+'–'+(r.losses||0)+'</td></tr>';});
         document.getElementById('nhlbRows').innerHTML=h;
-        document.getElementById('nhlbMaps').innerHTML='<div class="nhlb-wins-info"><b>ONLINE 1V1</b>Press ONLINE 1V1 RANKED on the main menu. When two riders are queueing, the server pairs them and picks one of the 4 winter maps at random. First to the line gets +1 win.'+(mine?'<br><br>Your record: <b style="display:inline">'+mine.wins+'W – '+mine.losses+'L</b>':'')+'</div>';
+        document.getElementById('nhlbMaps').innerHTML='<div class="nhlb-wins-info"><b>ONLINE 1V1</b>Open RANKED and press FIND A MATCH (account required). When two riders are queueing, the server pairs them and picks one of the 8 ranked maps (Winter R1–R4 + Spring S1–S4) at random. First to the line gets +1 win.'+(mine?'<br><br>Your record: <b style="display:inline">'+mine.wins+'W – '+mine.losses+'L</b>':'')+'</div>';
         document.getElementById('nhlbBoardTitle').innerHTML='<b>WINS LEADERBOARD</b><span>ONLINE 1V1 • TOP 20</span>';
       }
       function nhLbRender(){
         var tabs=document.querySelectorAll('.nhlb-tab');
         for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('active',tabs[i].getAttribute('data-t')===nhLbUI.tab);
-        document.getElementById('nhLb').classList.toggle('rk',nhLbUI.tab==='ranked');
+        document.getElementById('nhLb').classList.toggle('rk',nhLbUI.tab==='ranked');document.getElementById('nhLb').classList.toggle('sp',nhLbUI.tab==='spring');
         if(nhLbUI.tab==='wins'){nhLbRenderWins();return;}
         document.getElementById('nhlbHead').innerHTML=NH_LB_HEAD_STD;document.getElementById('nhlbFoot').innerHTML=NH_LB_FOOT_STD;
-        var ids=[];if(nhLbUI.tab==='ranked'){for(var r=NH_RANKED_FIRST;r<=NH_MAX_LEVEL_ID;r++)ids.push(r);}else{for(var a=1;a<=NH_LEVEL_COUNT;a++)ids.push(a);}
+        var ids=nhLbIds(nhLbUI.tab);
         if(ids.indexOf(nhLbUI.lid)===-1)nhLbUI.lid=ids[0];
         var mh='';
         ids.forEach(function(lid){var best=nhLbBest(lid),md=best!==null?nhMedalFor(lid,best):null;
@@ -8014,25 +8740,40 @@ var NH_LEVEL_SPECS={
           var gap=i===0?'\u2014':'+'+(row.t-top).toFixed(2);
           if(row.you){
             var sk=SKIN_BY_ID[row.s]||SKINS[0],latest=nhLbLast&&nhLbLast.id===row.id,dt=row.d?new Date(row.d):null;
-            h+='<tr class="you'+(latest?' latest':'')+(nhIsApexRun(row)?' apex-row':'')+'" data-id="'+nhEsc(row.id||'')+'"><td class="rk">#'+(i+1)+'</td><td><span class="chip" style="background:'+sk.swatch+'"></span><b>YOU</b>'+(nhIsApexRun(row)?'<span class="nh-apex-mark"><span class="nh-medal nh-medal-apex">APEX</span></span>':'')+'<small>@'+nhEsc(row.u||'')+' · '+(row.q?'RANKED MATCH':'PRACTICE')+(dt?' \u2022 '+dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'')+(latest?' \u2022 LATEST':'')+'</small></td><td class="tm">'+fmtTime(row.t)+'</td><td class="gp">'+gap+'</td></tr>';
+            h+='<tr class="you'+(latest?' latest':'')+'" data-id="'+nhEsc(row.id||'')+'"><td class="rk">#'+(i+1)+'</td><td><span class="chip" style="background:'+sk.swatch+'"></span><b>YOU</b><small>'+(row.q?'RANKED MATCH':'PRACTICE')+(dt?' \u2022 '+dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'')+(latest?' \u2022 LATEST':'')+'</small></td><td class="tm">'+fmtTime(row.t)+'</td><td class="gp">'+gap+'</td></tr>';
           }else{
-            h+='<tr class="bench bench-'+row.bench+'"><td class="rk">#'+(i+1)+'</td><td><span class="nh-dot nh-medal-'+row.bench+'"></span><b>'+row.name+'</b><small>BENCHMARK</small></td><td class="tm">'+fmtTime(row.t)+'</td><td class="gp">'+gap+'</td></tr>';
+            h+='<tr class="bench bench-'+row.bench+'"><td class="rk">#'+(i+1)+'</td><td><span class="nh-dot nh-medal-'+row.bench+'"></span><b>'+row.name+'</b><small>'+(row.bench==='apex'?'LIVE PB • APEX MEDAL':'BENCHMARK')+'</small></td><td class="tm">'+fmtTime(row.t)+'</td><td class="gp">'+gap+'</td></tr>';
           }
         });
+        h+=nhWorldRows(lid);
         document.getElementById('nhlbRows').innerHTML=h;
         var runs=nhLbRuns(lid).length;
-        document.getElementById('nhlbBoardTitle').innerHTML='<b>'+nhEsc(nhLbName(lid))+'</b><span>'+(lid>=NH_RANKED_FIRST?'RANKED WINTER MAP':'ASCENT TRACK')+' \u2022 '+runs+' saved run'+(runs===1?'':'s')+'</span>';
+        document.getElementById('nhlbBoardTitle').innerHTML='<b>'+nhEsc(nhLbName(lid))+'</b><span>'+(lid>=NH_SPRING_FIRST?'SPRING SERIES MAP':lid>=NH_RANKED_FIRST?'WINTER SERIES MAP':'ASCENT TRACK')+' \u2022 '+runs+' saved run'+(runs===1?'':'s')+(NHAccount.apex(lid)?'':' \u2022 APEX UNSET')+'</span>';
+      }
+      function nhLbIds(tab){var a=tab==='ranked'?NH_RANKED_FIRST:tab==='spring'?NH_SPRING_FIRST:1,b=tab==='ranked'?NH_WINTER_LAST:tab==='spring'?NH_MAX_LEVEL_ID:NH_LEVEL_COUNT,o=[];for(var i=a;i<=b;i++)o.push(i);return o;}
+      // v6: WORLD rows = best online PBs of every account on this map (server table nh_pbs; category ascent / winter / spring)
+      var nhWorldB={};
+      function nhWorldRows(lid){
+        var c=nhWorldB[lid];
+        if(!c||Date.now()-c.at>20000){
+          if(!c||!c.loading){nhWorldB[lid]=c={at:Date.now(),loading:true,rows:c?c.rows:null,err:null};
+            NHAccount.mapBoard(lid,10).then(function(r){c.rows=Array.isArray(r)?r:[];c.err=null;},function(){c.err='offline';}).then(function(){c.loading=false;c.at=Date.now();if(nhLbUI.open&&nhLbUI.lid===lid&&nhLbUI.tab!=='wins')nhLbRender();});}
+        }
+        var h='<tr class="world-head"><td colspan="4">WORLD • ONLINE PBs (ACCOUNTS)</td></tr>';
+        if(c.rows&&c.rows.length)c.rows.forEach(function(r){h+='<tr class="world'+(r.is_me?' you':'')+'"><td class="rk">#'+r.rank+'</td><td><b>'+nhEsc(r.username)+(r.is_me?' (YOU)':'')+'</b><small>'+(r.username===NH_APEX_USERNAME?'APEX OWNER':'ONLINE PB')+'</small></td><td class="tm">'+fmtTime(r.time_ms/1000)+'</td><td class="gp">'+(r.rank===1?'—':'+'+((r.time_ms-c.rows[0].time_ms)/1000).toFixed(2))+'</td></tr>';});
+        else h+='<tr class="world"><td colspan="4" style="padding:10px 6px">'+(c.loading&&!c.rows?'Loading…':c.err?'Online board unavailable right now.':'No online times yet • log in and set a Normal PB.')+'</td></tr>';
+        return h;
       }
       function nhLbOpen(lid){
         lid=lid||currentLevelId;if(!LEVELS[lid])lid=NH_RANKED_FIRST;
-        nhLbUI.lid=lid;nhLbUI.tab=lid>=NH_RANKED_FIRST?'ranked':'ascent';nhLbUI.open=true;
+        nhLbUI.lid=lid;nhLbUI.tab=lid>=NH_SPRING_FIRST?'spring':lid>=NH_RANKED_FIRST?'ranked':'ascent';nhLbUI.open=true;nhApexRefresh(true);
         nhLbRender();document.getElementById('nhLb').classList.add('show');document.body.classList.add('nh-lb-open');
       }
       function nhLbClose(){if(!nhLbUI.open)return;nhLbUI.open=false;document.getElementById('nhLb').classList.remove('show');document.body.classList.remove('nh-lb-open');}
       (function(){
         var root=document.getElementById('nhLb');
         root.addEventListener('click',function(e){
-          var t=e.target.closest('.nhlb-tab');if(t){nhLbUI.tab=t.getAttribute('data-t');nhLbUI.lid=nhLbUI.tab==='ranked'?NH_RANKED_FIRST:1;if(nhLbUI.tab==='wins')nhWinsFetch();else nhLbRender();return;}
+          var t=e.target.closest('.nhlb-tab');if(t){nhLbUI.tab=t.getAttribute('data-t');nhLbUI.lid=nhLbUI.tab==='ranked'?NH_RANKED_FIRST:nhLbUI.tab==='spring'?NH_SPRING_FIRST:1;if(nhLbUI.tab==='wins')nhWinsFetch();else nhLbRender();return;}
           var m=e.target.closest('.nhlb-map');if(m){nhLbUI.lid=parseInt(m.getAttribute('data-lid'),10);nhLbRender();return;}
           if(e.target.closest('#nhlbClose')||e.target===root){nhLbClose();}
         });
@@ -8044,15 +8785,12 @@ var NH_LEVEL_SPECS={
       // v3: Queue Ranked (solo preview): 4-map select screen, cryptographic random pick, 5 s countdown
       // =====================================================================================
       var nhQ={match:null,prevMode:null,rolling:false,timers:[],cd:null,pendingCD:false,lastPick:null,matches:0};
-      // unbiased: 2^32 is an exact multiple of 4, so every map gets exactly the same share of the 32-bit space
-      function nhRankedPickIndex(){return crypto.getRandomValues(new Uint32Array(1))[0]%4;}
-      window.nhRankedPickIndex=nhRankedPickIndex;
       function nhQueueIsOpen(){var q=document.getElementById('nhQueue');return !!(q&&q.classList.contains('show'));}
-      function nhQueueRender(){
+      function nhQueueRender(){ // v6: the 8 maps of the online pool, Winter R1-R4 then Spring S1-S4 (index = map_lid - 11)
         var g=document.getElementById('nhqGrid'),h='';
         for(var lid=NH_RANKED_FIRST;lid<=NH_MAX_LEVEL_ID;lid++){
-          var cf=LEVELS[lid],best=nhLbBest(lid);
-          h+='<div class="nhq-card-map nhq-m'+(lid-10)+'" data-lid="'+lid+'"><div class="nhq-snow">\u2744</div><div class="nhq-num">R'+(lid-10)+'</div><div class="nhq-name">'+nhEsc(cf.name)+'</div><div class="nhq-tag">'+nhEsc(NH_RK_TAGS[lid]||'')+'</div><div class="nhq-len">'+(cf.height>=50?cf.height:({11:544,12:594,13:673,14:698})[lid])+' m lap</div><div class="nhq-pb">'+(best===null?'PB --:--.--':'PB '+fmtTime(best))+'</div><div class="nhq-lock">SELECTED</div></div>';
+          var cf=LEVELS[lid],best=nhLbBest(lid),sp=lid>=NH_SPRING_FIRST;
+          h+='<div class="nhq-card-map nhq-m'+(lid-10)+(sp?' sp':'')+'" data-lid="'+lid+'"><div class="nhq-snow">'+(sp?'\u2740':'\u2744')+'</div><div class="nhq-num">'+nhShort(lid)+'</div><div class="nhq-name">'+nhEsc(cf.name)+'</div><div class="nhq-tag">'+nhEsc(NH_RK_TAGS[lid]||'')+'</div><div class="nhq-len">'+cf.height+' m lap</div><div class="nhq-pb">'+(best===null?'PB --:--.--':'PB '+fmtTime(best))+'</div><div class="nhq-lock">SELECTED</div></div>';
         }
         g.innerHTML=h;
       }
@@ -8061,12 +8799,12 @@ var NH_LEVEL_SPECS={
       var NH_MATCH_RESPAWN_S=1.0; // crash inside a match -> back at the start after 1 s (or instantly with K / L / R)
       function nhInMatchRace(){var m=nhQ.match;return !!(m&&m.goPerf!=null&&!m.over);}
       function nhMatchClock(){var m=nhQ.match;return m&&m.goPerf!=null?Math.max(0,(performance.now()-m.goPerf)/1000):runTime;}
-      // roulette animation that always lands on 'pick' (solo: local crypto pick; online: the server's pick)
+      // roulette animation that always lands on 'pick' (the server's pick)
       function nhRunRoulette(pick,onLock){
-        var q=document.getElementById('nhQueue'),cards=q.querySelectorAll('.nhq-card-map'),N=12+pick,s=0,delay=380;
+        var q=document.getElementById('nhQueue'),cards=q.querySelectorAll('.nhq-card-map'),N=2*cards.length+pick,s=0,delay=380;
         nhQ.lastPick=pick;nhQ.rolling=true;
         function step(){
-          for(var i=0;i<cards.length;i++)cards[i].classList.toggle('hl',i===s%4);
+          for(var i=0;i<cards.length;i++)cards[i].classList.toggle('hl',i===s%cards.length);
           if(typeof NHAudio.qTick==='function')NHAudio.qTick(s>=N);
           if(s>=N){cards[pick].classList.add('locked');q.classList.add('locked');onLock(pick);return;}
           s++;var f=s/N;delay=55+Math.pow(f,2.2)*310;
@@ -8074,26 +8812,14 @@ var NH_LEVEL_SPECS={
         }
         nhQ.timers.push(setTimeout(step,380));
       }
-      var NH_Q_FOOT_SOLO='Truly random pick (crypto RNG) \u2022 Normal rules \u2022 5 s countdown \u2022 3 simulated lobby racers join the podium (solo preview)';
       function nhQueueShow(online){
         nhClosePodium();nhHideFinish();nhLbClose();setGarageShopVisible(false);
         nhQueueRender();
         var q=document.getElementById('nhQueue');q.classList.remove('locked');q.classList.add('show');q.classList.toggle('online',!!online);document.body.classList.add('nh-queue');
         nhQ.online=!!online;
         document.getElementById('nhqVs').innerHTML='';
-        document.getElementById('nhqFoot').textContent=online?'Online 1v1 \u2022 the server picks the winter map at random \u2022 first to the finish line wins (+1 win) \u2022 Normal rules':NH_Q_FOOT_SOLO;
+        document.getElementById('nhqFoot').textContent='Online 1v1 • the server picks one of the 8 ranked maps (Winter + Spring) at random • first to the finish line wins (+1 win) • Normal rules';
         return q;
-      }
-      function nhOpenQueue(){
-        if((active&&!fallen)||crashing||nhQ.rolling||nhOn.busy)return false;
-        nhQueueShow(false);
-        var st=document.getElementById('nhqStatus'),pick=nhRankedPickIndex();
-        st.textContent='Rolling a truly random winter map\u2026';st.className='nhq-sub';
-        nhRunRoulette(pick,function(){
-          st.textContent='LOCKED IN \u2022 R'+(pick+1)+' '+LEVELS[NH_RANKED_FIRST+pick].name;st.className='nhq-sub done';
-          nhQ.timers.push(setTimeout(function(){nhQ.rolling=false;nhLaunchMatch(NH_RANKED_FIRST+pick);},1150));
-        });
-        return true;
       }
       function nhCloseQueue(){var q=document.getElementById('nhQueue');q.classList.remove('show','locked','online');document.body.classList.remove('nh-queue');}
       function nhCancelQueue(){
@@ -8150,11 +8876,11 @@ var NH_LEVEL_SPECS={
         var m=nhQ.match;if(m){m.goAt=performance.now();m.goPerf=goT;}
         runTime=m?nhMatchClock():0;timerRunning=true;active=true;domTimerVal.textContent=fmtTime(runTime);
       }
-      // solo: GO = 5 s after the countdown opened. online: GO = the server's start_at mapped onto this
+      // GO = the server's start_at mapped onto this
       // client's clock (offset measured on every RPC), so both riders start together.
       function nhCdUpdate(){
         var cd=nhQ.cd;if(!cd)return;var m=nhQ.match,now=performance.now();
-        var goT=(m&&m.online)?(m.goPlan!=null?m.goPlan:null):cd.t0+5000;
+        var goT=(m&&m.online&&m.goPlan!=null)?m.goPlan:null; // v6: online only - GO = the server's start_at
         if(!cd.go){
           if(goT===null){if(cd.last!=='wait'){cd.last='wait';nhCdShow('VS',false);document.getElementById('nhcdSub').textContent='WAITING FOR OPPONENT TO LOAD\u2026';}return;}
           if(now>=goT){cd.go=true;cd.goAt=now;nhCdShow('GO!',true);NHAudio.cdTick(true);nhCdGo(goT);}
@@ -8180,8 +8906,6 @@ var NH_LEVEL_SPECS={
       // v3: lobby podium (3D stage with the real blocky rider models) + scoreboard
       // =====================================================================================
       var nhPod={open:false,scene:null,cam:null,figs:[],t:0,data:null,conf:null,labels:null};
-      var NH_SIM_NAMES=['FrostByte_77','NorthPoleNina','TinselTurbo','SleighRider','GlacierGabe','MistletoeMax','AuroraAva','PeppermintPete'];
-      var NH_SIM_SKINS=['glacier_teal','sunset_violet','alpine_gold','brushed_titanium','copper_alloy','chrome_mirror','neon_cyan_core','plasma_magenta'];
       function nhCanvasTex(w,h,draw){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace||t.colorSpace;return t;}
       function nhPodBuild(){
         if(nhPod.scene)return;
@@ -8242,15 +8966,6 @@ var NH_LEVEL_SPECS={
         var r=rec(src);r.position.set(0,0,0);r.rotation.set(0,0,0);return r;
       }
       function nhPodFind(root,name){var out=[];root.traverse(function(o){if(o.name===name)out.push(o);});return out;}
-      function nhSimLobby(lid){
-        var b=NH_LB_BENCH[lid]||[60,66,72],names=NH_SIM_NAMES.slice(),skins=NH_SIM_SKINS.slice(),out=[];
-        for(var i=0;i<3;i++){
-          var ni=Math.floor(Math.random()*names.length),si=Math.floor(Math.random()*skins.length);
-          var lo=b[0]*0.99,hi=b[2]*1.03,t=lo+(hi-lo)*(Math.random()+Math.random())/2;
-          out.push({name:names.splice(ni,1)[0],sim:true,t:+t.toFixed(2),skin:skins.splice(si,1)[0]});
-        }
-        return out;
-      }
       function nhPlaceLabel(p){return p===1?'1ST':p===2?'2ND':p===3?'3RD':p+'TH';}
       function nhPodPlaceFigures(players){
         nhPod.figs.forEach(function(f){nhPod.scene.remove(f.obj);});nhPod.figs=[];
@@ -8275,29 +8990,10 @@ var NH_LEVEL_SPECS={
         var lh='';players.forEach(function(pl,i){lh+='<div class="nhp-tag'+(pl.you?' you':'')+'" data-i="'+i+'"><b>'+nhPlaceLabel(pl.place)+'</b> '+nhEsc(pl.you?'YOU':pl.name)+(pl.sim?' <i>SIM</i>':'')+'<span>'+fmtTime(pl.t)+'</span></div>';});
         nhPod.labels.innerHTML=lh;
       }
-      function nhPodChrome(online){ // v5: same podium, solo-preview or online-1v1 wording
-        document.getElementById('nhpKicker').innerHTML=online?'RANKED 1V1 &bull; ONLINE':'RANKED MATCH &bull; LOBBY PODIUM';
-        document.getElementById('nhpNote').style.display=online?'none':'';
-        document.getElementById('nhpAgain').innerHTML=(online?'QUEUE ONLINE AGAIN':'QUEUE RANKED AGAIN')+'<kbd>Q</kbd>';
-      }
-      function nhOpenPodium(info){
-        var lid=currentLevelId,t=runTime;
-        nhPodBuild();nhPodChrome(false);
-        var players=[{name:'YOU',you:true,t:t,skin:equippedSkinId}].concat(nhSimLobby(lid));
-        players.sort(function(a,b){return a.t-b.t;});players.forEach(function(p,i){p.place=i+1;});
-        nhPod.data={lid:lid,players:players,info:info,t:t};
-        nhPodPlaceFigures(players);
-        var me=players.filter(function(p){return p.you;})[0],lead=players[0].t,h='';
-        players.forEach(function(p){var sk=SKIN_BY_ID[p.skin]||SKINS[0];
-          h+='<tr class="'+(p.you?'you':'sim')+' p'+p.place+'"><td class="rk">'+nhPlaceLabel(p.place)+'</td><td><span class="chip" style="background:'+sk.swatch+'"></span><b>'+nhEsc(p.you?'YOU':p.name)+'</b>'+(p.sim?'<small>SIM</small>':'')+'</td><td class="tm">'+fmtTime(p.t)+'</td><td class="gp">'+(p.place===1?'\u2014':'+'+(p.t-lead).toFixed(2))+'</td></tr>';});
-        document.getElementById('nhpRows').innerHTML=h;
-        document.getElementById('nhpTitle').textContent=nhShort(lid)+' \u2022 '+LEVELS[lid].name;
-        var pe=document.getElementById('nhpPlace');pe.textContent=nhPlaceLabel(me.place)+' PLACE';pe.className='nhp-place p'+me.place;
-        document.getElementById('nhpMeta').textContent='Your time '+fmtTime(t)+(me.place===1?' \u2022 lobby winner!':' \u2022 +'+(t-lead).toFixed(2)+'s to 1st');
-        document.getElementById('nhpLb').innerHTML=info?('Saved to the <b>'+nhShort(lid)+' Ranked Leaderboard</b> \u2022 '+(info.newTop?'<span class="nhf-pb nh-new1">NEW #1</span>':'')+'#'+info.rank+' of '+info.of+(info.pb?' \u2022 new PB':'')):'Not saved (Normal-mode finishes only)';
-        nhPod.open=true;nhPod.t=0;
-        document.getElementById('nhPodium').classList.add('show');document.body.classList.add('nh-podium','nh-finished');
-        if(typeof NHAudio.fanfare==='function')NHAudio.fanfare(me.place);
+      function nhPodChrome(){ // online 1v1 podium wording
+        document.getElementById('nhpKicker').innerHTML='RANKED 1V1 &bull; ONLINE';
+        document.getElementById('nhpNote').style.display='none';
+        document.getElementById('nhpAgain').innerHTML='QUEUE ONLINE AGAIN<kbd>Q</kbd>';
       }
       function nhClosePodium(){
         if(!nhPod.open)return;
@@ -8307,7 +9003,7 @@ var NH_LEVEL_SPECS={
         document.getElementById('nhPodium').classList.remove('show');document.body.classList.remove('nh-podium','nh-finished');
       }
       function nhPodBack(){nhClosePodium();nhReturnToMenu();}
-      function nhPodQueueAgain(){var on=!!(nhPod.data&&nhPod.data.online);nhClosePodium();if(on)nhOnlineOpenQueue();else nhOpenQueue();}
+      function nhPodQueueAgain(){nhClosePodium();nhOnlineOpenQueue();}
       var _nhPV=new THREE.Vector3();
       function nhPodiumRender(dt){
         var cam=nhPod.cam,S=nhPod.scene,w=window.innerWidth,h=Math.max(1,window.innerHeight);
@@ -8333,37 +9029,37 @@ var NH_LEVEL_SPECS={
       // =====================================================================================
       // v5: ONLINE RANKED 1v1 (Supabase) - glue between NHOnlineCore (top of file) and the game
       // =====================================================================================
-      var NHOnline=NHOnlineCore({url:NH_SUPABASE_URL,key:NH_SUPABASE_ANON_KEY,createClient:function(u,k,o){
-        if(!window.supabase||!window.supabase.createClient)throw new Error('supabase-js not loaded');return window.supabase.createClient(u,k,o);}});
+      var NHOnline=NHOnlineCore({url:NH_SUPABASE_URL,key:NH_SUPABASE_ANON_KEY,createClient:function(){var c=nhSbClient();if(!c)throw new Error('supabase-js not loaded');return c;}}); // v6: shared client + account session
       var nhOn={busy:false,opp:0,fanfareId:null};
       var NH_OPP_SKIN='glacier_teal'; // podium figure for the opponent (never on the track; the ghost stays Alpine Red)
       function nhSetOnlineRace(on){document.body.classList.toggle('nh-online-race',!!on);if(!on)nhOn.opp=0;}
       function nhFmtClock(ms){var s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
       function nhOnlineStatus(txt,cls){var st=document.getElementById('nhqStatus');st.textContent=txt;st.className='nhq-sub'+(cls?' '+cls:'');}
-      function nhOnlineUnavailable(msg){nhOn.busy=false;nhOnlineStatus(msg||'Online ranked unavailable \u2014 solo QUEUE RANKED works offline.','err');}
+      function nhOnlineUnavailable(msg){nhOn.busy=false;nhOnlineStatus(msg||'Online ranked unavailable right now.','err');}
       function nhOnlineOpenQueue(){
         if((active&&!fallen)||crashing||nhQ.rolling||nhOn.busy)return false;
+        if(NHOnline.S.configured&&!NHAccount.isIn()){nhAcctOpen('login','Log in or create an account to play online 1v1 ranked.');return false;}
         nhQueueShow(true);
-        if(!NHOnline.S.configured){nhOnlineUnavailable('Online ranked unavailable \u2014 no server is set up in this build yet. Solo QUEUE RANKED works offline.');return true;}
+        if(!NHOnline.S.configured){nhOnlineUnavailable('Online ranked unavailable \u2014 no server is set up in this build.');return true;}
         nhOn.busy=true;nhOnlineStatus('Connecting to the ranked server\u2026');
         nhSbReady.then(function(ok){
           if(!nhOn.busy||!nhQ.online)return;
-          if(!ok){nhOnlineUnavailable('Online ranked unavailable \u2014 could not reach the server. Solo QUEUE RANKED works offline.');return;}
-          NHOnline.queue(profile.displayName,{
+          if(!ok){nhOnlineUnavailable('Online ranked unavailable \u2014 could not reach the server.');return;}
+          NHOnline.queue(NHAccount.username()||profile.displayName,{
             onQueued:function(d,ms){if(nhQ.online&&nhOn.busy)nhOnlineStatus('Searching for an opponent\u2026 '+nhFmtClock(ms)+' \u2022 Esc to cancel');},
             onMatched:function(m){if(!nhQ.online||!nhOn.busy){NHOnline.forfeit().then(function(){NHOnline.clearMatch();});return;}nhOnlineMatched(m);},
-            onError:function(){if(nhQ.online)nhOnlineUnavailable('Online ranked unavailable right now \u2014 solo QUEUE RANKED works offline.');}
+            onError:function(e){if(nhQ.online)nhOnlineUnavailable(/account required|not signed in/i.test(String(e))?'Your session expired \u2014 log in again to play online.':'Online ranked unavailable right now \u2014 check your connection.');}
           });
         });
         return true;
       }
       function nhOnlineMatched(m){
         var lid=m.map_lid,pick=lid-NH_RANKED_FIRST;
-        if(!(pick>=0&&pick<4)){nhOnlineUnavailable('Server sent an unknown map.');NHOnline.forfeit();return;}
+        if(!(pick>=0&&pick<8&&LEVELS[lid])){nhOnlineUnavailable('Server sent an unknown map.');NHOnline.forfeit();return;} // v6: 8-map pool, ids 11-18
         document.getElementById('nhqVs').innerHTML='YOU<i>vs</i>'+nhEsc(m.opponent_name);
-        nhOnlineStatus('MATCH FOUND \u2022 rolling the server-picked winter map\u2026');
+        nhOnlineStatus('MATCH FOUND \u2022 rolling the server-picked map\u2026');
         nhRunRoulette(pick,function(){
-          nhOnlineStatus('LOCKED IN \u2022 R'+(pick+1)+' '+LEVELS[lid].name+' \u2022 vs '+m.opponent_name,'done');
+          nhOnlineStatus('LOCKED IN \u2022 '+nhShort(lid)+' '+LEVELS[lid].name+' \u2022 vs '+m.opponent_name,'done');
           nhQ.timers.push(setTimeout(function(){nhQ.rolling=false;nhLaunchMatch(lid,m);},1900));
         });
       }
@@ -8415,7 +9111,7 @@ var NH_LEVEL_SPECS={
       }
       // 1v1 result on the existing podium (2 figures). Re-rendered when the server result arrives.
       function nhOpenPodium1v1(om,myT,info,myFinished){
-        var lid=om.map_lid||currentLevelId;nhPodBuild();nhPodChrome(true);
+        var lid=om.map_lid||currentLevelId;nhPodBuild();nhPodChrome();
         var done=om.match_status==='finished',iWon=done&&om.winner==='me',reason=om.end_reason||'',opp=om.opponent_name||'Opponent';
         var oppT=done&&om.winner==='opponent'&&om.winner_time_ms?om.winner_time_ms/1000:null;
         var me={name:'YOU',you:true,t:myFinished?myT:null,skin:equippedSkinId},op={name:opp,t:oppT,skin:NH_OPP_SKIN};
@@ -8453,6 +9149,7 @@ var NH_LEVEL_SPECS={
       // modal / countdown key gate: called first thing by the game's own keydown handler (N mute is handled even earlier)
       function nhKeyGate(e){
         var k=(e.key||'').toLowerCase();
+        if(nhAcctIsOpen()){if(!e.repeat&&k==='escape'){e.preventDefault();nhAcctClose();}return true;}
         if(nhLbUI.open){if(!e.repeat&&(k==='escape'||k==='b')){e.preventDefault();nhLbClose();}return true;}
         if(nhQueueIsOpen()){if(!e.repeat&&(k==='escape'||k==='m')){e.preventDefault();nhCancelQueue();}return true;}
         if(nhPod.open){if(!e.repeat){if(k==='m'||k==='escape'){e.preventDefault();nhPodBack();}else if(k==='q'||k==='enter'){e.preventDefault();nhPodQueueAgain();}else if(k==='b'){e.preventDefault();nhLbOpen(nhPod.data?nhPod.data.lid:currentLevelId);}}return true;}
@@ -8463,87 +9160,93 @@ var NH_LEVEL_SPECS={
       window.NH_V3={pose:function(){return {comp:nhPoseSt.comp,tilt:nhPoseSt.tilt,twist:nhPoseSt.twist,ev:JSON.parse(JSON.stringify(nhPoseSt.ev)),torso:nhRig.torso.rotation.toArray().slice(0,3),pelvisY:nhRig.pelvis.position.y,head:nhRig.head.rotation.toArray().slice(0,3)};},
         q:function(){return {match:nhQ.match?JSON.parse(JSON.stringify(nhQ.match)):null,cd:nhQ.cd?{go:nhQ.cd.go,last:nhQ.cd.last}:null,pending:nhQ.pendingCD,rolling:nhQ.rolling,lastPick:nhQ.lastPick,queueOpen:nhQueueIsOpen(),podium:nhPod.open,matches:nhQ.matches,mode:gameMode,prevMode:nhQ.prevMode};},
         podium:function(){return nhPod.data?{lid:nhPod.data.lid,players:nhPod.data.players.map(function(p){return {name:p.name,you:!!p.you,sim:!!p.sim,t:p.t,place:p.place};}),info:nhPod.data.info,figs:nhPod.figs.length}:null;},
-        lb:function(lid){return nhLbBoard(lid);},bench:NH_LB_BENCH,openQueue:nhOpenQueue,openLb:nhLbOpen,closeLb:nhLbClose};
+        lb:function(lid){return nhLbBoard(lid);},bench:NH_LB_BENCH,openLb:nhLbOpen,closeLb:nhLbClose};
 
-      // ===== Account codes, cloud progress and server-verified admin tags =====
+
+      // =====================================================================================
+      // v6: menu screens (Ascent main / Ranked), Apex medal line, account UI (NHAccount lives at the top of the file)
+      // =====================================================================================
+      function nhBenchFor(lid){return (NH_LB_BENCH&&NH_LB_BENCH[lid])||null;}
+      function nhMedalLineRender(){
+        var el=document.getElementById('nhMedalLine');if(!el||!LEVELS[currentLevelId]||!NH_LB_BENCH||!bestTimes)return; // called early during boot (before the boards exist)
+        var lid=currentLevelId,b=nhBenchFor(lid),ax=NHAccount.apex(lid),pb=(bestTimes[lid]&&bestTimes[lid].normal)||null,md=pb?nhMedalFor(lid,pb):null;
+        var h='<span class="nh6-medal apex'+(ax?'':' unset')+(md==='apex'?' got':'')+'" title="Apex = '+nhEsc(NH_APEX_USERNAME)+'\u2019s live Normal PB on this map"><span class="nh-dot nh-medal-apex"></span><b>APEX</b> '+(ax?fmtTime(ax):'unset')+'</span>';
+        if(b){var nm=['gold','silver','bronze'];for(var i=0;i<3;i++)h+='<span class="nh6-medal'+(md===nm[i]?' got':'')+'"><span class="nh-dot nh-medal-'+nm[i]+'"></span><b>'+nm[i].toUpperCase()+'</b> '+fmtTime(b[i])+'</span>';}
+        h+='<span class="nh6-medal pb"><b>NORMAL PB</b> '+(pb?fmtTime(pb):'--:--.--')+(md?' <span class="nh-dot nh-medal-'+md+'" style="margin:0 0 0 4px"></span>':'')+'</span>';
+        el.innerHTML=h;
+      }
+      NHAccount.onChange(function(){try{nhMedalLineRender();nhAcctRender();if(nhLbUI.open&&nhLbUI.tab!=='wins')nhLbRender();}catch(_){}});
+      // Apex is re-read from the server whenever a map loads or the menu opens, and every 30 s while the menu is up
+      function nhApexRefresh(force){try{NHAccount.fetchApex(!!force);}catch(_){}}
+      setInterval(function(){if(domOverlay.style.display!=='none'&&!document.hidden)nhApexRefresh(true);},30000);
+      document.addEventListener('visibilitychange',function(){if(!document.hidden)nhApexRefresh(true);});
       (function(){
-        var CODE_KEY='no_hands_ascent_player_code_v1', accountCode='';
-        window.NH_ACCOUNT_READY=false;
-        try{accountCode=NHStore.get(CODE_KEY)||'';}catch(_){}
-        var sbClient=null, accountProfile=null, accountBusy=false, accountTimer=null;
-        var css=document.createElement('style');css.textContent=`
-          #nhAccountLaunch{position:fixed;right:12px;bottom:12px;z-index:100020;background:#18231f;color:#f6d69a;border:1px solid #d6a45e;padding:10px 13px;border-radius:4px;font:900 11px 'Courier New',monospace;letter-spacing:1px;box-shadow:0 4px 18px #0009}
-          #nhAccountShade{position:fixed;inset:0;z-index:100030;background:#050908dd;display:none;align-items:center;justify-content:center;padding:16px;font-family:'Courier New',monospace}
-          #nhAccountCard{width:min(480px,100%);max-height:88vh;overflow:auto;background:#17211c;color:#edf2e8;border:1px solid #9a8159;padding:18px;box-shadow:0 18px 70px #000b}
-          #nhAccountCard h2{margin:0 0 12px;color:#f1c47b;font-size:19px;letter-spacing:2px}#nhAccountCard p{font-size:12px;line-height:1.55;color:#c5d0c4}
-          #nhAccountCard input{box-sizing:border-box;width:100%;margin:5px 0 10px;padding:11px;background:#0d1511;color:#fff;border:1px solid #61715e;font:13px 'Courier New',monospace}
-          #nhAccountCard button{margin:4px 5px 4px 0;padding:10px 12px;background:#34483a;color:#fff;border:1px solid #8a9b79;font:900 11px 'Courier New',monospace}
-          #nhAccountCard button.primary{background:#9a612e;border-color:#e3b36c;color:#fff}#nhAccountCard button:disabled{opacity:.5}
-          #nhAccountStatus{min-height:20px;color:#f2c77f;font-size:12px;white-space:pre-wrap}#nhAccountCode{display:none;word-break:break-all;padding:10px;background:#09110d;border:1px dashed #d3b06f;color:#ffe0a2;font-size:13px}
-          #nhAdminArea{display:none;border-top:1px solid #53614f;margin-top:14px;padding-top:12px}#nhAdminRows{font-size:11px} .nhTagRow{padding:8px 0;border-bottom:1px solid #39483d}
-        `;document.head.appendChild(css);
-        var launch=document.createElement('button');launch.id='nhAccountLaunch';launch.type='button';launch.textContent='ACCOUNT / CLOUD';document.body.appendChild(launch);
-        var shade=document.createElement('div');shade.id='nhAccountShade';shade.innerHTML=`<section id="nhAccountCard" role="dialog" aria-modal="true" aria-label="Player account"><h2>PLAYER ACCOUNT</h2><p>Use your existing 28-character player code to access that account. New accounts receive a new code. Keep your code private: anyone who has it can access your player account.</p><label>PLAYER CODE</label><input id="nhAccountCodeInput" maxlength="28" autocomplete="off" spellcheck="false" placeholder="Enter your existing 28-character code"><label>USERNAME</label><input id="nhAccountUsername" maxlength="16" autocomplete="username" placeholder="3–16 letters, numbers or _"><label>DISPLAY NAME</label><input id="nhAccountDisplay" maxlength="20" autocomplete="nickname" placeholder="Your display name"><div><button class="primary" id="nhAccountLogin">LOGIN / RESTORE</button><button id="nhAccountCreate">CREATE ACCOUNT</button><button id="nhAccountSaveProfile" style="display:none">SAVE CLOUD PROFILE</button></div><div id="nhAccountCode"></div><p id="nhAccountStatus">Not signed in.</p><div id="nhAccountSigned" style="display:none"><button id="nhAccountSync">SAVE TO CLOUD</button><button id="nhAccountLogout">LOG OUT</button></div><div id="nhAdminArea"><h2>ADMIN TAGS</h2><p>Admin access is checked by Supabase. Choose a player and an allowed tag.</p><div id="nhAdminRows"></div></div><div style="text-align:right;margin-top:12px"><button id="nhAccountClose">CLOSE</button></div></section>`;
-        document.body.appendChild(shade);
-        function el(id){return document.getElementById(id);} function status(t){el('nhAccountStatus').textContent=t;}
-        function show(){shade.style.display='flex';el('nhAccountCodeInput').value=accountCode||'';el('nhAccountCode').style.display='none';}
-        window.NHOpenAccount=show;
-        function hide(){shade.style.display='none';} launch.addEventListener('click',show);el('nhAccountClose').addEventListener('click',hide);shade.addEventListener('click',function(e){if(e.target===shade)hide();});
-        function client(){if(sbClient)return Promise.resolve(sbClient);return nhSbReady.then(function(ok){if(!ok||!window.supabase||!window.supabase.createClient)throw new Error('Cloud connection unavailable. Check your internet connection.');sbClient=window.supabase.createClient(NH_SUPABASE_URL,NH_SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});return sbClient;});}
-        function rpc(name,args){return client().then(function(c){return c.rpc(name,args||{});}).then(function(r){if(r.error)throw r.error;return r.data;});}
-        function localSnapshot(){return {completed_levels:completedLevels||{},best_times:bestTimes||{},best_ghosts:bestGhosts||{},selected_level:currentLevelId||1,game_mode:gameMode||'normal',level:playerLevelFromXp(totalXp),total_xp:totalXp,coins:coins,skins:unlockedSkins||['alpine_red'],equipped_skin:equippedSkinId||'alpine_red'};}
-        function applySnapshot(d){if(!d)return;
-          // Profile identity is loaded from get_profile() during sign-in. Do not
-          // overwrite it from the progress snapshot, which may contain stale fields.
-          if(d.total_xp!=null){totalXp=Math.max(0,Math.min((MAX_PLAYER_LEVEL-1)*XP_PER_LEVEL,Number(d.total_xp)||0));try{NHStore.set(XP_KEY,String(totalXp));}catch(_){} }
-          if(d.coins!=null){coins=Math.max(0,Number(d.coins)||0);}
-          if(Array.isArray(d.skins)){unlockedSkins=d.skins.filter(function(id){return !!SKIN_BY_ID[id];});if(unlockedSkins.indexOf('alpine_red')<0)unlockedSkins.unshift('alpine_red');}
-          if(d.equipped_skin&&SKIN_BY_ID[d.equipped_skin]&&unlockedSkins.indexOf(d.equipped_skin)>=0)equippedSkinId=d.equipped_skin;
-          if(d.completed_levels&&typeof d.completed_levels==='object'){completedLevels=d.completed_levels;try{NHStore.set(COMPLETED_LEVELS_KEY,JSON.stringify(completedLevels));}catch(_){}}
-          if(d.best_times&&typeof d.best_times==='object'){Object.keys(d.best_times).forEach(function(k){var x=d.best_times[k];if(!bestTimes[k])return;['normal','easy'].forEach(function(m){if(x&&x[m]!=null&&isFinite(Number(x[m]))){bestTimes[k][m]=Number(x[m]);try{NHStore.set(pbStorageKey(Number(k),m),String(x[m]));}catch(_){}}});});}
-          if(d.best_ghosts&&typeof d.best_ghosts==='object'){Object.keys(d.best_ghosts).forEach(function(k){if(bestGhosts[k]){bestGhosts[k]=d.best_ghosts[k];['normal','easy'].forEach(function(m){if(bestGhosts[k][m])nhSaveGhost(Number(k),m,bestGhosts[k][m]);});}});}
-          if(d.selected_level&&LEVELS[Number(d.selected_level)]){currentLevelId=Number(d.selected_level);try{NHStore.set(LEVEL_KEY,String(currentLevelId));}catch(_){}}
-          if(d.game_mode==='normal'||d.game_mode==='easy'){gameMode=d.game_mode;try{NHStore.set(MODE_KEY,gameMode);}catch(_){}}
-          try{NHStore.set(COINS_KEY,String(Math.floor(coins)));NHStore.set(UNLOCKED_SKINS_KEY,JSON.stringify(unlockedSkins));NHStore.set(EQUIPPED_SKIN_KEY,equippedSkinId);NHStore.set(XP_KEY,String(totalXp));}catch(_){}
-          try{saveCoinsAndSkins();refreshCoinUI();}catch(_){}
-        }
-        function sync(silent){if(!accountCode||accountBusy)return Promise.resolve(false);accountBusy=true;if(!silent)status('Saving progress to cloud…');var d=localSnapshot();
-          return rpc('set_profile',{p_key:accountCode,p_username:profile.username,p_display_name:profile.displayName})
-            .then(function(pr){if(!pr||pr.ok!==true)throw new Error(pr&&pr.error||'Cloud profile save failed');return rpc('save_full_progress',{p_key:accountCode,p_level:d.level,p_xp:d.total_xp,p_coins:Math.floor(d.coins),p_skins:d.skins,p_equipped_skin:d.equipped_skin,p_completed_levels:d.completed_levels,p_best_times:d.best_times,p_best_ghosts:d.best_ghosts,p_selected_level:d.selected_level,p_game_mode:d.game_mode});})
-            .then(function(r){if(!r||r.ok!==true)throw new Error(r&&r.error||'Cloud save failed');if(!silent)status('Cloud profile and progress saved.');return true;})
-            .catch(function(e){if(!silent)status('Cloud save failed: '+(e.message||e));return false;}).then(function(v){accountBusy=false;return v;});
-        }
-        function signedIn(cloudProfile){cloudProfile=cloudProfile||{};accountProfile=cloudProfile;accountCode=el('nhAccountCodeInput').value.trim().toUpperCase();window.NH_ACCOUNT_READY=true;try{NHStore.set(CODE_KEY,accountCode);}catch(_){}el('nhAccountSigned').style.display='block';el('nhAccountUsername').disabled=false;el('nhAccountDisplay').disabled=false;el('nhAccountUsername').value=cloudProfile.username||'';el('nhAccountDisplay').value=cloudProfile.display_name||'';el('nhAccountCreate').style.display='none';el('nhAccountSaveProfile').style.display='inline-block';profile.username=cloudProfile.username||profile.username||'the_ascent_runner';profile.displayName=cloudProfile.display_name||profile.displayName||'Ascent Rider';try{NHStore.set(PROFILE_KEY,JSON.stringify(profile));renderProfileIdentity();}catch(_){}status('Signed in as '+(cloudProfile.display_name||cloudProfile.username||'player')+'. Restoring cloud progress…');
-          return rpc('get_public_progress',{p_key:accountCode}).then(function(d){if(d&&d.exists){applySnapshot(d);status('Signed in as '+(profile.displayName||profile.username||'player')+'. Cloud progress restored.');}else status('Signed in. No cloud progress was found yet.');return loadAdmin();}).catch(function(e){status('Signed in, but restore failed: '+(e.message||e));});
-        }
-        function login(code){code=(code||'').trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{28}$/.test(code)){status('Enter a valid 28-character player code.');return;}status('Checking player code…');rpc('get_profile',{p_key:code}).then(function(p){if(!p||p.exists!==true)throw new Error('No account found for that code.');el('nhAccountCodeInput').value=code;return signedIn(p);}).catch(function(e){status(e.message||String(e));});}
-        el('nhAccountLogin').addEventListener('click',function(){login(el('nhAccountCodeInput').value);});
-        el('nhAccountCreate').addEventListener('click',function(){if(accountBusy)return;var u=el('nhAccountUsername').value.trim().toLowerCase(),n=el('nhAccountDisplay').value.trim();if(!/^[a-z0-9_]{3,16}$/.test(u)||!n||n.length>20){status('Enter a username (3–16 letters/numbers/_) and display name (1–20 characters).');return;}if(!window.crypto||!crypto.getRandomValues){status('Secure code generation is unavailable in this browser.');return;}var alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',bytes=new Uint8Array(28);crypto.getRandomValues(bytes);var code='';for(var i=0;i<28;i++)code+=alphabet[bytes[i]%alphabet.length];accountBusy=true;status('Creating account…');
-          rpc('set_profile',{p_key:code,p_username:u,p_display_name:n}).then(function(r){if(!r||r.ok!==true)throw new Error(r&&r.error==='taken'?'Username is already taken.':r&&r.error||'Account creation failed.');accountBusy=false;el('nhAccountCodeInput').value=code;el('nhAccountCode').style.display='block';el('nhAccountCode').textContent='SAVE THIS PLAYER CODE SOMEWHERE PRIVATE — '+code;return signedIn({username:u,display_name:n});}).catch(function(e){accountBusy=false;status(e.message||String(e));});
-        });
-        window.NHCloudUpdateProfile=function(displayName,username){
-          if(!accountCode)return Promise.reject(new Error('Log in with your player code before editing your cloud profile.'));
-          displayName=String(displayName||'').trim().slice(0,20);username=String(username||'').trim().replace(/^@+/,'').toLowerCase();
-          if(!displayName||!/^[a-z0-9_]{3,16}$/.test(username))return Promise.reject(new Error('Check your display name and username.'));
-          return rpc('set_profile',{p_key:accountCode,p_username:username,p_display_name:displayName}).then(function(r){
-            if(!r||r.ok!==true)throw new Error(r&&r.error==='taken'?'That username is already taken.':r&&r.error||'Cloud profile update failed.');
-            accountProfile={username:username,display_name:displayName,is_owner:!!r.is_owner};
-            el('nhAccountUsername').value=username;el('nhAccountDisplay').value=displayName;
-            status('Cloud profile updated.');return true;
-          });
-        };
-        el('nhAccountSaveProfile').addEventListener('click',function(){
-          var u=el('nhAccountUsername').value.trim().toLowerCase(),n=el('nhAccountDisplay').value.trim();
-          window.NHCloudUpdateProfile(n,u).then(function(){profile.username=u;profile.displayName=n;try{NHStore.set(PROFILE_KEY,JSON.stringify(profile));}catch(_){}renderProfileIdentity();status('Cloud profile saved.');}).catch(function(e){status(e.message||String(e));});
-        });
-        el('nhAccountSync').addEventListener('click',function(){sync(false);});
-        el('nhAccountLogout').addEventListener('click',function(){if(accountTimer)clearInterval(accountTimer);accountTimer=null;accountCode='';accountProfile=null;window.NH_ACCOUNT_READY=false;try{NHStore.remove(CODE_KEY);}catch(_){}el('nhAccountSigned').style.display='none';el('nhAdminArea').style.display='none';el('nhAccountCreate').style.display='inline-block';el('nhAccountSaveProfile').style.display='none';el('nhAccountUsername').disabled=false;el('nhAccountDisplay').disabled=false;status('Logged out. Local game progress remains on this device.');});
-        function loadAdmin(){return rpc('admin_list_profiles',{p_admin_key:accountCode}).then(function(r){if(!r||r.ok!==true){el('nhAdminArea').style.display='none';return;}el('nhAdminArea').style.display='block';var rows=Array.isArray(r.players)?r.players:[];el('nhAdminRows').innerHTML='';rows.forEach(function(p){var row=document.createElement('div');row.className='nhTagRow';var name=document.createElement('b');name.textContent=p.display_name+' (@'+p.username+')';row.appendChild(name);var info=document.createElement('div');info.textContent='Tags: '+((p.tags||[]).join(', ')||'none');row.appendChild(info);['BETA TESTER','VERIFIED','SUPPORTER'].forEach(function(tag){var b=document.createElement('button');b.textContent=(p.tags||[]).indexOf(tag)>=0?'REMOVE '+tag:'ADD '+tag;b.addEventListener('click',function(){rpc('admin_set_player_tag',{p_admin_key:accountCode,p_username:p.username,p_tag:tag,p_enabled:(p.tags||[]).indexOf(tag)<0}).then(loadAdmin).catch(function(e){status('Tag update failed: '+(e.message||e));});});row.appendChild(b);});el('nhAdminRows').appendChild(row);});}).catch(function(){el('nhAdminArea').style.display='none';});}
-        if(accountCode){el('nhAccountCodeInput').value=accountCode;login(accountCode);}
-        accountTimer=setInterval(function(){if(accountCode&&!document.hidden)sync(true);},120000);
-        document.addEventListener('visibilitychange',function(){if(!document.hidden&&accountCode)sync(true);});
-        window.addEventListener('beforeunload',function(){if(accountCode)sync(true);});
+        var gr=document.getElementById('nhGoRanked');if(gr)gr.addEventListener('click',function(e){e.preventDefault();gr.blur();nhSetTab('ranked');nhApexRefresh(true);});
+        var bk=document.getElementById('nhBackAscent');if(bk)bk.addEventListener('click',function(e){e.preventDefault();bk.blur();nhSetTab('ascent');nhApexRefresh(true);});
+        var sg=document.getElementById('springSelectGrid');if(sg)sg.addEventListener('click',function(e){var c=e.target.closest('.ranked-card');if(c)selectLevel(parseInt(c.getAttribute('data-level'),10));});
+        var dc=document.getElementById('nhDevCoinsBtn');if(dc)dc.addEventListener('click',function(e){e.preventDefault();dc.blur();grantTestCoins();});
       })();
+
+      // ----- account modal -----
+      var nhAcctUI={open:false,mode:'login',busy:false,logoutArm:0};
+      function nhAcctIsOpen(){return nhAcctUI.open;}
+      function nhAcctMsg(t,ok){var m=document.getElementById('nhAcctMsg');if(m){m.textContent=t||'';m.className='nhacct-msg'+(ok?' ok':'');}}
+      function nhAcctRender(){
+        var S=NHAccount.S,inn=S.state==='in';
+        document.body.classList.toggle('nh-acct-in',inn);
+        var chip=document.getElementById('nhAcctChip');
+        if(chip)chip.innerHTML='<i></i>'+(inn?nhEsc(S.username||'rider'):(S.state==='connecting'?'CONNECTING\u2026':'GUEST \u2022 LOG IN'));
+        var o=document.getElementById('nhAcctOut'),n=document.getElementById('nhAcctIn');
+        if(o)o.hidden=inn;if(n)n.hidden=!inn;
+        if(inn){
+          document.getElementById('nhAcctName').textContent=S.username||'rider';
+          document.getElementById('nhAcctAvatar').textContent=(S.username||'?').charAt(0);
+          var st=S.syncing?'Cloud save: saving\u2026':S.lastError?('Cloud save: '+S.lastError):S.lastSync?('Cloud save: saved '+new Date(S.lastSync).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})):'Cloud save: ready';
+          document.getElementById('nhAcctSync').textContent=st;
+        }
+        var tabs=document.querySelectorAll('.nhacct-tab');for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('active',tabs[i].getAttribute('data-m')===nhAcctUI.mode);
+        var sb=document.getElementById('nhAcctSubmit');if(sb){sb.textContent=nhAcctUI.busy?'PLEASE WAIT\u2026':(nhAcctUI.mode==='register'?'CREATE ACCOUNT':'LOG IN');sb.disabled=nhAcctUI.busy;}
+        var pw=document.getElementById('nhAcctPass');if(pw)pw.setAttribute('autocomplete',nhAcctUI.mode==='register'?'new-password':'current-password');
+      }
+      function nhAcctOpen(mode,msg){
+        if(mode)nhAcctUI.mode=mode;nhAcctUI.open=true;nhAcctUI.logoutArm=0;
+        var lo=document.getElementById('nhAcctLogout');if(lo)lo.textContent='LOG OUT';
+        nhAcctRender();nhAcctMsg(msg||'',false);
+        document.getElementById('nhAcct').classList.add('show');
+        if(NHAccount.S.state!=='in')setTimeout(function(){var u=document.getElementById('nhAcctUser');if(u)u.focus();},30);
+      }
+      function nhAcctClose(){nhAcctUI.open=false;document.getElementById('nhAcct').classList.remove('show');try{document.activeElement.blur();}catch(_){}}
+      (function(){
+        var root=document.getElementById('nhAcct');
+        root.addEventListener('click',function(e){
+          var t=e.target.closest('.nhacct-tab');if(t){nhAcctUI.mode=t.getAttribute('data-m');nhAcctMsg('');nhAcctRender();return;}
+          if(e.target.closest('#nhAcctClose')||e.target===root)nhAcctClose();
+        });
+        document.getElementById('nhAcctForm').addEventListener('submit',function(e){
+          e.preventDefault();if(nhAcctUI.busy)return;
+          var u=document.getElementById('nhAcctUser').value,p=document.getElementById('nhAcctPass').value;
+          nhAcctUI.busy=true;nhAcctMsg('');nhAcctRender();
+          var job=nhAcctUI.mode==='register'?NHAccount.register(u,p):NHAccount.login(u,p);
+          job.then(function(res){
+            nhAcctUI.busy=false;document.getElementById('nhAcctPass').value='';
+            nhAcctMsg(res&&res.reload?'Signed in \u2022 loading your profile\u2026':(res&&res.action==='uploaded'?'Account created \u2022 your progress is saved to the cloud.':'Signed in \u2022 profile synced.'),true);
+            nhAcctRender();if(!(res&&res.reload))setTimeout(nhAcctClose,1100);
+          },function(err){nhAcctUI.busy=false;nhAcctMsg(err&&err.message?err.message:String(err));nhAcctRender();});
+        });
+        document.getElementById('nhAcctSyncBtn').addEventListener('click',function(e){e.preventDefault();NHAccount.flush().then(function(){nhAcctRender();},function(){nhAcctRender();});nhAcctRender();});
+        document.getElementById('nhAcctLogout').addEventListener('click',function(e){
+          e.preventDefault();var b=e.currentTarget;
+          if(Date.now()-nhAcctUI.logoutArm>4000){nhAcctUI.logoutArm=Date.now();b.textContent='TAP AGAIN TO LOG OUT';return;}
+          b.textContent='LOGGING OUT\u2026';NHAccount.logout();
+        });
+        var chip=document.getElementById('nhAcctChip');if(chip)chip.addEventListener('click',function(e){e.preventDefault();chip.blur();nhAcctOpen();});
+        nhAcctRender();
+      })();
+      // test hook (headless checks only): put the bike at lap fraction u, like a checkpoint respawn
+      function nhV6Place(u){var s=sampleAtU(u);bike.position.set(s.pt.x,s.pt.y,s.pt.z);yaw=s.yaw;bike.rotation.set(0,yaw,0);hintU=u;snapCameraBehindBike();return {u:hintU,x:s.pt.x,z:s.pt.z};}
+      window.NH_V6={_place:nhV6Place,account:NHAccount,openAccount:nhAcctOpen,medalLine:nhMedalLineRender,spring:window.__nhSpring,apexUser:NH_APEX_USERNAME,
+        state:function(){return {lid:currentLevelId,ranked:document.body.classList.contains('nh-ranked'),spring:document.body.classList.contains('nh-spring'),acct:NHAccount.S.state,apex:NHAccount.S.apex,bench:NH_LB_BENCH[currentLevelId],gates:(LEVELS[currentLevelId].gateUs||[]).slice(),len:LEVELS[currentLevelId].height};}};
+      nhMedalLineRender();
 
       reset(pendingStart);
       bootComplete=true;

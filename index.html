@@ -3234,7 +3234,7 @@
     var ov=document.getElementById('overlay');
     var btn=document.getElementById('start');
     if(el){
-      el.textContent='Could not initialize 3D engine: '+message+'. Check your network connection and reload.';
+      el.textContent='Could not initialize 3D engine: '+message+'. If this persists, reload the page and check WebGL support.';
     }
     if(btn){
       btn.textContent='PLAY';
@@ -3565,7 +3565,7 @@
           hemi.intensity=pal.hemiPower;
         }
         if(sun){
-          if(sun.color && sun.color.setHex)sun.color.setHex(pal.sun);
+          if(sun.color && sun.color.setHex)sun.color.setHex(pal.sun);else if(sun)sun.color=new THREE.Color(pal.sun);
           sun.intensity=pal.sunPower;
         }
         if(rimLight){
@@ -4931,11 +4931,24 @@ var NH_LEVEL_SPECS={
       function nhSetCol(m,c){if(m&&c!==undefined)m.color.setHex(c);}
       function nhApplyBiome(lid){
         var B=NH_BIOMES[lid]||NH_BIOMES[1];
-        scene.background.setHex(B.bg);scene.fog.color.setHex(B.fog[0]);scene.fog.density=B.fog[1];
+        if(scene && scene.background && scene.background.setHex)scene.background.setHex(B.bg);
+        if(scene && scene.fog && scene.fog.color && scene.fog.color.setHex){scene.fog.color.setHex(B.fog[0]);scene.fog.density=B.fog[1];}
         nhPaintSky(B.sky);
-        if(hemi){hemi.color.setHex(B.hemi[0]);hemi.groundColor.setHex(B.hemi[1]);hemi.intensity=B.hemi[2];}
-        if(sun){sun.color.setHex(B.sun[0]);sun.intensity=B.sun[1];sun.position.set(B.sun[2],B.sun[3],B.sun[4]);nhSetSunOffset(B.sun[2],B.sun[3],B.sun[4]);}
-        if(rimLight){rimLight.color.setHex(B.rim[0]);rimLight.intensity=B.rim[1];}
+        if(hemi){
+          if(hemi.color && hemi.color.setHex)hemi.color.setHex(B.hemi[0]);
+          if(hemi.groundColor && hemi.groundColor.setHex)hemi.groundColor.setHex(B.hemi[1]);
+          hemi.intensity=B.hemi[2];
+        }
+        if(sun){
+          if(sun.color && sun.color.setHex)sun.color.setHex(B.sun[0]);else if(sun)sun.color=new THREE.Color(B.sun[0]);
+          sun.intensity=B.sun[1];
+          if(sun.position && sun.position.set)sun.position.set(B.sun[2],B.sun[3],B.sun[4]);
+          if(typeof nhSetSunOffset==='function')nhSetSunOffset(B.sun[2],B.sun[3],B.sun[4]);
+        }
+        if(rimLight){
+          if(rimLight.color && rimLight.color.setHex)rimLight.color.setHex(B.rim[0]);
+          rimLight.intensity=B.rim[1];
+        }
         renderer.toneMappingExposure=B.exp||1.08;
         nhSetCol(mats.valleyFloor,B.valley);nhSetCol(mats.meadowSlope,B.meadow);nhSetCol(mats.mountainRock,B.rock);nhSetCol(mats.mountainGranite,B.granite);
         nhSetCol(mats.snowCap,B.snow);nhSetCol(mats.distantPeak,B.dpeak);nhSetCol(mats.distantSnow,B.dsnow);nhSetCol(mats.alpineRiver,B.river);nhSetCol(mats.riverBank,B.bank);
@@ -6783,13 +6796,27 @@ var NH_LEVEL_SPECS={
         primary.setHSL(hsl.h,Math.min(1,hsl.s*1.7),Math.max(0.20,Math.min(0.58,hsl.l*0.72)));
         accent.getHSL(hsl);
         accent.setHSL(hsl.h,Math.min(1,hsl.s*1.35),Math.max(0.42,Math.min(0.76,hsl.l*0.92)));
-        scene.background.copy(primary).lerp(accent,0.22);
-        scene.fog.color.copy(primary).lerp(accent,0.42);
-        scene.fog.density=skin.tier==='mythic'?0.00155:0.00205;
-        hemi.color.copy(accent);
-        hemi.groundColor.copy(primary).multiplyScalar(0.42);
-        sun.color.copy(accent).lerp(new THREE.Color(0xffffff),0.38);
-        rimLight.color.copy(primary).lerp(accent,0.55);
+        // The skin palette can be applied while a browser is restoring WebGL.
+        // Recreate missing Color instances rather than letting one bad light abort boot.
+        if(scene&&scene.background&&scene.background.copy)scene.background.copy(primary).lerp(accent,0.22);
+        if(scene&&scene.fog&&scene.fog.color&&scene.fog.color.copy){
+          scene.fog.color.copy(primary).lerp(accent,0.42);
+          scene.fog.density=skin.tier==='mythic'?0.00155:0.00205;
+        }
+        if(hemi){
+          if(!hemi.color)hemi.color=new THREE.Color(0xffffff);
+          if(!hemi.groundColor)hemi.groundColor=new THREE.Color(0x495e4c);
+          if(hemi.color.copy)hemi.color.copy(accent);
+          if(hemi.groundColor.copy)hemi.groundColor.copy(primary).multiplyScalar(0.42);
+        }
+        if(sun){
+          if(!sun.color)sun.color=new THREE.Color(0xffe7c2);
+          if(sun.color.copy)sun.color.copy(accent).lerp(new THREE.Color(0xffffff),0.38);
+        }
+        if(rimLight){
+          if(!rimLight.color)rimLight.color=new THREE.Color(0x9ec9f5);
+          if(rimLight.color.copy)rimLight.color.copy(primary).lerp(accent,0.55);
+        }
         if(skinSkyGeometry){
           var pos=skinSkyGeometry.attributes.position;
           var colors=skinSkyGeometry.attributes.color;
@@ -7144,12 +7171,13 @@ var NH_LEVEL_SPECS={
       
 if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playerKey);}catch(_){}}
 
-      // ===== Live 1v1 prototype: Supabase matchmaking + Realtime Broadcast =====
-      // The SQL RPCs create the match; the Realtime channel carries race snapshots.
+      // ===== Live 1v1: Supabase Realtime Presence matchmaking + Broadcast =====
+      // Matchmaking is client-side Presence: it does not depend on custom SQL RPCs.
+      // Realtime must be enabled for the Supabase project; no database tables are required.
       var nhLive={
-        enabled:false,queued:false,matchId:null,channel:null,playerA:false,
-        opponent:null,lastSend:0,lastPoll:0,pollTimer:null,finished:false,
-        opponentMarker:null,starting:false
+        enabled:false,queued:false,matchId:null,channel:null,lobbyChannel:null,playerA:false,
+        opponent:null,lastSend:0,finished:false,opponentMarker:null,starting:false,
+        client:null,queueStartedAt:0,queuePromise:null,cancelQueue:null,cancelled:false
       };
       function nhLiveStatus(msg,done){
         var el=document.getElementById('nhqStatus');
@@ -7181,89 +7209,167 @@ if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playe
         if(nhLive.opponentMarker){
           nhLive.opponentMarker.visible=s.state!=='crashed'&&s.state!=='finished'&&isFinite(Number(s.x));
           if(nhLive.opponentMarker.visible){
-            nhLive.opponentMarker.position.set(Number(s.x),Number(s.y),Number(s.z));
+            nhLive.opponentMarker.position.set(Number(s.x)||0,Number(s.y)||0,Number(s.z)||0);
             nhLive.opponentMarker.rotation.y=Number(s.yaw)||0;
           }
         }
         var el=document.getElementById('nhqStatus');
-        if(el&&nhQ.match)el.textContent=(s.state==='crashed'?'OPPONENT CRASHED • STILL RACING':s.state==='finished'?'OPPONENT FINISHED':'LIVE • '+String(s.name||'OPPONENT').slice(0,20));
+        if(el&&nhQ.match){
+          if(s.state==='finished'){
+            var mine=Number(runTime)||0, theirs=Number(s.time)||0;
+            el.textContent=nhLive.finished?(mine<theirs?'YOU WON • OPPONENT FINISHED':'OPPONENT FINISHED • RESULT UPDATED'):'OPPONENT FINISHED • KEEP RIDING';
+          }else if(s.state==='crashed')el.textContent='OPPONENT CRASHED • STILL RACING';
+          else el.textContent='LIVE • '+String(s.name||'OPPONENT').slice(0,20);
+        }
       }
       async function nhLiveSend(state){
         if(!nhLive.channel||!nhLive.matchId)return;
         var payload={key:playerKey,name:String(profile.username||'RIDER').slice(0,20),
           x:Number(bike.position.x)||0,y:Number(bike.position.y)||0,z:Number(bike.position.z)||0,
-          yaw:Number(yaw)||0,time:Number(runTime)||0,state:state||((active&&!fallen)?'racing':(fallen?'crashed':'waiting')),
+          yaw:Number(yaw)||0,time:Number(runTime)||0,
+          state:state||((active&&!fallen)?'racing':(fallen?'crashed':'waiting')),
           sent:Date.now()};
         try{await nhLive.channel.send({type:'broadcast',event:'rider',payload:payload});}catch(_){}
       }
+      function nhLiveHash(str){
+        var h=2166136261;
+        for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+        return (h>>>0).toString(36);
+      }
       async function nhLiveConnect(match){
         var client=nhLiveClient();
-        nhLive.matchId=String(match.match_id||match.id||match.matchId||'');
-        if(!nhLive.matchId)throw new Error('Match ID missing from matchmaking response');
-        nhLive.playerA=!!(match.is_player_a||match.isPlayerA||match.player_a===playerKey);
-        nhLive.channel=client.channel('ranked-match:'+nhLive.matchId,{config:{broadcast:{self:false}}});
+        nhLive.matchId=String(match.match_id||match.id||'');
+        if(!nhLive.matchId)throw new Error('Could not create a match room');
+        nhLive.playerA=!!match.is_player_a;
+        nhLive.channel=client.channel('ranked-match:'+nhLive.matchId,{
+          config:{broadcast:{self:false},presence:{key:playerKey}}
+        });
         nhLive.channel.on('broadcast',{event:'rider'},function(msg){nhLiveApplySnapshot(msg.payload||msg);});
+        nhLive.channel.on('presence',{event:'leave'},function(){
+          if(nhQ.match&&nhQ.match.live)nhLiveStatus('OPPONENT DISCONNECTED • YOU CAN FINISH OR RETURN TO MENU');
+        });
         await new Promise(function(resolve,reject){
-          var done=false,t=setTimeout(function(){if(!done){done=true;reject(new Error('Realtime connection timed out'));}},10000);
-          nhLive.channel.subscribe(function(status){
-            if(status==='SUBSCRIBED'&&!done){done=true;clearTimeout(t);resolve();}
-            else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){if(!done){done=true;clearTimeout(t);reject(new Error('Realtime channel '+status));}}
+          var done=false,t=setTimeout(function(){if(!done){done=true;reject(new Error('Match room connection timed out'));}},12000);
+          nhLive.channel.subscribe(async function(status){
+            if(status==='SUBSCRIBED'&&!done){
+              try{
+                await nhLive.channel.track({key:playerKey,name:String(profile.username||'RIDER').slice(0,20),joinedAt:Date.now(),state:'ready'});
+                done=true;clearTimeout(t);resolve();
+              }catch(e){done=true;clearTimeout(t);reject(e);}
+            }else if((status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')&&!done){
+              done=true;clearTimeout(t);reject(new Error('Match room '+status));
+            }
           });
         });
       }
-      async function nhLivePollState(){
-        var s=await sbRpc('ranked_live_get_state',{p_key:playerKey});
-        if(Array.isArray(s))s=s[0];
-        if(!s)return null;
-        var match=s.match||s;
-        if(match&& (match.match_id||match.id||match.matchId))return match;
-        return null;
+      function nhLivePairFromPresence(state){
+        var people=[];
+        Object.keys(state||{}).forEach(function(k){
+          (state[k]||[]).forEach(function(meta){
+            if(meta&&meta.key&&meta.queued!==false&&Date.now()-Number(meta.queuedAt||0)<130000){
+              if(!people.some(function(p){return p.key===meta.key;}))people.push(meta);
+            }
+          });
+        });
+        people.sort(function(a,b){return Number(a.queuedAt)-Number(b.queuedAt)||String(a.key).localeCompare(String(b.key));});
+        var idx=people.findIndex(function(p){return p.key===playerKey;});
+        if(idx<0)return null;
+        var partnerIndex=(idx%2===0)?idx+1:idx-1;
+        if(partnerIndex<0||partnerIndex>=people.length)return null;
+        var pair=[people[Math.min(idx,partnerIndex)].key,people[Math.max(idx,partnerIndex)].key];
+        var pairId='nh1v1-'+nhLiveHash(pair.join('|'));
+        var mapId=11+(parseInt(nhLiveHash(pair.join(':')),36)%4);
+        return {match_id:pairId,map_id:mapId,is_player_a:playerKey===pair[0],opponent:people[partnerIndex]};
       }
       async function nhLiveJoin(){
         nhLiveStatus('CONNECTING TO LIVE 1v1…');
-        nhLiveClient();
-        await sbRpc('ranked_live_join_queue',{p_key:playerKey,p_name:String(profile.username||'RIDER').slice(0,20)});
-        nhLive.queued=true;
-        nhLiveStatus('WAITING FOR YOUR OPPONENT • 1v1');
-        var started=Date.now();
-        while(nhLive.queued&&Date.now()-started<120000){
-          await new Promise(function(r){setTimeout(r,1200);});
-          var match=await nhLivePollState();
-          if(match){
-            await nhLiveConnect(match);
-            var lid=Number(match.map_id||match.level_id||11);
-            if(lid<11||lid>14)lid=11;
-            nhLiveStatus('OPPONENT FOUND • R'+(lid-10)+' • CONNECTED',true);
-            nhLive.queued=false;
-            nhLaunchLiveMatch(lid);
-            return;
+        var client=nhLiveClient();
+        if(nhLive.channel||nhLive.lobbyChannel)await nhLiveLeave();
+        nhLive.queued=true;nhLive.cancelled=false;nhLive.finished=false;nhLive.opponent=null;nhLive.queueStartedAt=Date.now();
+        var lobby=client.channel('no-hands-live-queue-v1',{
+          config:{presence:{key:playerKey},broadcast:{self:false}}
+        });
+        nhLive.lobbyChannel=lobby;
+        nhLiveStatus('SEARCHING FOR AN OPPONENT • LIVE 1v1');
+        await new Promise(function(resolve,reject){
+          var settled=false,timer=setTimeout(function(){
+            if(settled)return;settled=true;nhLive.queued=false;
+            reject(new Error('No opponent found within 2 minutes. Try again.'));
+          },120000);
+          nhLive.cancelQueue=function(){
+            if(settled)return;
+            settled=true;clearTimeout(timer);resolve();
+          };
+          async function checkQueue(){
+            if(settled||!nhLive.queued||nhLive.cancelled)return;
+            var match=nhLivePairFromPresence(lobby.presenceState());
+            if(!match)return;
+            settled=true;clearTimeout(timer);nhLive.queued=false;
+            try{
+              try{await lobby.untrack();}catch(_){}
+              try{await lobby.unsubscribe();}catch(_){}
+              nhLive.lobbyChannel=null;
+              await nhLiveConnect(match);
+              if(nhLive.cancelled){await nhLiveLeave();return;}
+              nhLive.opponent=match.opponent||null;
+              nhLiveStatus('OPPONENT FOUND • R'+(match.map_id-10)+' • CONNECTED',true);
+              nhLaunchLiveMatch(match.map_id);
+              resolve();
+            }catch(e){reject(e);}
           }
-        }
-        if(nhLive.queued)throw new Error('No opponent found yet. Try queueing again.');
+          lobby.on('presence',{event:'sync'},checkQueue);
+          lobby.on('presence',{event:'join'},checkQueue);
+          lobby.subscribe(async function(status){
+            if(status==='SUBSCRIBED'){
+              try{
+                await lobby.track({key:playerKey,name:String(profile.username||'RIDER').slice(0,20),queuedAt:nhLive.queueStartedAt,queued:true});
+                checkQueue();
+              }catch(e){
+                if(!settled){settled=true;clearTimeout(timer);reject(e);}
+              }
+            }else if((status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')&&!settled){
+              settled=true;clearTimeout(timer);reject(new Error('Queue connection '+status));
+            }
+          });
+        }).finally(function(){nhLive.cancelQueue=null;});
       }
       async function nhLiveLeave(){
+        nhLive.cancelled=true;
+        if(nhLive.cancelQueue){try{nhLive.cancelQueue();}catch(_){}nhLive.cancelQueue=null;}
         nhLive.queued=false;
-        try{await sbRpc('ranked_live_leave_queue',{p_key:playerKey});}catch(_){}
-        if(nhLive.channel){try{await nhLive.channel.unsubscribe();}catch(_){}nhLive.channel=null;}
+        if(nhLive.lobbyChannel){
+          try{await nhLive.lobbyChannel.untrack();}catch(_){}
+          try{await nhLive.lobbyChannel.unsubscribe();}catch(_){}
+          nhLive.lobbyChannel=null;
+        }
+        if(nhLive.channel){
+          try{await nhLiveSend('left');}catch(_){}
+          try{await nhLive.channel.untrack();}catch(_){}
+          try{await nhLive.channel.unsubscribe();}catch(_){}
+          nhLive.channel=null;
+        }
         nhLive.matchId=null;nhLive.opponent=null;nhLive.finished=false;
         if(nhLive.opponentMarker)nhLive.opponentMarker.visible=false;
       }
       function nhLaunchLiveMatch(lid){
-        nhQ.live=true;
-        nhQ.prevMode=gameMode;
+        nhCloseQueue();
+        nhQ.rolling=false;nhQ.live=true;nhQ.prevMode=gameMode;
         if(gameMode!=='normal'){gameMode='normal';activeCheckpointIndex=0;activeCheckpointU=0;applyGameModeUI();}
         if(currentLevelId!==lid)selectLevel(lid);
         nhSyncRankedUI();
         nhQ.match={lid:lid,at:Date.now(),live:true};
         nhQ.lastRankedPromise=null;nhQ.matches++;
         reset(true);
-        nhLiveStatus('LIVE MATCH • WAITING FOR SHARED START',true);
+        nhLiveStatus('LIVE MATCH • SHARED START COUNTDOWN',true);
       }
       async function nhLiveFinish(){
         if(!nhLive.matchId||nhLive.finished)return;
         nhLive.finished=true;
         await nhLiveSend('finished');
-        try{await sbRpc('ranked_live_report_finish',{p_key:playerKey,p_match_id:nhLive.matchId,p_time:Number(Number(runTime).toFixed(3))});}catch(e){showTestToast('LIVE RESULT SYNC FAILED');}
+        var opponentTime=nhLive.opponent&&Number(nhLive.opponent.time);
+        if(nhLive.opponent&&nhLive.opponent.state==='finished'&&isFinite(opponentTime)){
+          nhLiveStatus(Number(runTime)<opponentTime?'YOU WON • LIVE 1v1 COMPLETE':'LIVE 1v1 COMPLETE • OPPONENT WON',true);
+        }else nhLiveStatus('FINISH RECORDED • WAITING FOR OPPONENT',true);
       }
       function sbFetch(url,opts,ms){
         var c=new AbortController();var t=setTimeout(function(){c.abort();},ms||9000);

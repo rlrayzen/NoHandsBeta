@@ -1230,6 +1230,10 @@
   .nh-medal.nh-medal-gold{background:rgba(250,204,21,.2);border:1px solid #facc15;color:#fde68a}
   .nh-medal.nh-medal-silver{background:rgba(226,232,240,.16);border:1px solid #cbd5e1;color:#f1f5f9}
   .nh-medal.nh-medal-bronze{background:rgba(217,119,6,.2);border:1px solid #d97706;color:#fdba74}
+  .nh-medal.nh-medal-apex{position:relative;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border:1px solid #ff3b4f;border-radius:4px;color:#fff1f2;background:linear-gradient(135deg,#3b050d,#b5122b 48%,#4a0712);box-shadow:0 0 7px rgba(255,35,65,.85),inset 0 0 8px rgba(255,190,195,.22);text-shadow:0 0 7px #ff6678;letter-spacing:.14em;clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)}
+  .nh-medal.nh-medal-apex:before,.nh-medal.nh-medal-apex:after{content:"✦";color:#ffb6c0;font-size:10px;text-shadow:0 0 7px #ff334f}
+  .nh-dot.nh-medal-apex{width:10px;height:10px;border-radius:2px;background:#ed1b35;box-shadow:0 0 8px #ff304d}
+  .nh-apex-mark{display:inline-flex;vertical-align:middle;margin-left:6px}
   .nh-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
   .nh-dot.nh-medal-gold{background:#facc15;box-shadow:0 0 6px #facc15}.nh-dot.nh-medal-silver{background:#cbd5e1;box-shadow:0 0 6px #cbd5e1}.nh-dot.nh-medal-bronze{background:#d97706;box-shadow:0 0 6px #d97706}
   .nhf-actions.nh3{grid-template-columns:1fr 1fr 1fr;gap:7px}.nhf-actions.nh3 .nhf-btn{font-size:11px;letter-spacing:.5px;padding:12px 4px}
@@ -1502,7 +1506,6 @@
         <button id="modeNormalBtn" class="mode-btn normal-mode active" type="button">NORMAL MODE</button>
         <button id="modeEasyBtn" class="mode-btn easy-mode" type="button">EASY (CHECKPOINTS)</button>
       </div>
-      <button id="nhQueueRankedBtn" class="nh-queue-btn" type="button"><span class="nhq-ico">&#10052;</span>QUEUE RANKED<small>RANDOM WINTER MAP</small></button>
       <button id="nhOnlineRankedBtn" class="nh-queue-btn nh-online-btn" type="button"><span class="nhq-ico">&#9876;</span>ONLINE 1V1 RANKED<small>REAL OPPONENT &bull; FIRST TO THE LINE WINS</small></button>
       <div id="modeHintText" style="font-size:11px;color:#9eb2c0;margin-top:6px">Full climb without checkpoints • Separate Normal PB</div>
       <div id="nhStorageNotice" role="status" style="display:none;margin:8px auto 0;max-width:460px;font:600 11px/1.35 system-ui,sans-serif;color:#ffe2b8;background:rgba(120,60,10,.35);border:1px solid rgba(255,180,90,.45);border-radius:6px;padding:6px 26px 6px 9px;position:relative;text-align:left"><span id="nhStorageNoticeTxt"></span><button id="nhStorageNoticeX" type="button" aria-label="Dismiss" style="position:absolute;right:4px;top:3px;background:none;border:0;color:#ffe2b8;font:700 13px system-ui;cursor:pointer;padding:2px 5px;min-height:0;width:auto;box-shadow:none">&times;</button></div>
@@ -7802,7 +7805,18 @@ var NH_LEVEL_SPECS={
             crashing=false;hideRetryBanner();reset(true,nhCanUseCheckpoint()); // Ranked Winter: resume at latest arch; race clock keeps running
           }else if(crashTimer>=crashDuration){
             crashing=false;
-            showFailOverlay(crashPendingMsg,crashPendingStatus);
+            if(nhCanUseCheckpoint()){
+              // Preserve the run and its clock; the retry banner resumes at the saved checkpoint.
+              active=false;
+              domOverlay.style.display='none';
+              domOverlay.style.pointerEvents='none';
+              if(domResultStats)domResultStats.style.display='none';
+              hideRetryBanner();
+              showRetryBanner();
+              domStatus.textContent=crashPendingStatus||'Fallen';
+            }else{
+              showFailOverlay(crashPendingMsg,crashPendingStatus);
+            }
           }
         }else if(gameStartedOnce||!bootComplete){
           tmpBehind.set(0,3.35,-7.8).applyAxisAngle(upAxis,yaw);
@@ -7899,26 +7913,27 @@ var NH_LEVEL_SPECS={
       function nhLbRuns(lid){var a=nhLbData[lid];return Array.isArray(a)?a.filter(function(e){return e&&isFinite(e.t)&&e.t>0;}):[];}
       function nhLbBench(lid){var b=NH_LB_BENCH[lid]||[0,0,0];return [{bench:'gold',name:'GOLD PACE',t:b[0]},{bench:'silver',name:'SILVER PACE',t:b[1]},{bench:'bronze',name:'BRONZE PACE',t:b[2]}];}
       function nhLbBoard(lid){
-        var rows=nhLbRuns(lid).map(function(e){return {you:true,t:e.t,d:e.d,q:e.q,s:e.s,id:e.id};}).concat(nhLbBench(lid));
+        var rows=nhLbRuns(lid).map(function(e){return {you:true,t:e.t,d:e.d,q:e.q,s:e.s,u:e.u,id:e.id};}).concat(nhLbBench(lid));
         rows.sort(function(a,b){return (a.t-b.t)||(a.you?-1:1);});return rows;
       }
       function nhLbBest(lid){var r=nhLbRuns(lid),b=null;for(var i=0;i<r.length;i++)if(b===null||r[i].t<b)b=r[i].t;return b;}
       function nhMedalFor(lid,t){var b=NH_LB_BENCH[lid];if(!b)return null;if(t<=b[0])return 'gold';if(t<=b[1])return 'silver';if(t<=b[2])return 'bronze';return null;}
+      function nhIsApexRun(row){return !!(row&&row.u==='rlrayzen');}
       function nhLbRecord(lid,t,queued){
         var prevBoard=nhLbBoard(lid),prevTop=prevBoard[0],prevBest=nhLbBest(lid);
-        var e={t:+t.toFixed(3),d:Date.now(),q:queued?1:0,s:equippedSkinId,id:Date.now().toString(36)+'-'+Math.floor(Math.random()*1e9).toString(36)};
+        var e={t:+t.toFixed(3),d:Date.now(),q:queued?1:0,s:equippedSkinId,u:profile.username,id:Date.now().toString(36)+'-'+Math.floor(Math.random()*1e9).toString(36)};
         var runs=nhLbRuns(lid);runs.push(e);runs.sort(function(a,b){return a.t-b.t;});nhLbData[lid]=runs.slice(0,20);nhLbSave();
         var board=nhLbBoard(lid),rank=0;
         for(var i=0;i<board.length;i++)if(board[i].id===e.id){rank=i+1;break;}
         if(!rank){rank=1;for(var j=0;j<board.length;j++)if(board[j].t<e.t)rank++;}
         nhLbLast={lid:lid,id:e.id};
-        return {lid:lid,t:e.t,rank:rank,of:board.length,newTop:rank===1&&(!prevTop||!prevTop.you||e.t<prevTop.t),pb:prevBest===null||e.t<prevBest,prevBest:prevBest,id:e.id,medal:nhMedalFor(lid,e.t),queued:!!queued};
+        return {lid:lid,t:e.t,rank:rank,of:board.length,newTop:rank===1&&(!prevTop||!prevTop.you||e.t<prevTop.t),pb:prevBest===null||e.t<prevBest,prevBest:prevBest,id:e.id,medal:nhMedalFor(lid,e.t),apex:nhIsApexRun(e),queued:!!queued};
       }
       function nhFinishRecord(devTest){
         if(devTest||gameMode!=='normal')return null;
         return nhLbRecord(currentLevelId,runTime,!!(nhQ&&nhQ.match));
       }
-      var NH_MEDAL_LAB={gold:'GOLD',silver:'SILVER',bronze:'BRONZE'};
+      var NH_MEDAL_LAB={gold:'GOLD',silver:'SILVER',bronze:'BRONZE',apex:'APEX'};
       function nhFinishBoardsUI(info,devTest){
         var rs=document.getElementById('nhfRankSub'),ms=document.getElementById('nhfMedalSub');
         if(!info){
@@ -7928,7 +7943,8 @@ var NH_LEVEL_SPECS={
         nhEl.nhfRank.innerHTML=(info.newTop?'<span class="nhf-pb nh-new1">NEW #1</span>':'')+'#'+info.rank;
         if(rs)rs.textContent='of '+info.of+' \u2022 '+nhShort(info.lid)+' leaderboard';
         var b=NH_LB_BENCH[info.lid]||[0,0,0];
-        if(info.medal){nhEl.nhfMedal.innerHTML='<span class="nh-medal nh-medal-'+info.medal+'">'+NH_MEDAL_LAB[info.medal]+'</span>';}
+        if(info.apex){nhEl.nhfMedal.innerHTML='<span class="nh-medal nh-medal-apex">APEX</span>';}
+        else if(info.medal){nhEl.nhfMedal.innerHTML='<span class="nh-medal nh-medal-'+info.medal+'">'+NH_MEDAL_LAB[info.medal]+'</span>';}
         else nhEl.nhfMedal.textContent='\u2014';
         if(ms){
           if(info.medal==='gold')ms.textContent='Beat gold pace '+fmtTime(b[0]);
@@ -7985,7 +8001,7 @@ var NH_LEVEL_SPECS={
           var gap=i===0?'\u2014':'+'+(row.t-top).toFixed(2);
           if(row.you){
             var sk=SKIN_BY_ID[row.s]||SKINS[0],latest=nhLbLast&&nhLbLast.id===row.id,dt=row.d?new Date(row.d):null;
-            h+='<tr class="you'+(latest?' latest':'')+'" data-id="'+nhEsc(row.id||'')+'"><td class="rk">#'+(i+1)+'</td><td><span class="chip" style="background:'+sk.swatch+'"></span><b>YOU</b><small>'+(row.q?'RANKED MATCH':'PRACTICE')+(dt?' \u2022 '+dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'')+(latest?' \u2022 LATEST':'')+'</small></td><td class="tm">'+fmtTime(row.t)+'</td><td class="gp">'+gap+'</td></tr>';
+            h+='<tr class="you'+(latest?' latest':'')+(nhIsApexRun(row)?' apex-row':'')+'" data-id="'+nhEsc(row.id||'')+'"><td class="rk">#'+(i+1)+'</td><td><span class="chip" style="background:'+sk.swatch+'"></span><b>YOU</b>'+(nhIsApexRun(row)?'<span class="nh-apex-mark"><span class="nh-medal nh-medal-apex">APEX</span></span>':'')+'<small>@'+nhEsc(row.u||'')+' · '+(row.q?'RANKED MATCH':'PRACTICE')+(dt?' \u2022 '+dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'')+(latest?' \u2022 LATEST':'')+'</small></td><td class="tm">'+fmtTime(row.t)+'</td><td class="gp">'+gap+'</td></tr>';
           }else{
             h+='<tr class="bench bench-'+row.bench+'"><td class="rk">#'+(i+1)+'</td><td><span class="nh-dot nh-medal-'+row.bench+'"></span><b>'+row.name+'</b><small>BENCHMARK</small></td><td class="tm">'+fmtTime(row.t)+'</td><td class="gp">'+gap+'</td></tr>';
           }
@@ -8142,8 +8158,6 @@ var NH_LEVEL_SPECS={
         if(!(active&&!fallen)&&!crashing&&rider.parent===chassis)nhRiderAnimIdle(dt);
       }
       (function(){
-        var b=document.getElementById('nhQueueRankedBtn');
-        if(b)b.addEventListener('click',function(e){e.preventDefault();b.blur();nhOpenQueue();});
         var ob=document.getElementById('nhOnlineRankedBtn');
         if(ob)ob.addEventListener('click',function(e){e.preventDefault();ob.blur();nhOnlineOpenQueue();});
         document.getElementById('nhqCancel').addEventListener('click',function(e){e.preventDefault();nhCancelQueue();});

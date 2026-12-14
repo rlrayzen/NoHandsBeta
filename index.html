@@ -7572,9 +7572,9 @@ if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playe
       try{
         var spf=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
         if(spf&&typeof spf==='object'){
-          var sdn=cleanDisplayName(spf.displayName),sun=cleanUsername(spf.username);
+          var sdn=cleanDisplayName(spf.displayName),savedUsername=cleanUsername(spf.username);
           if(sdn)profile.displayName=sdn;
-          if(validUsername(sun)){profile.username=sun;profile.auto=!!spf.auto;profile.owner=!!spf.owner;}
+          if(validUsername(savedUsername)){profile.username=savedUsername;profile.auto=!!spf.auto;profile.owner=!!spf.owner;}
         }
       }catch(_){}
       if(profile.username==='the_ascent_runner'){profile.username=genUsername();profile.auto=true;}

@@ -3555,10 +3555,23 @@
           }
           cols.needsUpdate=true;
         }
-        scene.background.setHex(pal.bg);scene.fog.color.setHex(pal.fog);
-        hemi.color.setHex(pal.hemi);hemi.groundColor.setHex(pal.groundLight);hemi.intensity=pal.hemiPower;
-        sun.color.setHex(pal.sun);sun.intensity=pal.sunPower;
-        rimLight.color.setHex(pal.rim);rimLight.intensity=pal.rimPower;
+        // Settings can be requested while the 3D scene is still booting.
+        // Guard scene objects so an early settings/biome callback cannot abort startup.
+        if(scene && scene.background && scene.background.setHex)scene.background.setHex(pal.bg);
+        if(scene && scene.fog && scene.fog.color && scene.fog.color.setHex)scene.fog.color.setHex(pal.fog);
+        if(hemi){
+          if(hemi.color && hemi.color.setHex)hemi.color.setHex(pal.hemi);
+          if(hemi.groundColor && hemi.groundColor.setHex)hemi.groundColor.setHex(pal.groundLight);
+          hemi.intensity=pal.hemiPower;
+        }
+        if(sun){
+          if(sun.color && sun.color.setHex)sun.color.setHex(pal.sun);
+          sun.intensity=pal.sunPower;
+        }
+        if(rimLight){
+          if(rimLight.color && rimLight.color.setHex)rimLight.color.setHex(pal.rim);
+          rimLight.intensity=pal.rimPower;
+        }
         document.querySelectorAll('#worldChoices [data-world]').forEach(function(b){var on=b.getAttribute('data-world')===ascentSettings.world;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
       }
       function openSettings(){
@@ -4920,9 +4933,9 @@ var NH_LEVEL_SPECS={
         var B=NH_BIOMES[lid]||NH_BIOMES[1];
         scene.background.setHex(B.bg);scene.fog.color.setHex(B.fog[0]);scene.fog.density=B.fog[1];
         nhPaintSky(B.sky);
-        hemi.color.setHex(B.hemi[0]);hemi.groundColor.setHex(B.hemi[1]);hemi.intensity=B.hemi[2];
-        sun.color.setHex(B.sun[0]);sun.intensity=B.sun[1];sun.position.set(B.sun[2],B.sun[3],B.sun[4]);nhSetSunOffset(B.sun[2],B.sun[3],B.sun[4]);
-        rimLight.color.setHex(B.rim[0]);rimLight.intensity=B.rim[1];
+        if(hemi){hemi.color.setHex(B.hemi[0]);hemi.groundColor.setHex(B.hemi[1]);hemi.intensity=B.hemi[2];}
+        if(sun){sun.color.setHex(B.sun[0]);sun.intensity=B.sun[1];sun.position.set(B.sun[2],B.sun[3],B.sun[4]);nhSetSunOffset(B.sun[2],B.sun[3],B.sun[4]);}
+        if(rimLight){rimLight.color.setHex(B.rim[0]);rimLight.intensity=B.rim[1];}
         renderer.toneMappingExposure=B.exp||1.08;
         nhSetCol(mats.valleyFloor,B.valley);nhSetCol(mats.meadowSlope,B.meadow);nhSetCol(mats.mountainRock,B.rock);nhSetCol(mats.mountainGranite,B.granite);
         nhSetCol(mats.snowCap,B.snow);nhSetCol(mats.distantPeak,B.dpeak);nhSetCol(mats.distantSnow,B.dsnow);nhSetCol(mats.alpineRiver,B.river);nhSetCol(mats.riverBank,B.bank);

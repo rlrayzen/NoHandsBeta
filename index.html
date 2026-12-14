@@ -5927,7 +5927,16 @@ var NH_LEVEL_SPECS={
         if(domProfileTotalXp)domProfileTotalXp.textContent=totalXp.toLocaleString();
         if(domXpRoad){domXpRoad.innerHTML='';for(var n=1;n<=MAX_PLAYER_LEVEL;n++){var node=document.createElement('div');node.className='xp-node'+(lvl>=n?' done':'')+(n===MAX_PLAYER_LEVEL?' reward':'');node.textContent='LVL '+n+(n===MAX_PLAYER_LEVEL?(lvl>=MAX_PLAYER_LEVEL?' ★✓':' ★'):'');if(n===MAX_PLAYER_LEVEL)node.title='Reward: Black Hole mythic skin';domXpRoad.appendChild(node);}}
       }
-      function openProfile(){domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();}
+      function openProfile(){
+        // Public profile pages are available only after a cloud account has been
+        // successfully created or an existing account has been authenticated.
+        if(window.NH_ACCOUNT_READY!==true){
+          try{if(window.NHOpenAccount)window.NHOpenAccount();}catch(_){}
+          try{showTestToast('CREATE OR LOG IN TO AN ACCOUNT TO HAVE A PUBLIC PROFILE');}catch(_){}
+          return;
+        }
+        domMenuHomeView.style.display='none';domGarageShopView.style.display='none';domProfileView.style.display='block';renderProfile();
+      }
       var domOpenProfileBtn=document.getElementById('openProfileBtn');
       if(domOpenProfileBtn)domOpenProfileBtn.addEventListener('click',openProfile);
       if(domBackFromProfileBtn)domBackFromProfileBtn.addEventListener('click',function(){closeProfileEdit();domProfileView.style.display='none';domMenuHomeView.style.display='block';});
@@ -8459,6 +8468,7 @@ var NH_LEVEL_SPECS={
       // ===== Account codes, cloud progress and server-verified admin tags =====
       (function(){
         var CODE_KEY='no_hands_ascent_player_code_v1', accountCode='';
+        window.NH_ACCOUNT_READY=false;
         try{accountCode=NHStore.get(CODE_KEY)||'';}catch(_){}
         var sbClient=null, accountProfile=null, accountBusy=false, accountTimer=null;
         var css=document.createElement('style');css.textContent=`
@@ -8477,6 +8487,7 @@ var NH_LEVEL_SPECS={
         document.body.appendChild(shade);
         function el(id){return document.getElementById(id);} function status(t){el('nhAccountStatus').textContent=t;}
         function show(){shade.style.display='flex';el('nhAccountCodeInput').value=accountCode||'';el('nhAccountCode').style.display='none';}
+        window.NHOpenAccount=show;
         function hide(){shade.style.display='none';} launch.addEventListener('click',show);el('nhAccountClose').addEventListener('click',hide);shade.addEventListener('click',function(e){if(e.target===shade)hide();});
         function client(){if(sbClient)return Promise.resolve(sbClient);return nhSbReady.then(function(ok){if(!ok||!window.supabase||!window.supabase.createClient)throw new Error('Cloud connection unavailable. Check your internet connection.');sbClient=window.supabase.createClient(NH_SUPABASE_URL,NH_SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});return sbClient;});}
         function rpc(name,args){return client().then(function(c){return c.rpc(name,args||{});}).then(function(r){if(r.error)throw r.error;return r.data;});}
@@ -8502,7 +8513,7 @@ var NH_LEVEL_SPECS={
             .then(function(r){if(!r||r.ok!==true)throw new Error(r&&r.error||'Cloud save failed');if(!silent)status('Cloud profile and progress saved.');return true;})
             .catch(function(e){if(!silent)status('Cloud save failed: '+(e.message||e));return false;}).then(function(v){accountBusy=false;return v;});
         }
-        function signedIn(cloudProfile){cloudProfile=cloudProfile||{};accountProfile=cloudProfile;accountCode=el('nhAccountCodeInput').value.trim().toUpperCase();try{NHStore.set(CODE_KEY,accountCode);}catch(_){}el('nhAccountSigned').style.display='block';el('nhAccountUsername').disabled=false;el('nhAccountDisplay').disabled=false;el('nhAccountUsername').value=cloudProfile.username||'';el('nhAccountDisplay').value=cloudProfile.display_name||'';el('nhAccountCreate').style.display='none';el('nhAccountSaveProfile').style.display='inline-block';profile.username=cloudProfile.username||profile.username||'the_ascent_runner';profile.displayName=cloudProfile.display_name||profile.displayName||'Ascent Rider';try{NHStore.set(PROFILE_KEY,JSON.stringify(profile));renderProfileIdentity();}catch(_){}status('Signed in as '+(cloudProfile.display_name||cloudProfile.username||'player')+'. Restoring cloud progress…');
+        function signedIn(cloudProfile){cloudProfile=cloudProfile||{};accountProfile=cloudProfile;accountCode=el('nhAccountCodeInput').value.trim().toUpperCase();window.NH_ACCOUNT_READY=true;try{NHStore.set(CODE_KEY,accountCode);}catch(_){}el('nhAccountSigned').style.display='block';el('nhAccountUsername').disabled=false;el('nhAccountDisplay').disabled=false;el('nhAccountUsername').value=cloudProfile.username||'';el('nhAccountDisplay').value=cloudProfile.display_name||'';el('nhAccountCreate').style.display='none';el('nhAccountSaveProfile').style.display='inline-block';profile.username=cloudProfile.username||profile.username||'the_ascent_runner';profile.displayName=cloudProfile.display_name||profile.displayName||'Ascent Rider';try{NHStore.set(PROFILE_KEY,JSON.stringify(profile));renderProfileIdentity();}catch(_){}status('Signed in as '+(cloudProfile.display_name||cloudProfile.username||'player')+'. Restoring cloud progress…');
           return rpc('get_public_progress',{p_key:accountCode}).then(function(d){if(d&&d.exists){applySnapshot(d);status('Signed in as '+(profile.displayName||profile.username||'player')+'. Cloud progress restored.');}else status('Signed in. No cloud progress was found yet.');return loadAdmin();}).catch(function(e){status('Signed in, but restore failed: '+(e.message||e));});
         }
         function login(code){code=(code||'').trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{28}$/.test(code)){status('Enter a valid 28-character player code.');return;}status('Checking player code…');rpc('get_profile',{p_key:code}).then(function(p){if(!p||p.exists!==true)throw new Error('No account found for that code.');el('nhAccountCodeInput').value=code;return signedIn(p);}).catch(function(e){status(e.message||String(e));});}
@@ -8526,7 +8537,7 @@ var NH_LEVEL_SPECS={
           window.NHCloudUpdateProfile(n,u).then(function(){profile.username=u;profile.displayName=n;try{NHStore.set(PROFILE_KEY,JSON.stringify(profile));}catch(_){}renderProfileIdentity();status('Cloud profile saved.');}).catch(function(e){status(e.message||String(e));});
         });
         el('nhAccountSync').addEventListener('click',function(){sync(false);});
-        el('nhAccountLogout').addEventListener('click',function(){if(accountTimer)clearInterval(accountTimer);accountTimer=null;accountCode='';accountProfile=null;try{NHStore.remove(CODE_KEY);}catch(_){}el('nhAccountSigned').style.display='none';el('nhAdminArea').style.display='none';el('nhAccountCreate').style.display='inline-block';el('nhAccountSaveProfile').style.display='none';el('nhAccountUsername').disabled=false;el('nhAccountDisplay').disabled=false;status('Logged out. Local game progress remains on this device.');});
+        el('nhAccountLogout').addEventListener('click',function(){if(accountTimer)clearInterval(accountTimer);accountTimer=null;accountCode='';accountProfile=null;window.NH_ACCOUNT_READY=false;try{NHStore.remove(CODE_KEY);}catch(_){}el('nhAccountSigned').style.display='none';el('nhAdminArea').style.display='none';el('nhAccountCreate').style.display='inline-block';el('nhAccountSaveProfile').style.display='none';el('nhAccountUsername').disabled=false;el('nhAccountDisplay').disabled=false;status('Logged out. Local game progress remains on this device.');});
         function loadAdmin(){return rpc('admin_list_profiles',{p_admin_key:accountCode}).then(function(r){if(!r||r.ok!==true){el('nhAdminArea').style.display='none';return;}el('nhAdminArea').style.display='block';var rows=Array.isArray(r.players)?r.players:[];el('nhAdminRows').innerHTML='';rows.forEach(function(p){var row=document.createElement('div');row.className='nhTagRow';var name=document.createElement('b');name.textContent=p.display_name+' (@'+p.username+')';row.appendChild(name);var info=document.createElement('div');info.textContent='Tags: '+((p.tags||[]).join(', ')||'none');row.appendChild(info);['BETA TESTER','VERIFIED','SUPPORTER'].forEach(function(tag){var b=document.createElement('button');b.textContent=(p.tags||[]).indexOf(tag)>=0?'REMOVE '+tag:'ADD '+tag;b.addEventListener('click',function(){rpc('admin_set_player_tag',{p_admin_key:accountCode,p_username:p.username,p_tag:tag,p_enabled:(p.tags||[]).indexOf(tag)<0}).then(loadAdmin).catch(function(e){status('Tag update failed: '+(e.message||e));});});row.appendChild(b);});el('nhAdminRows').appendChild(row);});}).catch(function(){el('nhAdminArea').style.display='none';});}
         if(accountCode){el('nhAccountCodeInput').value=accountCode;login(accountCode);}
         accountTimer=setInterval(function(){if(accountCode&&!document.hidden)sync(true);},120000);

@@ -6049,15 +6049,18 @@ var NH_LEVEL_SPECS={
         try{nhSyncRankedUI();}catch(_){}
       }
 
-      // Checkpoint state for Easy Mode
+      // Winter Series arch checkpoints work in every mode, including Ranked.
+      // Non-winter Ascent tracks do not use the arch checkpoint system.
+      function nhHasArchCheckpoints(){return currentLevelId>=NH_RANKED_FIRST&&currentLevelId<=NH_MAX_LEVEL_ID;}
+      function nhCanUseCheckpoint(){return nhHasArchCheckpoints()&&activeCheckpointIndex>0;}
       var activeCheckpointIndex=0;
       var activeCheckpointU=0;
 
       function updateCheckpointVisuals(){
-        var isEasy=gameMode==='easy';
-        cpBeaconGroup.visible=isEasy;
+        var checkpointsOn=nhHasArchCheckpoints();
+        cpBeaconGroup.visible=checkpointsOn;
         if(domCheckpointHud){
-          domCheckpointHud.style.display=isEasy?'block':'none';
+          domCheckpointHud.style.display=checkpointsOn?'block':'none';
           domCheckpointHud.textContent=activeCheckpointIndex>0
             ?('Checkpoint: Arch '+activeCheckpointIndex+' / '+gateUs.length+' ('+Math.round(climbMetersAtU(activeCheckpointU))+' m)')
             :('Checkpoint: Start (0 / '+gateUs.length+')');
@@ -6096,16 +6099,18 @@ var NH_LEVEL_SPECS={
         if(domModeNormalBtn)domModeNormalBtn.classList.toggle('active',!isEasy);
         if(domModeEasyBtn)domModeEasyBtn.classList.toggle('active',isEasy);
         if(domModeHintText){
-          domModeHintText.textContent=isEasy
-            ?'Easy Mode: Pass through any of the '+gateUs.length+' archways to save a checkpoint • Separate '+nhShort(currentLevelId)+' Easy PB'
-            :'Normal Mode: Full '+(currentLevelId>=NH_RANKED_FIRST?'lap':'climb')+' without checkpoints • Separate '+nhShort(currentLevelId)+' Normal PB';
+          domModeHintText.textContent=nhHasArchCheckpoints()
+            ?'Winter Series: Pass through the archways to save checkpoints • Works in Normal and Easy, including Ranked'
+            :(isEasy
+              ?'Easy Mode: Pass through any of the '+gateUs.length+' archways to save a checkpoint • Separate '+nhShort(currentLevelId)+' Easy PB'
+              :'Normal Mode: Full climb without checkpoints • Separate '+nhShort(currentLevelId)+' Normal PB');
         }
         if(domHudModeBadge){
           domHudModeBadge.textContent=isEasy?'EASY':'NORMAL';
           domHudModeBadge.className='mode-badge '+(isEasy?'easy':'normal');
         }
         if(domRespawnCheckpointBtn){
-          domRespawnCheckpointBtn.style.display=(isEasy&&activeCheckpointIndex>0)?'inline-block':'none';
+          domRespawnCheckpointBtn.style.display=nhCanUseCheckpoint()?'inline-block':'none';
         }
         updateLevelSelectUI();
         updateCheckpointVisuals();
@@ -6446,7 +6451,7 @@ var NH_LEVEL_SPECS={
           rhEl.rbAct.innerHTML='Back to the start… <kbd>K</kbd> / <kbd>L</kbd> to go now';rhEl.rbSub.textContent='Race clock keeps running';
           rhEl.retryBanner.classList.add('show');return;
         }
-        var cp=gameMode==='easy'&&activeCheckpointIndex>0;
+        var cp=nhCanUseCheckpoint();
         rhEl.rbTitle.textContent=(crashPendingStatus||'CRASHED').toUpperCase();
         rhEl.rbMsg.textContent=crashPendingMsg||'';
         if(isTouchLike()){
@@ -6476,7 +6481,7 @@ var NH_LEVEL_SPECS={
         return true;
       }
       function pedalRetryAllowed(){return failActive&&(performance.now()/1000-crashStartedAt)>=0.28;}
-      rhEl.retryBanner.addEventListener('pointerdown',function(e){e.preventDefault();instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);});
+      rhEl.retryBanner.addEventListener('pointerdown',function(e){e.preventDefault();instantRetry(nhCanUseCheckpoint());});
       nhEl.nhfRetry.addEventListener('click',function(e){e.preventDefault();nhEl.nhfRetry.blur();reset(true,false);});
       nhEl.nhfSelect.addEventListener('click',function(e){e.preventDefault();nhEl.nhfSelect.blur();nhReturnToMenu();});
       // --- per-stroke feedback (HUD ghost mark + audio tick) ---
@@ -6593,7 +6598,7 @@ var NH_LEVEL_SPECS={
         refreshCoinUI();
         if(domNextLevelBtn)domNextLevelBtn.style.display='none';
         var modeTitle=gameMode==='easy'?'Easy':'Normal';
-        var canRespawnCp=(gameMode==='easy'&&activeCheckpointIndex>0);
+        var canRespawnCp=nhCanUseCheckpoint();
         if(domRespawnCheckpointBtn){
           domRespawnCheckpointBtn.style.display=canRespawnCp?'inline-block':'none';
           if(canRespawnCp){
@@ -6814,7 +6819,7 @@ var NH_LEVEL_SPECS={
         hudCommitBest();
         nhHideFinish();
         NHC.pending=false;NHC.post=false;
-        var useCp=!!(fromCheckpoint&&gameMode==='easy'&&activeCheckpointIndex>0);
+        var useCp=!!(fromCheckpoint&&nhCanUseCheckpoint());
         speed=0;lean=0;leanVel=0;leanInput=0;yaw=0;yawVel=0;steerAngle=0;lateralSpeed=0;phase=0;
         lastStrokeTime=-Infinity;lastStrokeSide=null;rhythmQuality=0;fallen=false;nhPedalArmed=false;
         crashing=false;crashTimer=0;crashShake=0;
@@ -6950,7 +6955,7 @@ var NH_LEVEL_SPECS={
           var homeView=domOverlay.style.display==='none'||domMenuHomeView.style.display!=='none';
           if(k==='r'){instantRetry(false);return;}
           if(homeView&&pedalRetryAllowed()&&(k==='k'||k==='l'||k===' '||e.key==='Enter')){
-            instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);
+            instantRetry(nhCanUseCheckpoint());
             if(k==='k'||k==='l'){registerStroke(k==='k'?'left':'right');keys[k]=true;}
             return;
           }
@@ -6960,7 +6965,7 @@ var NH_LEVEL_SPECS={
           return;
         }
         if(k==='r'&&!e.repeat){reset(true,false);return;}
-        if(k==='c'&&!e.repeat&&gameMode==='easy'&&activeCheckpointIndex>0){reset(true,true);return;}
+        if(k==='c'&&!e.repeat&&nhCanUseCheckpoint()){reset(true,true);return;}
         if(!e.repeat&&(k==='k'||k==='l'))registerStroke(k==='k'?'left':'right');
         keys[k]=true;
       });
@@ -7004,7 +7009,7 @@ var NH_LEVEL_SPECS={
           e.preventDefault();
           activePointer=e.pointerId;
           try{el.setPointerCapture(e.pointerId);}catch(_){}
-          if(pedalRetryAllowed())instantRetry(gameMode==='easy'&&activeCheckpointIndex>0);
+          if(pedalRetryAllowed())instantRetry(nhCanUseCheckpoint());
           if(!keys[keyName])registerStroke(side);
           keys[keyName]=true;
           el.classList.add('pressed');
@@ -7654,8 +7659,8 @@ var NH_LEVEL_SPECS={
           runBestDistance=Math.max(runBestDistance,currentClimb);
           syncClimbCoins(runBestDistance);
 
-          // Easy Mode archway checkpoint detection
-          if(gameMode==='easy'){
+          // Winter Series archway checkpoints: active in Normal, Easy, and Ranked.
+          if(nhHasArchCheckpoints()){
             for(var gCheck=0;gCheck<gateUs.length;gCheck++){
               var archNum=gCheck+1;
               if(archNum>activeCheckpointIndex&&curRoad.u>=gateUs[gCheck]){
@@ -7794,7 +7799,7 @@ var NH_LEVEL_SPECS={
           camera.lookAt(midCrash.x,midCrash.y+0.85,midCrash.z);
 
           if(nhInMatchRace()&&(performance.now()/1000-crashStartedAt>=NH_MATCH_RESPAWN_S||crashTimer>=crashDuration)){
-            crashing=false;hideRetryBanner();reset(true); // v5: back to the start, still in the round
+            crashing=false;hideRetryBanner();reset(true,nhCanUseCheckpoint()); // Ranked Winter: resume at latest arch; race clock keeps running
           }else if(crashTimer>=crashDuration){
             crashing=false;
             showFailOverlay(crashPendingMsg,crashPendingStatus);

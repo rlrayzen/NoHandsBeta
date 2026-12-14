@@ -7177,7 +7177,8 @@ if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playe
       var nhLive={
         enabled:false,queued:false,matchId:null,channel:null,lobbyChannel:null,playerA:false,
         opponent:null,lastSend:0,finished:false,opponentMarker:null,starting:false,
-        client:null,queueStartedAt:0,queuePromise:null,cancelQueue:null,cancelled:false
+        client:null,queueStartedAt:0,queuePromise:null,cancelQueue:null,cancelled:false,
+        sessionId:null,lobbyPoll:null
       };
       function nhLiveStatus(msg,done){
         var el=document.getElementById('nhqStatus');
@@ -7242,7 +7243,7 @@ if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playe
         if(!nhLive.matchId)throw new Error('Could not create a match room');
         nhLive.playerA=!!match.is_player_a;
         nhLive.channel=client.channel('ranked-match:'+nhLive.matchId,{
-          config:{broadcast:{self:false},presence:{key:playerKey}}
+          config:{broadcast:{self:false},presence:{key:nhLive.sessionId||playerKey}}
         });
         nhLive.channel.on('broadcast',{event:'rider'},function(msg){nhLiveApplySnapshot(msg.payload||msg);});
         nhLive.channel.on('presence',{event:'leave'},function(){
@@ -7253,7 +7254,7 @@ if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playe
           nhLive.channel.subscribe(async function(status){
             if(status==='SUBSCRIBED'&&!done){
               try{
-                await nhLive.channel.track({key:playerKey,name:String(profile.username||'RIDER').slice(0,20),joinedAt:Date.now(),state:'ready'});
+                await nhLive.channel.track({sessionId:nhLive.sessionId||playerKey,playerKey:playerKey,name:String(profile.username||'RIDER').slice(0,20),joinedAt:Date.now(),state:'ready'});
                 done=true;clearTimeout(t);resolve();
               }catch(e){done=true;clearTimeout(t);reject(e);}
             }else if((status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')&&!done){
@@ -7263,78 +7264,151 @@ if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playe
         });
       }
       function nhLivePairFromPresence(state){
+        // Presence is keyed by a unique browser-session ID, not the account key.
+        // This avoids collisions when two players imported the same account code
+        // or when the same account is open in multiple tabs/devices.
         var people=[];
-        Object.keys(state||{}).forEach(function(k){
-          (state[k]||[]).forEach(function(meta){
-            if(meta&&meta.key&&meta.queued!==false&&Date.now()-Number(meta.queuedAt||0)<130000){
-              if(!people.some(function(p){return p.key===meta.key;}))people.push(meta);
+        Object.keys(state||{}).forEach(function(presenceKey){
+          (state[presenceKey]||[]).forEach(function(meta){
+            if(!meta)return;
+            var sid=String(meta.sessionId||presenceKey||'');
+            var queuedAt=Number(meta.queuedAt||0);
+            if(!sid||!queuedAt||Date.now()-queuedAt>150000)return;
+            if(!people.some(function(p){return p.sessionId===sid;})){
+              people.push({
+                sessionId:sid,
+                playerKey:String(meta.playerKey||''),
+                name:String(meta.name||'RIDER').slice(0,20),
+                queuedAt:queuedAt
+              });
             }
           });
         });
-        people.sort(function(a,b){return Number(a.queuedAt)-Number(b.queuedAt)||String(a.key).localeCompare(String(b.key));});
-        var idx=people.findIndex(function(p){return p.key===playerKey;});
+        people.sort(function(a,b){
+          return a.queuedAt-b.queuedAt||a.sessionId.localeCompare(b.sessionId);
+        });
+        var idx=people.findIndex(function(p){return p.sessionId===nhLive.sessionId;});
         if(idx<0)return null;
         var partnerIndex=(idx%2===0)?idx+1:idx-1;
         if(partnerIndex<0||partnerIndex>=people.length)return null;
-        var pair=[people[Math.min(idx,partnerIndex)].key,people[Math.max(idx,partnerIndex)].key];
+        var first=people[Math.min(idx,partnerIndex)];
+        var second=people[Math.max(idx,partnerIndex)];
+        var pair=[first.sessionId,second.sessionId];
         var pairId='nh1v1-'+nhLiveHash(pair.join('|'));
+        // Both clients derive the same map from the same ordered pair.
         var mapId=11+(parseInt(nhLiveHash(pair.join(':')),36)%4);
-        return {match_id:pairId,map_id:mapId,is_player_a:playerKey===pair[0],opponent:people[partnerIndex]};
+        return {
+          match_id:pairId,
+          map_id:mapId,
+          is_player_a:nhLive.sessionId===first.sessionId,
+          opponent:people[partnerIndex],
+          session_id:nhLive.sessionId
+        };
       }
       async function nhLiveJoin(){
         nhLiveStatus('CONNECTING TO LIVE 1v1…');
         var client=nhLiveClient();
         if(nhLive.channel||nhLive.lobbyChannel)await nhLiveLeave();
-        nhLive.queued=true;nhLive.cancelled=false;nhLive.finished=false;nhLive.opponent=null;nhLive.queueStartedAt=Date.now();
-        var lobby=client.channel('no-hands-live-queue-v1',{
-          config:{presence:{key:playerKey},broadcast:{self:false}}
+        nhLive.queued=true;
+        nhLive.cancelled=false;
+        nhLive.finished=false;
+        nhLive.opponent=null;
+        nhLive.queueStartedAt=Date.now();
+        nhLive.sessionId='rider-'+nhLiveHash(playerKey+'|'+Date.now()+'|'+String(Math.random())+'|'+String(Math.random()));
+        var sessionId=nhLive.sessionId;
+        var lobby=client.channel('no-hands-live-queue-v2',{
+          config:{presence:{key:sessionId},broadcast:{self:false}}
         });
         nhLive.lobbyChannel=lobby;
         nhLiveStatus('SEARCHING FOR AN OPPONENT • LIVE 1v1');
         await new Promise(function(resolve,reject){
-          var settled=false,timer=setTimeout(function(){
-            if(settled)return;settled=true;nhLive.queued=false;
+          var settled=false;
+          var timer=setTimeout(function(){
+            if(settled)return;
+            settled=true;
+            nhLive.queued=false;
             reject(new Error('No opponent found within 2 minutes. Try again.'));
           },120000);
-          nhLive.cancelQueue=function(){
+          function stopPoll(){
+            if(nhLive.lobbyPoll){clearInterval(nhLive.lobbyPoll);nhLive.lobbyPoll=null;}
+          }
+          function finishCancel(){
             if(settled)return;
-            settled=true;clearTimeout(timer);resolve();
-          };
+            settled=true;
+            clearTimeout(timer);
+            stopPoll();
+            resolve();
+          }
+          nhLive.cancelQueue=finishCancel;
+
           async function checkQueue(){
             if(settled||!nhLive.queued||nhLive.cancelled)return;
             var match=nhLivePairFromPresence(lobby.presenceState());
             if(!match)return;
-            settled=true;clearTimeout(timer);nhLive.queued=false;
+            // Lock locally before awaiting anything; the sync/join/poll callbacks
+            // can all fire for the same presence update.
+            settled=true;
+            clearTimeout(timer);
+            stopPoll();
+            nhLive.queued=false;
             try{
               try{await lobby.untrack();}catch(_){}
               try{await lobby.unsubscribe();}catch(_){}
-              nhLive.lobbyChannel=null;
+              if(nhLive.lobbyChannel===lobby)nhLive.lobbyChannel=null;
+              if(nhLive.cancelled)return;
               await nhLiveConnect(match);
               if(nhLive.cancelled){await nhLiveLeave();return;}
               nhLive.opponent=match.opponent||null;
               nhLiveStatus('OPPONENT FOUND • R'+(match.map_id-10)+' • CONNECTED',true);
               nhLaunchLiveMatch(match.map_id);
               resolve();
-            }catch(e){reject(e);}
+            }catch(e){
+              try{await lobby.unsubscribe();}catch(_){}
+              reject(e);
+            }
           }
           lobby.on('presence',{event:'sync'},checkQueue);
           lobby.on('presence',{event:'join'},checkQueue);
+          lobby.on('presence',{event:'leave'},checkQueue);
           lobby.subscribe(async function(status){
             if(status==='SUBSCRIBED'){
               try{
-                await lobby.track({key:playerKey,name:String(profile.username||'RIDER').slice(0,20),queuedAt:nhLive.queueStartedAt,queued:true});
+                await lobby.track({
+                  sessionId:sessionId,
+                  playerKey:playerKey,
+                  name:String(profile.username||'RIDER').slice(0,20),
+                  queuedAt:nhLive.queueStartedAt,
+                  queued:true
+                });
                 checkQueue();
+                // Presence sync/join callbacks can be missed during reconnects
+                // or on mobile Safari. Polling provides a second discovery path.
+                if(!settled&&!nhLive.lobbyPoll){
+                  nhLive.lobbyPoll=setInterval(checkQueue,500);
+                }
               }catch(e){
-                if(!settled){settled=true;clearTimeout(timer);reject(e);}
+                if(!settled){
+                  settled=true;
+                  clearTimeout(timer);
+                  stopPoll();
+                  reject(e);
+                }
               }
             }else if((status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')&&!settled){
-              settled=true;clearTimeout(timer);reject(new Error('Queue connection '+status));
+              settled=true;
+              clearTimeout(timer);
+              stopPoll();
+              reject(new Error('Queue connection '+status));
             }
           });
-        }).finally(function(){nhLive.cancelQueue=null;});
+        }).finally(function(){
+          nhLive.cancelQueue=null;
+          if(nhLive.lobbyPoll){clearInterval(nhLive.lobbyPoll);nhLive.lobbyPoll=null;}
+        });
       }
       async function nhLiveLeave(){
         nhLive.cancelled=true;
+        if(nhLive.lobbyPoll){clearInterval(nhLive.lobbyPoll);nhLive.lobbyPoll=null;}
         if(nhLive.cancelQueue){try{nhLive.cancelQueue();}catch(_){}nhLive.cancelQueue=null;}
         nhLive.queued=false;
         if(nhLive.lobbyChannel){

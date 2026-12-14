@@ -2583,6 +2583,9 @@
   .nhlb-foot{margin-top:8px;font:700 9.5px/1.35 "Courier New",monospace;color:#8f979e}
   @media(max-width:640px){.nhlb-body{grid-template-columns:1fr;overflow:auto}.nhlb-maps{flex-direction:row;overflow-x:auto;flex-shrink:0}.nhlb-map{min-width:150px}}
   button.nh-lb-btn{background:linear-gradient(135deg,#1e293b,#312e81)!important;color:#e0e7ff!important;border:1px solid #818cf8!important}
+
+  #nhqStatus{min-height:22px}
+  #nhqStatus.done{color:#8be9dc}
 </style>
 </head>
 <body>
@@ -3004,6 +3007,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   'use strict';
@@ -7124,7 +7128,130 @@ var NH_LEVEL_SPECS={
       function normalizeKey(v){return String(v==null?'':v).toUpperCase().replace(/[^A-Z0-9]/g,'');}
       var playerKey=null;
       try{var _k=localStorage.getItem(KEY_STORE);if(_k&&KEY_RE.test(_k))playerKey=_k;}catch(_){}
-      if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playerKey);}catch(_){}}
+      
+if(!playerKey){playerKey=genPlayerKey();try{localStorage.setItem(KEY_STORE,playerKey);}catch(_){}}
+
+      // ===== Live 1v1 prototype: Supabase matchmaking + Realtime Broadcast =====
+      // The SQL RPCs create the match; the Realtime channel carries race snapshots.
+      var nhLive={
+        enabled:false,queued:false,matchId:null,channel:null,playerA:false,
+        opponent:null,lastSend:0,lastPoll:0,pollTimer:null,finished:false,
+        opponentMarker:null,starting:false
+      };
+      function nhLiveStatus(msg,done){
+        var el=document.getElementById('nhqStatus');
+        if(el){el.textContent=msg;el.className='nhq-sub'+(done?' done':'');}
+      }
+      function nhLiveClient(){
+        if(!window.supabase||!window.supabase.createClient)throw new Error('Supabase library did not load');
+        if(!nhLive.client)nhLive.client=window.supabase.createClient(SB_URL,SB_KEY,{
+          auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+          realtime:{params:{eventsPerSecond:20}}
+        });
+        return nhLive.client;
+      }
+      function nhLiveEnsureMarker(){
+        if(nhLive.opponentMarker)return;
+        var g=new THREE.Group();
+        var body=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.42,1.15),new THREE.MeshStandardMaterial({color:0x42d6c7,roughness:0.8,emissive:0x063b37}));
+        body.position.y=0.82;g.add(body);
+        var head=new THREE.Mesh(new THREE.SphereGeometry(0.22,8,6),new THREE.MeshStandardMaterial({color:0xf4d7b0,roughness:1}));
+        head.position.set(0,1.38,0.05);g.add(head);
+        var ring=new THREE.Mesh(new THREE.TorusGeometry(0.56,0.045,5,16),new THREE.MeshBasicMaterial({color:0x42d6c7}));
+        ring.rotation.x=Math.PI/2;ring.position.y=0.12;g.add(ring);
+        g.visible=false;scene.add(g);nhLive.opponentMarker=g;
+      }
+      function nhLiveApplySnapshot(s){
+        if(!s||s.key===playerKey)return;
+        nhLive.opponent=s;
+        nhLiveEnsureMarker();
+        if(nhLive.opponentMarker){
+          nhLive.opponentMarker.visible=s.state!=='crashed'&&s.state!=='finished'&&isFinite(Number(s.x));
+          if(nhLive.opponentMarker.visible){
+            nhLive.opponentMarker.position.set(Number(s.x),Number(s.y),Number(s.z));
+            nhLive.opponentMarker.rotation.y=Number(s.yaw)||0;
+          }
+        }
+        var el=document.getElementById('nhqStatus');
+        if(el&&nhQ.match)el.textContent=(s.state==='crashed'?'OPPONENT CRASHED • STILL RACING':s.state==='finished'?'OPPONENT FINISHED':'LIVE • '+String(s.name||'OPPONENT').slice(0,20));
+      }
+      async function nhLiveSend(state){
+        if(!nhLive.channel||!nhLive.matchId)return;
+        var payload={key:playerKey,name:String(profile.username||'RIDER').slice(0,20),
+          x:Number(bike.position.x)||0,y:Number(bike.position.y)||0,z:Number(bike.position.z)||0,
+          yaw:Number(yaw)||0,time:Number(runTime)||0,state:state||((active&&!fallen)?'racing':(fallen?'crashed':'waiting')),
+          sent:Date.now()};
+        try{await nhLive.channel.send({type:'broadcast',event:'rider',payload:payload});}catch(_){}
+      }
+      async function nhLiveConnect(match){
+        var client=nhLiveClient();
+        nhLive.matchId=String(match.match_id||match.id||match.matchId||'');
+        if(!nhLive.matchId)throw new Error('Match ID missing from matchmaking response');
+        nhLive.playerA=!!(match.is_player_a||match.isPlayerA||match.player_a===playerKey);
+        nhLive.channel=client.channel('ranked-match:'+nhLive.matchId,{config:{broadcast:{self:false}}});
+        nhLive.channel.on('broadcast',{event:'rider'},function(msg){nhLiveApplySnapshot(msg.payload||msg);});
+        await new Promise(function(resolve,reject){
+          var done=false,t=setTimeout(function(){if(!done){done=true;reject(new Error('Realtime connection timed out'));}},10000);
+          nhLive.channel.subscribe(function(status){
+            if(status==='SUBSCRIBED'&&!done){done=true;clearTimeout(t);resolve();}
+            else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){if(!done){done=true;clearTimeout(t);reject(new Error('Realtime channel '+status));}}
+          });
+        });
+      }
+      async function nhLivePollState(){
+        var s=await sbRpc('ranked_live_get_state',{p_key:playerKey});
+        if(Array.isArray(s))s=s[0];
+        if(!s)return null;
+        var match=s.match||s;
+        if(match&& (match.match_id||match.id||match.matchId))return match;
+        return null;
+      }
+      async function nhLiveJoin(){
+        nhLiveStatus('CONNECTING TO LIVE 1v1…');
+        nhLiveClient();
+        await sbRpc('ranked_live_join_queue',{p_key:playerKey,p_name:String(profile.username||'RIDER').slice(0,20)});
+        nhLive.queued=true;
+        nhLiveStatus('WAITING FOR YOUR OPPONENT • 1v1');
+        var started=Date.now();
+        while(nhLive.queued&&Date.now()-started<120000){
+          await new Promise(function(r){setTimeout(r,1200);});
+          var match=await nhLivePollState();
+          if(match){
+            await nhLiveConnect(match);
+            var lid=Number(match.map_id||match.level_id||11);
+            if(lid<11||lid>14)lid=11;
+            nhLiveStatus('OPPONENT FOUND • R'+(lid-10)+' • CONNECTED',true);
+            nhLive.queued=false;
+            nhLaunchLiveMatch(lid);
+            return;
+          }
+        }
+        if(nhLive.queued)throw new Error('No opponent found yet. Try queueing again.');
+      }
+      async function nhLiveLeave(){
+        nhLive.queued=false;
+        try{await sbRpc('ranked_live_leave_queue',{p_key:playerKey});}catch(_){}
+        if(nhLive.channel){try{await nhLive.channel.unsubscribe();}catch(_){}nhLive.channel=null;}
+        nhLive.matchId=null;nhLive.opponent=null;nhLive.finished=false;
+        if(nhLive.opponentMarker)nhLive.opponentMarker.visible=false;
+      }
+      function nhLaunchLiveMatch(lid){
+        nhQ.live=true;
+        nhQ.prevMode=gameMode;
+        if(gameMode!=='normal'){gameMode='normal';activeCheckpointIndex=0;activeCheckpointU=0;applyGameModeUI();}
+        if(currentLevelId!==lid)selectLevel(lid);
+        nhSyncRankedUI();
+        nhQ.match={lid:lid,at:Date.now(),live:true};
+        nhQ.lastRankedPromise=null;nhQ.matches++;
+        reset(true);
+        nhLiveStatus('LIVE MATCH • WAITING FOR SHARED START',true);
+      }
+      async function nhLiveFinish(){
+        if(!nhLive.matchId||nhLive.finished)return;
+        nhLive.finished=true;
+        await nhLiveSend('finished');
+        try{await sbRpc('ranked_live_report_finish',{p_key:playerKey,p_match_id:nhLive.matchId,p_time:Number(Number(runTime).toFixed(3))});}catch(e){showTestToast('LIVE RESULT SYNC FAILED');}
+      }
       function sbFetch(url,opts,ms){
         var c=new AbortController();var t=setTimeout(function(){c.abort();},ms||9000);
         opts=opts||{};opts.signal=c.signal;
@@ -8120,6 +8247,8 @@ var ghostBike=null, runRecording=[], lastGhostSample=-Infinity;
         var inRun=active||crashing||failActive||nhFinishOpen()||domOverlay.style.display==='none';
         if(!inRun)return false;
         nhHideFinish();hideRetryBanner();
+        if(nhQ.match&&nhQ.match.live){nhLiveLeave();nhQ.live=false;}
+        nhQ.match=null;
         reset(false);
         setGarageShopVisible(false);
         nhSyncRankedUI();
@@ -9487,6 +9616,7 @@ var ghostBike=null, runRecording=[], lastGhostSample=-Infinity;
             domResultStats.style.display='block';
             domResultStats.innerHTML=(developerFinishTest?'<b>DEVELOPER FINISH TEST</b><br>':'')+(isNewPb?'<b style="color:#f2ab38">NEW '+nhShort(currentLevelId)+' '+modeLabel.toUpperCase()+' PERSONAL BEST!</b><br>':'')+nhLong(currentLevelId)+': <b>'+cfgDone.name+'</b> ('+modeLabel+')<br>Time: <b>'+fmtTime(runTime)+'</b> &nbsp;|&nbsp; '+nhShort(currentLevelId)+' '+modeLabel+' PB: <b>'+(curBest===null?'--':fmtTime(curBest))+'</b><br><span style="color:#ffd67d">+'+runCoinsEarned+' Coins Earned</span> &nbsp;|&nbsp; Total: <b>'+Math.floor(coins).toLocaleString()+' Coins</b>';
             domPanelStart.textContent='PLAY AGAIN';
+            if(nhQ.match&&nhQ.match.live)nhLiveFinish();
             nhShowFinish(isNewPb,curBest,developerFinishTest);
             domMessage.textContent=currentLevelId>=NH_RANKED_FIRST?(nhShort(currentLevelId)+' '+LEVELS[currentLevelId].name+' lap complete!'):(currentLevelId===NH_LEVEL_COUNT?'Summit reached!':'Level '+currentLevelId+' complete!');
             domStatus.textContent=currentLevelId>=NH_RANKED_FIRST?(nhShort(currentLevelId)+' lap complete'):(currentLevelId===NH_LEVEL_COUNT?'Summit reached':'Level '+currentLevelId+' complete');
@@ -9494,6 +9624,10 @@ var ghostBike=null, runRecording=[], lastGhostSample=-Infinity;
           }
         }
 
+        if(nhQ.match&&nhQ.match.live&&nhLive.channel&&now-nhLive.lastSend>80){
+          nhLive.lastSend=now;
+          nhLiveSend(crashing?'crashed':(active?'racing':(nhLive.finished?'finished':'waiting')));
+        }
         updateGhostReplay();
 
         if(crashing){
@@ -9523,10 +9657,9 @@ var ghostBike=null, runRecording=[], lastGhostSample=-Infinity;
 
           if(crashTimer>=crashDuration){
             crashing=false;
-            // Ranked rule: a crashed rider restarts this map locally; the other racers are not reset.
-            // Keeping nhQ.match intact makes nhAfterReset() put this rider through the start countdown again.
-            if(nhQ&&nhQ.match&&nhQ.match.lid===currentLevelId){
-              showTestToast('CRASHED • RESTARTING THIS MAP');
+            if(nhQ.match&&nhQ.match.live){
+              nhLiveSend('crashed');
+              showTestToast('CRASHED • RETRYING THIS MAP');
               reset(true,false);
             }else{
               showFailOverlay(crashPendingMsg,crashPendingStatus);
@@ -9770,28 +9903,17 @@ var ghostBike=null, runRecording=[], lastGhostSample=-Infinity;
         nhClosePodium();nhHideFinish();nhLbClose();setGarageShopVisible(false);
         nhQueueRender();
         var q=document.getElementById('nhQueue');q.classList.add('show');document.body.classList.add('nh-queue');
-        var st=document.getElementById('nhqStatus');st.textContent='Matchmaking \u2022 global time trial lobby (1 / 4)';st.className='nhq-sub';
-        var pick=nhRankedPickIndex();nhQ.lastPick=pick;nhQ.rolling=true;
-        var cards=q.querySelectorAll('.nhq-card-map'),N=12+pick,s=0,delay=380;
-        function step(){
-          for(var i=0;i<cards.length;i++)cards[i].classList.toggle('hl',i===s%4);
-          if(typeof NHAudio.qTick==='function')NHAudio.qTick(s>=N);
-          if(s>=N){
-            cards[pick].classList.add('locked');q.classList.add('locked');
-            st.textContent='LOCKED IN \u2022 R'+(pick+1)+' '+LEVELS[NH_RANKED_FIRST+pick].name;st.className='nhq-sub done';
-            nhQ.timers.push(setTimeout(function(){nhQ.rolling=false;nhLaunchMatch(NH_RANKED_FIRST+pick);},1150));
-            return;
-          }
-          s++;var f=s/N;delay=55+Math.pow(f,2.2)*310;
-          nhQ.timers.push(setTimeout(step,delay));
-        }
-        st.textContent='Rolling a truly random winter map\u2026';
-        nhQ.timers.push(setTimeout(step,380));
+        nhQ.rolling=true;
+        nhLiveJoin().catch(function(e){
+          nhQ.rolling=false;nhLive.queued=false;nhLiveLeave();
+          nhLiveStatus('MATCHMAKING ERROR • '+String(e.message||e).slice(0,90));
+        }).finally(function(){nhQ.rolling=false;});
         return true;
       }
       function nhCloseQueue(){var q=document.getElementById('nhQueue');q.classList.remove('show','locked');document.body.classList.remove('nh-queue');}
       function nhCancelQueue(){
         nhClearQTimers();nhQ.rolling=false;nhCloseQueue();
+        nhLiveLeave();
         if(domOverlay.style.display==='none')nhReturnToMenu();
       }
       function nhRestoreMode(){if(nhQ.prevMode&&nhQ.prevMode!==gameMode){gameMode=nhQ.prevMode;activeCheckpointIndex=0;activeCheckpointU=0;applyGameModeUI();}nhQ.prevMode=null;}

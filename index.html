@@ -865,10 +865,6 @@
   @media(max-width:540px){#panel{width:min(96vw,510px);padding:16px 13px}#panel:before{font-size:8px}.profile-pb-row{font-size:9px}.xp-node{font-size:8px}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-  /* Added LOW POLY graphics toggle */
-  #nhLowPolyBtn{cursor:pointer}
-  #nhLowPolyBtn.low-poly-active{border-color:rgba(181,199,122,.8)!important;background:rgba(181,199,122,.18)!important;color:#eff5df!important}
-  #nhLowPolyBtn.low-poly-active small{color:#d8e6b7!important}
   /* ETHEREAL MONOCHROME PASS — translucent surfaces retain the game's warm/cool accents. */
   :root{--ui-ink:#f7f7f4;--ui-muted:#b8b9b7;--ui-panel:#101113;--ui-panel2:#191b1e;--ui-line:#777b80;--ui-orange:#e2a052;--ui-lime:#b5c77a}
   #overlay{background:rgba(0,0,0,.90)!important;backdrop-filter:blur(12px) saturate(.72)!important;-webkit-backdrop-filter:blur(12px) saturate(.72)!important}
@@ -1608,7 +1604,6 @@ body.nh-acct-in .nh-acct-chip{border-color:rgba(74,222,128,.55)!important}
         <button id="openGarageShopBtn" class="nh6-nav-btn garage-btn" type="button"><span class="nh6-ico">&#9881;</span>GARAGE<small>SKINS &amp; SHOP</small></button>
         <button id="openProfileBtn" class="nh6-nav-btn garage-btn" type="button"><span class="nh6-ico">&#9733;</span>PROFILE<small>XP ROAD</small></button>
         <button id="nhLeaderboardsBtn" class="nh6-nav-btn garage-btn nh-lb-btn" type="button"><span class="nh6-ico">&#9776;</span>BOARDS<small>LEADERBOARDS</small></button>
-        <button id="nhLowPolyBtn" class="nh6-nav-btn garage-btn" type="button" aria-pressed="false"><span class="nh6-ico">&#9638;</span>LOW POLY<small>50% GRAPHICS</small></button>
       </nav>
       <div id="nhStorageNotice" role="status" style="display:none;margin:10px auto 0;max-width:520px;font:600 11px/1.35 system-ui,sans-serif;color:#ffe2b8;background:rgba(120,60,10,.35);border:1px solid rgba(255,180,90,.45);border-radius:6px;padding:6px 26px 6px 9px;position:relative;text-align:left"><span id="nhStorageNoticeTxt"></span><button id="nhStorageNoticeX" type="button" aria-label="Dismiss" style="position:absolute;right:4px;top:3px;background:none;border:0;color:#ffe2b8;font:700 13px system-ui;cursor:pointer;padding:2px 5px;min-height:0;width:auto;box-shadow:none">&times;</button></div>
       <div class="nh6-controls-hint"><kbd>K</kbd><kbd>L</kbd> pedal (alternate) &nbsp;&bull;&nbsp; <kbd>A</kbd><kbd>D</kbd> lean &nbsp;&bull;&nbsp; <kbd>R</kbd> retry &nbsp;&bull;&nbsp; <kbd>M</kbd> menu &nbsp;&bull;&nbsp; <kbd>N</kbd> mute</div>
@@ -4103,81 +4098,7 @@ var NH_LEVEL_SPECS={
         nhBiomeCur=lid;
         nhWXOnBiome(lid);
         nhSPOnBiome(lid);
-        if(NH_LOW_POLY)nhApplyLowPolyScene();
       }
-
-      // Added LOW POLY mode: render at half resolution, remove material maps,
-      // use faceted shading, disable shadows and suppress biome particles.
-      var NH_LOW_POLY_KEY='no_hands_low_poly_v1';
-      var NH_LOW_POLY=false;
-      try{NH_LOW_POLY=NHStore.get(NH_LOW_POLY_KEY)==='1';}catch(_){}
-      var nhLowPolyMaterialState=new WeakMap();
-      var nhLowPolyMapKeys=['map','aoMap','lightMap','emissiveMap','bumpMap','normalMap','displacementMap','roughnessMap','metalnessMap','alphaMap','envMap'];
-      function nhApplyLowPolyScene(){
-        if(!scene)return;
-        scene.traverse(function(obj){
-          var matsList=obj&&obj.material?(Array.isArray(obj.material)?obj.material:[obj.material]):[];
-          for(var mi=0;mi<matsList.length;mi++){
-            var mat=matsList[mi];if(!mat||!mat.isMaterial)continue;
-            var saved=nhLowPolyMaterialState.get(mat);
-            if(!saved){
-              saved={flatShading:mat.flatShading,maps:{}};
-              for(var mk=0;mk<nhLowPolyMapKeys.length;mk++){
-                var key=nhLowPolyMapKeys[mk];saved.maps[key]=mat[key]||null;
-              }
-              nhLowPolyMaterialState.set(mat,saved);
-            }
-            if(NH_LOW_POLY){
-              for(var mk2=0;mk2<nhLowPolyMapKeys.length;mk2++)mat[nhLowPolyMapKeys[mk2]]=null;
-              if('flatShading' in mat)mat.flatShading=true;
-            }else{
-              for(var mk3=0;mk3<nhLowPolyMapKeys.length;mk3++){
-                var key3=nhLowPolyMapKeys[mk3];mat[key3]=saved.maps[key3];
-              }
-              if('flatShading' in mat)mat.flatShading=saved.flatShading;
-            }
-            mat.needsUpdate=true;
-          }
-        });
-        if(nhParticles)nhParticles.visible=!!(nhParticles.userData&&!NH_LOW_POLY);
-        renderer.shadowMap.enabled=!NH_LOW_POLY;
-        sun.castShadow=!NH_LOW_POLY;
-        var base=nhGovState().d*(NH_LOW_POLY?0.5:1);
-        renderer.setPixelRatio(Math.max(0.5,base));
-        renderer.setSize(window.innerWidth,Math.max(1,window.innerHeight));
-      }
-      function nhSetLowPoly(enabled){
-        NH_LOW_POLY=!!enabled;
-        try{NHStore.set(NH_LOW_POLY_KEY,NH_LOW_POLY?'1':'0',{quiet:true});}catch(_){}
-        var btn=document.getElementById('nhLowPolyBtn');
-        if(btn){
-          btn.classList.toggle('low-poly-active',NH_LOW_POLY);
-          btn.setAttribute('aria-pressed',NH_LOW_POLY?'true':'false');
-          btn.innerHTML='<span class="nh6-ico">&#9638;</span>'+(NH_LOW_POLY?'LOW POLY ON':'LOW POLY')+'<small>'+(NH_LOW_POLY?'50% • NO TEXTURES':'50% GRAPHICS')+'</small>';
-        }
-        nhApplyLowPolyScene();
-      }
-      var nhGovApplyOriginal=nhGovApply;
-      nhGovApply=function(st){
-        nhGovApplyOriginal(st);
-        if(NH_LOW_POLY){
-          renderer.setPixelRatio(Math.max(0.5,st.d*0.5));
-          renderer.setSize(window.innerWidth,Math.max(1,window.innerHeight));
-          renderer.shadowMap.enabled=false;sun.castShadow=false;
-        }
-      };
-      var nhLowPolyBtn=document.getElementById('nhLowPolyBtn');
-      if(nhLowPolyBtn)nhLowPolyBtn.addEventListener('click',function(){nhSetLowPoly(!NH_LOW_POLY);});
-      window.addEventListener('resize',function(){
-        if(NH_LOW_POLY){
-          renderer.setPixelRatio(Math.max(0.5,nhGovState().d*0.5));
-          renderer.setSize(window.innerWidth,Math.max(1,window.innerHeight));
-          renderer.shadowMap.enabled=false;sun.castShadow=false;
-        }
-      });
-      if(NH_LOW_POLY)nhSetLowPoly(true);
-      else if(nhLowPolyBtn){nhLowPolyBtn.classList.remove('low-poly-active');nhLowPolyBtn.setAttribute('aria-pressed','false');}
-
       function nhBiomeAnimate(now){
         nhWinterAnimate(now);
         var dt=nhBiomeLast?Math.min(0.1,(now-nhBiomeLast)/1000):0.016;nhBiomeLast=now;
@@ -9328,7 +9249,6 @@ var NH_LEVEL_SPECS={
       nhMedalLineRender();
 
       reset(pendingStart);
-      if(NH_LOW_POLY)nhApplyLowPolyScene();
       bootComplete=true;
       try{window.focus();}catch(_){}
       requestAnimationFrame(animate);

@@ -9559,7 +9559,7 @@ var NH_LEVEL_SPECS={
       // but the bike is far less stable, steering is cut, over-pedalling loops it out, and a bad lean or landing crashes.
       // Nothing here runs unless W started a wheelie, so K / L / A / D behave exactly as before without it.
       // =====================================================================================
-      var NH_WH={dur:1.8,cool:2.2,boost:8.5,minSpeed:3.5,pitchTarget:0.58,loopPitch:0.98,steer:0.78,startLean:0.48,washLean:0.82,landLean:0.62,strokeKick:0.55};
+      var NH_WH={dur:1.8,cool:2.2,boost:7.225,minSpeed:3.5,pitchTarget:0.58,loopPitch:0.98,steer:0.78,startLean:0.48,washLean:0.82,landLean:0.62,strokeKick:0.55};
       var whT=0,whCd=0,whP=0,whPV=0,whT0=0,whV0=0,whStat={count:0,crashes:0,last:null,lastCrash:null,denied:null};
       function nhV7WhCrash(msg,title){whStat.crashes++;whStat.lastCrash=title+': '+msg;whT=0;whCd=NH_WH.cool;triggerCrash(msg,title,'lean',Math.sign(lean)||1);}
       function nhV7WheelieStart(){

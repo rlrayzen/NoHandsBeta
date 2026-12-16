@@ -8675,7 +8675,7 @@ var NH_LEVEL_SPECS={
           bike.rotation.y=yaw;
           bike.rotation.x=pitch;
           bike.rotation.z=-bank;
-          nhV7WheeliePose(pitch);
+          nhV7WheeliePose(pitch,bank);
 
           for(var wi=0;wi<wheels.length;wi++)wheels[wi].rotation.x+=(speed/wheelR)*dt;
 
@@ -9560,7 +9560,7 @@ var NH_LEVEL_SPECS={
       // Nothing here runs unless W started a wheelie, so K / L / A / D behave exactly as before without it.
       // =====================================================================================
       var NH_WH={dur:1.8,cool:2.2,boost:7.225,minSpeed:3.5,pitchTarget:0.58,loopPitch:0.98,steer:0.78,startLean:0.48,washLean:0.82,landLean:0.62,strokeKick:0.55};
-      var whT=0,whCd=0,whP=0,whPV=0,whT0=0,whV0=0,whStat={count:0,crashes:0,last:null,lastCrash:null,denied:null};
+      var whT=0,whCd=0,whP=0,whPV=0,whT0=0,whV0=0,whPoseOffset={x:0,y:0,z:0},whStat={count:0,crashes:0,last:null,lastCrash:null,denied:null};
       function nhV7WhCrash(msg,title){whStat.crashes++;whStat.lastCrash=title+': '+msg;whT=0;whCd=NH_WH.cool;triggerCrash(msg,title,'lean',Math.sign(lean)||1);}
       function nhV7WheelieStart(){
         if(!active||fallen||!nhPedalArmed){whStat.denied='not riding';return 'not riding';}
@@ -9575,16 +9575,19 @@ var NH_LEVEL_SPECS={
         try{NHAudio.wheelie();}catch(_){}
         return 'up';
       }
-      function nhV7WheelieStroke(){if(whT>0){speed=Math.min(33.2,speed+NH_WH.strokeKick);whStat.lastStroke=(whStat.lastStroke||0)+1;}}
+      function nhV7WheelieStroke(){if(whT>0){speed=Math.min(33.2,speed+NH_WH.strokeKick);whPV+=0.12;whStat.lastStroke=(whStat.lastStroke||0)+1;}}
       function nhV7WheelieStep(dt){
         if(whCd>0)whCd=Math.max(0,whCd-dt);
         if(whT<=0){if(whP>0){whP+=(0-whP)*Math.min(1,dt*12);if(whP<0.002)whP=0;}whPV=0;return;}
         if(p2.air||fallen){whT=0;whCd=NH_WH.cool;return;}
         whT-=dt;
-        whPV+=((NH_WH.pitchTarget-whP)*12.0-whPV*5.0)*dt;              // smooth lift and hold at a recognisable wheelie angle
-        whP=Math.max(0,whP+whPV*dt);
-        // the risk: a much less stable bike (stronger topple torque + a wobble) ...
-        leanVel+=(1.05*Math.sin(lean)+Math.sin(runTime*7.3)*0.12+Math.sin(runTime*4.1+1.0)*0.08)*dt;
+        // Wheelie pitch behaves like a damped rear-wheel pivot: the lift impulse starts it,
+        // drive/pedal input sustains it, and gravity plus damping naturally bring it down.
+        var pitchError=NH_WH.pitchTarget-whP;
+        var gravityReturn=2.15*Math.sin(whP);
+        var holdTorque=7.8*pitchError;
+        whPV+=(holdTorque-gravityReturn-4.1*whPV)*dt;
+        whP=Math.max(0,Math.min(NH_WH.loopPitch,whP+whPV*dt));
         var lim=currentLeanLimit();
         if(whP>NH_WH.loopPitch){nhV7WhCrash('Too much power with the front wheel up - you looped it out backwards. Ease off the pedals in a wheelie.','Looped out!');return;}
         if(Math.abs(lean)>NH_WH.washLean*lim){nhV7WhCrash('You leaned too far on one wheel and the wheelie washed out.','Wheelie crash!');return;}
@@ -9593,7 +9596,20 @@ var NH_LEVEL_SPECS={
           if(Math.abs(lean)>NH_WH.landLean*lim||Math.abs(leanVel)>1.4){nhV7WhCrash('The front wheel came down crossed up. Land the wheelie upright.','Bad landing!');}
         }
       }
-      function nhV7WheeliePose(pitch){if(whP<=0)return;var raisedPitch=pitch-whP,py=0.48,pz=-0.82;var cy=Math.cos(pitch),sy=Math.sin(pitch),ny=Math.cos(raisedPitch),ns=Math.sin(raisedPitch);bike.position.y+=py*(cy-ny)-pz*(sy-ns);bike.position.z+=py*(sy-ns)+pz*(cy-ny);bike.rotation.x=raisedPitch;} // pivot on the rear wheel (z = -0.82)
+      function nhV7WheeliePose(pitch,bank){
+        // Remove last frame's visual pivot offset first; otherwise the translation accumulates.
+        bike.position.x-=whPoseOffset.x;bike.position.y-=whPoseOffset.y;bike.position.z-=whPoseOffset.z;
+        whPoseOffset.x=whPoseOffset.y=whPoseOffset.z=0;
+        if(whP<=0){bike.rotation.x=pitch;return;}
+        var raisedPitch=pitch-whP,py=0.48,pz=-0.82;
+        var pivot=new THREE.Vector3(0,py,pz);
+        var oldRot=new THREE.Euler(pitch,yaw,-bank,'YXZ');
+        var newRot=new THREE.Euler(raisedPitch,yaw,-bank,'YXZ');
+        var offset=pivot.clone().applyEuler(oldRot).sub(pivot.clone().applyEuler(newRot));
+        whPoseOffset.x=offset.x;whPoseOffset.y=offset.y;whPoseOffset.z=offset.z;
+        bike.position.add(offset);
+        bike.rotation.x=raisedPitch;
+      } // rotate around the rear-wheel contact pivot, preserving yaw and bank without drift
 
       window.NH_V7={wh:{cfg:NH_WH,get:function(){return {whT:+whT.toFixed(3),whCd:+whCd.toFixed(3),whP:+whP.toFixed(3),speed:+speed.toFixed(3),lean:+lean.toFixed(3),fallen:fallen,active:active,armed:nhPedalArmed,runTime:+runTime.toFixed(3),pitchX:+bike.rotation.x.toFixed(3),y:+bike.position.y.toFixed(3),stat:whStat,frame:runRecording.length?runRecording[runRecording.length-1]:null};},set:function(o){if(o.speed!=null)speed=o.speed;if(o.lean!=null)lean=o.lean;if(o.leanVel!=null)leanVel=o.leanVel;}},clearance:nhV7Clearance,place:nhV6Place,sample:function(u){var s=sampleAtU(u);return {x:s.pt.x,y:s.pt.y,z:s.pt.z,hw:s.halfW,tx:s.tan.x,tz:s.tan.z};}};
       reset(pendingStart);

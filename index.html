@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>NO HANDS — The Ascent (v6)</title>
+<title>NO HANDS — The Ascent (v7)</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{
@@ -1403,7 +1403,7 @@ body.nh-acct-in .nh-acct-chip{border-color:rgba(74,222,128,.55)!important}
 <div id="hud">
   <div class="title">NO HANDS — <span id="hudLevelTitle">LVL 1: FOOTHILL CADENCE</span> <span id="hudModeBadge" class="mode-badge normal">NORMAL</span></div>
   <div class="controls-hint">K / L Alternate pedal strokes</div>
-  <div class="controls-hint">A / D Shift body weight &nbsp;|&nbsp; R Restart / retry &nbsp;|&nbsp; C Checkpoint (Easy) &nbsp;|&nbsp; N Mute &nbsp;|&nbsp; M Main menu &nbsp;|&nbsp; B Leaderboards &nbsp;|&nbsp; Shift+F Finish</div>
+  <div class="controls-hint">A / D Shift body weight &nbsp;|&nbsp; W Wheelie (boost, risky) &nbsp;|&nbsp; R Restart / retry &nbsp;|&nbsp; C Checkpoint (Easy) &nbsp;|&nbsp; N Mute &nbsp;|&nbsp; M Main menu &nbsp;|&nbsp; B Leaderboards &nbsp;|&nbsp; Shift+F Finish</div>
   <div id="status">Press PLAY</div>
   <div id="speed">Speed: 0.0 | Rhythm: 0%</div>
   <div id="progress">Climb: 0 / 76 m</div>
@@ -1606,7 +1606,7 @@ body.nh-acct-in .nh-acct-chip{border-color:rgba(74,222,128,.55)!important}
         <button id="nhLeaderboardsBtn" class="nh6-nav-btn garage-btn nh-lb-btn" type="button"><span class="nh6-ico">&#9776;</span>BOARDS<small>LEADERBOARDS</small></button>
       </nav>
       <div id="nhStorageNotice" role="status" style="display:none;margin:10px auto 0;max-width:520px;font:600 11px/1.35 system-ui,sans-serif;color:#ffe2b8;background:rgba(120,60,10,.35);border:1px solid rgba(255,180,90,.45);border-radius:6px;padding:6px 26px 6px 9px;position:relative;text-align:left"><span id="nhStorageNoticeTxt"></span><button id="nhStorageNoticeX" type="button" aria-label="Dismiss" style="position:absolute;right:4px;top:3px;background:none;border:0;color:#ffe2b8;font:700 13px system-ui;cursor:pointer;padding:2px 5px;min-height:0;width:auto;box-shadow:none">&times;</button></div>
-      <div class="nh6-controls-hint"><kbd>K</kbd><kbd>L</kbd> pedal (alternate) &nbsp;&bull;&nbsp; <kbd>A</kbd><kbd>D</kbd> lean &nbsp;&bull;&nbsp; <kbd>R</kbd> retry &nbsp;&bull;&nbsp; <kbd>M</kbd> menu &nbsp;&bull;&nbsp; <kbd>N</kbd> mute</div>
+      <div class="nh6-controls-hint"><kbd>K</kbd><kbd>L</kbd> pedal (alternate) &nbsp;&bull;&nbsp; <kbd>A</kbd><kbd>D</kbd> lean &nbsp;&bull;&nbsp; <kbd>W</kbd> wheelie (1.5 s boost, risky) &nbsp;&bull;&nbsp; <kbd>R</kbd> retry &nbsp;&bull;&nbsp; <kbd>M</kbd> menu &nbsp;&bull;&nbsp; <kbd>N</kbd> mute</div>
 
       <details class="nh6-dev" id="nhDevTools">
         <summary>DEV / TEST TOOLS</summary>
@@ -2381,6 +2381,7 @@ function NHAccountCore(cfg){
     return {
       unlock:unlock,toggle:toggle,setMuted:setMuted,isMuted:function(){return muted;},
       // v3: ranked countdown ticks / queue roulette / podium fanfare (all silent while muted)
+      wheelie:function(){if(!ready())return;var t=ctx.currentTime;tone('sawtooth',150,460,t,0.34,0.05,sfx,0.01);tone('triangle',300,900,t+0.04,0.3,0.05,sfx,0.01);burst(t,0.28,0.05,2400,600,'bandpass');},
       cdTick:function(go){cdTicks++;if(!ready())return;var t=ctx.currentTime;if(go){tone('square',784,1568,t,0.34,0.15,sfx,0.004);tone('triangle',1175,1175,t+0.03,0.5,0.1,sfx,0.01);}else{tone('square',880,880,t,0.11,0.13,sfx,0.002);tone('sine',440,440,t,0.16,0.08);}},
       cdTickCount:function(){return cdTicks;},
       qTick:function(fin){if(!ready())return;var t=ctx.currentTime;tone('triangle',fin?1320:990,fin?1760:990,t,fin?0.3:0.05,fin?0.12:0.05,sfx,0.002);},
@@ -3290,7 +3291,7 @@ var NH_LEVEL_SPECS={
 
 // NO HANDS v6 Ranked — Spring Series circuits (ids 15-18): cherry-blossom racetracks, NO obstacles (no barrier / wall / gap2),
 // same start grid and lap closure as the winter circuits; 'gate' features are the Easy-mode checkpoints (torii arches).
-(function(){var R={"15":{"height":3,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":50,"b":230,"h":2.5},{"a":300,"b":470,"h":3}],"ops":[{"s":50},{"t":40,"r":40},{"t":-40,"r":40},{"s":20,"f":[{"type":"gate","a":8}]},{"t":90,"r":26},{"s":26.1},{"t":-60,"r":30},{"t":150,"r":24},{"s":95.3,"f":[{"type":"gate","a":10}]},{"t":45,"r":30},{"t":-45,"r":30},{"t":90,"r":22},{"s":60,"f":[{"type":"gate","a":12}]},{"t":-30,"r":40},{"t":30,"r":40},{"t":90,"r":20},{"s":28}]},"16":{"height":4,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":40,"b":260,"h":3.5},{"a":320,"b":540,"h":3}],"ops":[{"s":70,"f":[{"type":"gate","a":36}]},{"t":-35,"r":30},{"t":70,"r":16},{"t":-125,"r":20},{"s":30.8},{"t":-45,"r":15},{"t":45,"r":15},{"s":26},{"t":-90,"r":18},{"s":128.5,"f":[{"type":"gate","a":6}]},{"t":50,"r":16},{"t":-50,"r":16},{"t":-90,"r":22},{"s":60},{"t":-45,"r":15},{"t":45,"r":15},{"s":24,"f":[{"type":"gate","a":6}]},{"t":-90,"r":20},{"s":64}]},"17":{"height":5,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":40,"b":310,"h":5},{"a":370,"b":610,"h":3.5}],"ops":[{"s":36},{"t":90,"r":20},{"s":40,"f":[{"type":"gate","a":6}]},{"t":-90,"r":13,"f":[{"type":"width","a":-6,"b":57,"hw":5}]},{"s":10},{"t":-90,"r":13},{"s":44},{"t":90,"r":13,"f":[{"type":"width","a":-6,"b":57,"hw":5}]},{"s":10},{"t":90,"r":13},{"s":31.6,"f":[{"type":"gate","a":4}]},{"t":45,"r":30},{"t":-45,"r":30},{"t":90,"r":24},{"s":80.4,"f":[{"type":"gate","a":20}]},{"t":90,"r":22},{"s":58},{"t":-30,"r":30},{"t":30,"r":30},{"t":90,"r":22},{"s":30}]},"18":{"height":6,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":60,"b":390,"h":6},{"a":440,"b":660,"h":3.5}],"ops":[{"s":104,"f":[{"type":"gate","a":60}]},{"t":45,"r":62},{"s":34},{"t":65,"r":52},{"s":36,"f":[{"type":"gate","a":8}]},{"t":-55,"r":18},{"t":55,"r":18},{"t":70,"r":22},{"s":39.8},{"t":60,"r":48},{"s":147.4,"f":[{"type":"gate","a":12}]},{"t":-45,"r":17},{"t":45,"r":17},{"t":120,"r":19},{"s":32}]}};for(var k in R)NH_LEVEL_SPECS[k]=R[k];})();
+(function(){var R={"15":{"height":3,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":50,"b":160,"h":2.4},{"a":230,"b":300,"h":1.5},{"a":330,"b":470,"h":3.4},{"a":520,"b":600,"h":1.6}],"ops":[{"s":70,"f":[{"type":"width","a":0,"b":62,"hw":5.4}]},{"t":90,"r":50,"f":[{"type":"bank","a":0,"b":78}]},{"s":30,"f":[{"type":"gate","a":12}]},{"t":-36,"r":22},{"t":72,"r":20},{"t":-36,"r":22},{"s":40,"f":[{"type":"width","a":0,"b":20,"hw":5}]},{"t":110,"r":44,"f":[{"type":"bank","a":0,"b":84}]},{"s":135.5,"f":[{"type":"gate","a":14}]},{"t":150,"r":14,"f":[{"type":"width","a":-4,"b":40,"hw":3.9}]},{"s":20},{"t":-80,"r":30},{"s":74.4,"f":[{"type":"gate","a":30}]},{"t":-30,"r":24},{"t":30,"r":24},{"t":90,"r":24,"f":[{"type":"bank","a":0,"b":37}]},{"s":30}],"goldEst":71.76},"16":{"height":4,"start":{"x":-84,"z":-22,"h":0},"ops":[{"s":56},{"t":45,"r":30},{"s":56},{"t":110,"r":24,"f":[{"type":"gate","a":40}]},{"t":-36,"r":16,"f":[{"type":"width","a":-4,"b":40,"hw":3.7}]},{"t":36,"r":16},{"t":160,"r":28,"f":[{"type":"bank","a":0,"b":78}]},{"s":70,"f":[{"type":"flyover","a":12.4,"b":72.4,"hw":4.3}]},{"t":-100,"r":24},{"s":81.1,"f":[{"type":"gate","a":6}]},{"t":-90,"r":20},{"t":30,"r":15,"f":[{"type":"width","a":-4,"b":38,"hw":3.7}]},{"t":-30,"r":15},{"s":50.6,"f":[{"type":"width","a":4,"b":40,"hw":5},{"type":"gate","a":30}]},{"t":-90,"r":24},{"t":-35,"r":30},{"s":30}],"elev":[{"a":202.3,"b":442.3,"h":6.6}],"goldEst":62.25},"17":{"height":5,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":50,"b":370,"h":7},{"a":440,"b":520,"h":2.6},{"a":560,"b":640,"h":1.8}],"ops":[{"s":36},{"t":90,"r":22},{"s":30,"f":[{"type":"gate","a":8}]},{"t":-180,"r":11,"f":[{"type":"width","a":-6,"b":40,"hw":3.6}]},{"s":34,"f":[{"type":"width","a":6,"b":28,"hw":5}]},{"t":180,"r":11,"f":[{"type":"width","a":-6,"b":40,"hw":3.6}]},{"s":34,"f":[{"type":"width","a":6,"b":28,"hw":5}]},{"t":-180,"r":11,"f":[{"type":"width","a":-6,"b":40,"hw":3.6}]},{"s":64.7,"f":[{"type":"gate","a":30}]},{"t":-90,"r":34,"f":[{"type":"bank","a":0,"b":53}]},{"s":30},{"t":30,"r":20},{"t":-30,"r":20},{"s":42.1,"f":[{"type":"gate","a":12}]},{"t":-90,"r":28,"f":[{"type":"bank","a":0,"b":44}]},{"s":20},{"t":-90,"r":22},{"s":36}],"goldEst":60.01},"18":{"height":6,"start":{"x":-84,"z":-22,"h":0},"elev":[{"a":600,"b":720,"h":2.4},{"a":248.9,"b":498.9,"h":6.6}],"ops":[{"s":90,"f":[{"type":"width","a":0,"b":80,"hw":5.3}]},{"t":90,"r":36,"f":[{"type":"bank","a":0,"b":56}]},{"s":56,"f":[{"type":"gate","a":30}]},{"t":270,"r":30,"f":[{"type":"bank","a":0,"b":141}]},{"s":40,"f":[{"type":"flyover","a":0,"b":60,"hw":4.3}]},{"t":90,"r":30},{"s":15.4,"f":[{"type":"gate","a":14}]},{"t":90,"r":34,"f":[{"type":"bank","a":0,"b":53}]},{"t":-35,"r":20},{"t":70,"r":18},{"t":-35,"r":20},{"s":170.2},{"t":160,"r":14,"f":[{"type":"width","a":-4,"b":44,"hw":3.8}]},{"s":30,"f":[{"type":"gate","a":12}]},{"t":-70,"r":34},{"s":60,"f":[{"type":"width","a":10,"b":50,"hw":5}]},{"t":90,"r":30,"f":[{"type":"bank","a":0,"b":47}]},{"s":34}],"goldEst":91.66}};for(var k in R)NH_LEVEL_SPECS[k]=R[k];})();
 
       // ===== P2: designed level layouts, terrain, gradient cadence =====
       // Each level is built from a spec of straights/arcs (pathlib) plus placed features.
@@ -3310,10 +3311,10 @@ var NH_LEVEL_SPECS={
         12:{tag:'Barrier Chicanes',intro:'R2 Frostpine Chicane (Winter Series): barrier-lined chicanes and tight corner entries. Set your line before each wall.'},
         13:{tag:'Double Apex',intro:'R3 Tinsel Switchback (Winter Series): double-apex hairpins, narrow precision straights and staggered barrier gates.'},
         14:{tag:'Sweepers & Tech',intro:'R4 Starlight Grand Prix (Winter Series): fast sweepers feed tight barrier sections. Pure time-trial mastery.'},
-        15:{tag:'Flowing Sweepers',intro:'S1 Sakura Avenue (Spring Series): cherry-blossom S-bends under torii gates. No obstacles at all, just cadence and line.'},
-        16:{tag:'Lefty Chicanes',intro:'S2 Dragon Gate Chicane (Spring Series): a left-handed lap of quick chicanes. Watch for the paper dragon near the finish.'},
-        17:{tag:'Double Hairpins',intro:'S3 Lantern Hairpins (Spring Series): Lantern Festival dusk, narrow double hairpins and long lantern-lit straights.'},
-        18:{tag:'Fast & Technical',intro:'S4 Golden Pagoda GP (Spring Series): fast sweepers round the five-tier pagoda, tight esses and New Year fireworks.'}
+        15:{tag:'Flowing Sweepers',intro:'S1 Sakura Avenue (Spring Series): fast banked sweepers, a quick esses complex, one tight hairpin and rolling crests under torii gates. No obstacles, just cadence and line.'},
+        16:{tag:'Figure-8 Flyover',intro:'S2 Dragon Gate Chicane (Spring Series): a figure-of-eight with narrow chicanes; climb onto the vermilion flyover and cross over your own track. Watch for the paper dragon near the finish.'},
+        17:{tag:'Hairpin Hill Climb',intro:'S3 Lantern Hairpins (Spring Series): Lantern Festival dusk. Climb a ladder of three narrow hairpins up the hill, then plunge down over a crest and a dip.'},
+        18:{tag:'Pigtail Flyover GP',intro:'S4 Golden Pagoda GP (Spring Series): a long GP lap with a climbing 270-degree pigtail that flies over its own entry, banked curves, esses and a hairpin, with Mount Fuji on the horizon.'}
       };
       function p2JumpNeed(len){
         // minimum take-off speed for a 0.9 m lip (slope 0.225) and a landing 1.5 m lower, plus 0.8 m margin
@@ -3349,7 +3350,7 @@ var NH_LEVEL_SPECS={
           cfg._len=L;
           cfg.segments=Math.round(L/0.9);
           if(P2_LEVEL_INFO[lid])cfg.shortTag=P2_LEVEL_INFO[lid].tag;
-          var gates=[],obs=[],walls=[],surf=[],wz=[],wind=[],gaps=[],coinsL=[],chev=[],lanes=[],signs=[];
+          var banks=[],gates=[],obs=[],walls=[],surf=[],wz=[],wind=[],gaps=[],coinsL=[],chev=[],lanes=[],signs=[];
           P.feats.forEach(function(f){
             var u0=U(f.a),u1=f.b!==undefined?U(f.b):u0;
             switch(f.type){
@@ -3360,6 +3361,8 @@ var NH_LEVEL_SPECS={
               case 'gap2':walls.push({u:u0,gapC:f.c,gapHalf:1.2});break;
               case 'surface':surf.push({u0:u0,u1:u1,kind:f.kind,l0:f.l0,l1:f.l1});signs.push({u:U(f.a-14),text:f.kind==='ice'?'ICE':'GRAVEL',color:f.kind==='ice'?'#7dd3fc':'#d6b37a'});break;
               case 'width':wz.push({u0:u0,u1:u1,hw:f.hw,bridge:false});break;
+              case 'flyover':wz.push({u0:u0,u1:u1,hw:f.hw,bridge:true,fly:true});break;
+              case 'bank':banks.push({u0:u0,u1:u1});break;
               case 'bridge':wz.push({u0:u0,u1:u1,hw:f.hw,bridge:true});signs.push({u:U(f.a-16),text:'BRIDGE',color:'#f0c27a'});break;
               case 'wind':wind.push({u0:u0,u1:u1,dir:f.dir,str:f.str,period:f.period});signs.push({u:U(f.a-12),text:'WIND',color:'#93c5fd'});break;
               case 'gap':gaps.push({u0:u0,u1:U(f.a+f.len),uRamp:U(f.a-8),uLand:U(f.a+f.len+10),len:f.len,need:p2JumpNeed(f.len),lipSlope:0.225,lipY:pathY(f.a)+0.9,landY:pathY(f.a+f.len)-0.6});signs.push({u:U(f.a-38),text:'JUMP '+f.len+' m',color:'#fbbf24'});break;
@@ -3371,7 +3374,7 @@ var NH_LEVEL_SPECS={
           gates.sort(function(a,b){return a-b;});
           cfg.gateUs=gates;
           cfg.obstacles=obs;
-          cfg._walls=walls;cfg._surf=surf;cfg._wz=wz;cfg._wind=wind;cfg._gaps=gaps;cfg._coins=coinsL;cfg._chev=chev;cfg._lanes=lanes;cfg._signs=signs;
+          cfg._bank=banks;cfg._walls=walls;cfg._surf=surf;cfg._wz=wz;cfg._wind=wind;cfg._gaps=gaps;cfg._coins=coinsL;cfg._chev=chev;cfg._lanes=lanes;cfg._signs=signs;
           if(lid>=NH_RANKED_FIRST){cfg.height=Math.round(L*0.992);cfg.ranked=true;cfg.elevRange=[0,Math.max.apply(null,P.pts.map(function(p){return p.y;}))];}
         }
       }
@@ -3433,7 +3436,7 @@ var NH_LEVEL_SPECS={
           p2.drift=w.dir*w.str*p2.gust;
           p2.leanTorque=-w.dir*w.str*p2.gust*0.55;
         }
-        p2.bridge=p2BridgeAt(ri.u);
+        p2.bridge=p2BridgeAt(ri.u);var _fz=p2ZoneAt(cfg._wz,ri.u);p2.flyover=!!(_fz&&_fz.fly);
         p2.gapAhead=null;
         var gs=cfg._gaps||[],L=cfg._len||300;
         for(var i=0;i<gs.length;i++){var du=(gs[i].u0-ri.u)*L;if(du>-2&&du<45){p2.gapAhead={gap:gs[i],dist:du};break;}}
@@ -3679,7 +3682,7 @@ var NH_LEVEL_SPECS={
         return true;
       }
       function nhMat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.9,metalness:0.02,flatShading:true},o||{}));}
-      function nhGeo(g,x,y,z,sx,sy,sz,ry){var m=new THREE.Matrix4();m.compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry||0,0)),new THREE.Vector3(sx,sy||sx,sz||sx));g.applyMatrix4(m);return g;}
+      function nhGeo(g,x,y,z,sx,sy,sz,ry){var m=new THREE.Matrix4();m.compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry||0,0)),new THREE.Vector3(sx||1,sy||sx||1,sz||sx||1));g.applyMatrix4(m);return g;}
       // candidate scatter points beside the current road
       function nhScatter(n,seed,dMin,dMax,margin){
         var out=[],tries=0;
@@ -3884,7 +3887,7 @@ var NH_LEVEL_SPECS={
         if(nhWX.tree&&nhWX.tree.lid===lid&&nhWX.tree.star)nhWX.tree.star.userData.nhDyn=true;
         if(nhWX.santa&&nhWX.santa.lid===lid)nhWX.santa.g.userData.nhDyn=true;
         // biome props live in world space; anything fully under the opaque 1400 m valley floor (y=-0.8) can never be seen or cast onto a visible surface
-        nhBatchStatic(grp,{buryY:-0.85});
+        if(!window.__nhNoBatch)nhBatchStatic(grp,{buryY:-0.85});
         nhFreeze(grp);
         NH_PERF.buildMs['biome'+lid]=+(performance.now()-t0).toFixed(1);
       }
@@ -4600,7 +4603,7 @@ var NH_LEVEL_SPECS={
           if(k>1/48){
             var kp=s.pt.clone().addScaledVector(s.right,inside*(hw-0.26));
             ((Math.floor(i/1.0)%2)?L.kR:L.kW).push(nhGeo(new THREE.BoxGeometry(0.5,0.05,0.95),kp.x,s.pt.y+0.02,kp.z,1,1,1,s.yaw));
-            if(i%2===0){var fp=s.pt.clone().addScaledVector(s.right,-inside*(hw+0.62));((Math.floor(i/2)%2)?L.red:L.white).push(nhGeo(new THREE.BoxGeometry(0.22,0.6,1.8),fp.x,s.pt.y+0.12,fp.z,1,1,1,s.yaw));}
+            if(i%2===0){var fp=s.pt.clone().addScaledVector(s.right,-inside*(hw+1.35));((Math.floor(i/2)%2)?L.red:L.white).push(nhGeo(new THREE.BoxGeometry(0.22,0.6,1.8),fp.x,s.pt.y+0.12,fp.z,1,1,1,s.yaw));}
           }
           if(i%4===0){
             var elev=Math.max(0,s.pt.y),spread=2.1+elev*0.30;
@@ -4610,7 +4613,7 @@ var NH_LEVEL_SPECS={
         // 3) warm lantern posts lining the circuit
         var step=Math.max(6,Math.round(C.lanternEvery/((samples[1].pt.distanceTo(samples[0].pt))||0.9)));
         for(var li=Math.round(step/2),side=1;li<N-2;li+=step,side=-side){
-          var s2=samples[li],lp=s2.pt.clone().addScaledVector(s2.right,side*(s2.halfW+1.05)),top=s2.pt.y+2.7,bot=-0.85;
+          var s2=samples[li],lp=s2.pt.clone().addScaledVector(s2.right,side*(s2.halfW+1.6)),top=s2.pt.y+2.7,bot=-0.85;
           L.iron.push(nhGeo(new THREE.BoxGeometry(0.13,top-bot,0.13),lp.x,(top+bot)/2,lp.z,1,1,1,s2.yaw));
           L.iron.push(nhGeo(new THREE.BoxGeometry(0.46,0.08,0.46),lp.x,top+0.02,lp.z,1,1,1,s2.yaw));
           L.lamp.push(nhGeo(new THREE.BoxGeometry(0.32,0.42,0.32),lp.x,top+0.27,lp.z,1,1,1,s2.yaw));
@@ -4659,10 +4662,10 @@ var NH_LEVEL_SPECS={
         });
         // 6) festive start/finish arches: garland, bulbs, purple Winter Series banners and a checkered line
         [[0.002,'START'],[0.992,'FINISH']].forEach(function(A){
-          var s4=sampleAtU(A[0]),aw=s4.halfW,y=s4.pt.y+3.12;
-          L.gar.push(nhGeo(new THREE.BoxGeometry(aw*2+0.9,0.34,0.46),s4.pt.x,y+0.26,s4.pt.z,1,1,1,s4.yaw));
+          var s4=sampleAtU(A[0]),aw=s4.halfW,y=s4.pt.y+3.45;
+          L.gar.push(nhGeo(new THREE.BoxGeometry(aw*2+3.7,0.34,0.46),s4.pt.x,y+0.26,s4.pt.z,1,1,1,s4.yaw));
           for(var e2=0;e2<=14;e2++){var q3=s4.pt.clone().addScaledVector(s4.right,-aw+2*aw*e2/14);var c3=e2%4;L.orn[c3].push(nhGeo(new THREE.SphereGeometry(0.1,5,4),q3.x,y-0.2,q3.z,1));glowCol[c3].push(q3.x,y-0.2,q3.z);}
-          [-1,1].forEach(function(sd){var q4=s4.pt.clone().addScaledVector(s4.right,sd*aw);L.gar.push(nhGeo(new THREE.TorusGeometry(0.42,0.12,6,14),q4.x,y-0.9,q4.z,1,1,1,s4.yaw));L.red.push(nhGeo(new THREE.BoxGeometry(0.3,0.22,0.12),q4.x,y-0.5,q4.z,1,1,1,s4.yaw));});
+          [-1,1].forEach(function(sd){var q4=s4.pt.clone().addScaledVector(s4.right,sd*(aw+1.65));L.gar.push(nhGeo(new THREE.TorusGeometry(0.42,0.12,6,14),q4.x,y-0.9,q4.z,1,1,1,s4.yaw));L.red.push(nhGeo(new THREE.BoxGeometry(0.3,0.22,0.12),q4.x,y-0.5,q4.z,1,1,1,s4.yaw));});
           var ban=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(aw*1.7,7.2),1.0),new THREE.MeshBasicMaterial({map:nhTextTex(A[1],'#2a1150','#f5d77a','#a855f7'),side:THREE.DoubleSide}));
           ban.position.set(s4.pt.x,y+1.05,s4.pt.z);ban.rotation.y=s4.yaw+Math.PI;grp.add(ban);
           var sub=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(aw*1.5,6.2),0.42),new THREE.MeshBasicMaterial({map:nhTextTex('WINTER SERIES','#3b1773','#ffffff','#c4b5fd',512,96),side:THREE.DoubleSide}));
@@ -4689,9 +4692,9 @@ var NH_LEVEL_SPECS={
         if(C.lightArches){
           var am=new THREE.MeshBasicMaterial({color:0xffd27a});
           var lastA=-999;
-          for(var ai=40;ai<N-40;ai++){if(ai-lastA<Math.round(46/0.9))continue;var s7=samples[ai],pa7=samples[ai-6],pb7=samples[ai+6];if(Math.hypot(pb7.tan.x-pa7.tan.x,pb7.tan.z-pa7.tan.z)>0.06)continue;lastA=ai;archIdx.push(ai);var tg=new THREE.TorusGeometry(s7.halfW+0.9,0.07,5,28,Math.PI);
-            grp.add((function(){var m=new THREE.Mesh(tg,am);m.position.set(s7.pt.x,s7.pt.y-0.2,s7.pt.z);m.rotation.y=s7.yaw;return m;})());
-            for(var e4=1;e4<12;e4++){var ang2=Math.PI*e4/12,rr2=s7.halfW+0.9,q6=s7.pt.clone().addScaledVector(s7.right,Math.cos(ang2)*rr2);glowArch.push(q6.x,s7.pt.y-0.2+Math.sin(ang2)*rr2,q6.z);}
+          for(var ai=40;ai<N-40;ai++){if(ai-lastA<Math.round(46/0.9))continue;var s7=samples[ai],pa7=samples[ai-6],pb7=samples[ai+6];if(Math.hypot(pb7.tan.x-pa7.tan.x,pb7.tan.z-pa7.tan.z)>0.06)continue;lastA=ai;archIdx.push(ai);var tg=new THREE.TorusGeometry(s7.halfW+1.5,0.07,5,28,Math.PI);
+            grp.add((function(){var m=new THREE.Mesh(tg,am);m.position.set(s7.pt.x,s7.pt.y-0.2,s7.pt.z);m.rotation.y=s7.yaw;m.scale.y=1.6;return m;})());
+            for(var e4=1;e4<12;e4++){var ang2=Math.PI*e4/12,rr2=s7.halfW+1.5,q6=s7.pt.clone().addScaledVector(s7.right,Math.cos(ang2)*rr2);glowArch.push(q6.x,s7.pt.y-0.2+Math.sin(ang2)*rr2*1.6,q6.z);}
           }
         }
         nhWXBuild(lid,grp,L,M,glowCol,glowWarm,occ,spruce,archIdx,seed);
@@ -4764,7 +4767,7 @@ var NH_LEVEL_SPECS={
         NH_BIOMES[15]=S({name:'Sakura Morning',sky:[0x3a6fb0,0x7fb0e0,0xf8dbe6,0xf3e6ea],bg:0x9cc4e8,fog:[0xf2dde6,0.0030],hemi:[0xfff0f5,0x8aa070,0.95],sun:[0xfff0dc,1.45,-140,90,80],rim:[0xffc8dc,0.45],exp:1.0,
           valley:0x9cc67c,meadow:0xa8cf86,dpeak:0x8fa6c4,dsnow:0xfafafe,pineD:0x2f5d3a,pineL:0x46784a,cliff:0x8e8a84,
           particles:{color:0xffd3e2,count:700,size:0.12,fall:0.55,drift:0.9,opacity:0.9},
-          sp:{seed:15,trees:170,far:230,lanternEvery:24,redEvery:34,strings:1,houses:6,bridges:2,pagoda:3,firecrackers:0,zodiac:0,fireworks:0,
+          sp:{seed:15,trees:170,far:230,lanternEvery:24,redEvery:34,strings:1,houses:6,bridges:2,pagoda:3,firecrackers:0,zodiac:0,fireworks:0,dragon:1,
             nobori:['桜','春','福','祭'],signs:[[0.18,'桜坂','SAKURA HILL'],[0.52,'花見','HANAMI BEND'],[0.8,'福','GOOD FORTUNE']],plaque:'福',tag:'桜 SAKURA',stars:0}});
         NH_BIOMES[16]=S({name:'Dragon Gate Noon',sky:[0x2a68c8,0x5d9ae0,0xd4e8f6,0xe8eedd],bg:0x7fb0e0,fog:[0xdfe8ee,0.0028],hemi:[0xf4f8ff,0x86a06a,1.0],sun:[0xfff6e6,1.6,-90,120,60],rim:[0xffd2b0,0.4],exp:0.98,
           valley:0x8fc070,meadow:0x9ccc7c,dpeak:0x86a0c0,dsnow:0xfafafe,pineD:0x2a5634,pineL:0x3f7044,cliff:0x8a8680,
@@ -4774,12 +4777,12 @@ var NH_LEVEL_SPECS={
         NH_BIOMES[17]=S({name:'Lantern Festival Dusk',sky:[0x1a1440,0x4a2a6a,0xf09070,0x6a3a5a],bg:0x4a2a6a,fog:[0x8a5a78,0.0042],hemi:[0xffd0c0,0x3a3050,0.78],sun:[0xff9a5a,0.95,-160,22,-60],rim:[0xffa0d0,0.55],exp:1.1,
           valley:0x7a9a6a,meadow:0x86a676,dpeak:0x6a5a8a,dsnow:0xf0dce8,pineD:0x22402e,pineL:0x30563c,cliff:0x7a6a74,
           particles:{color:0xffc6da,count:700,size:0.12,fall:0.5,drift:0.8,opacity:0.88},
-          sp:{seed:17,trees:150,far:210,lanternEvery:16,redEvery:18,strings:1,houses:7,bridges:2,pagoda:3,firecrackers:1,zodiac:0,fireworks:0,
+          sp:{seed:17,trees:150,far:210,lanternEvery:16,redEvery:18,strings:1,houses:7,bridges:2,pagoda:3,firecrackers:1,zodiac:0,fireworks:0,dragon:1,
             nobori:['灯','祭','福','春'],signs:[[0.12,'灯籠','LANTERN ROW'],[0.42,'元宵','LANTERN FESTIVAL'],[0.74,'福','GOOD FORTUNE']],plaque:'福',tag:'灯 LANTERNS',stars:160}});
         NH_BIOMES[18]=S({name:'Golden Pagoda Hour',sky:[0x2a3a78,0x6a70b0,0xffc890,0xe8b890],bg:0x6a70b0,fog:[0xf0c8a0,0.0034],hemi:[0xffe8d0,0x7a7a5a,0.9],sun:[0xffc070,1.35,-150,40,70],rim:[0xffb0a0,0.5],exp:1.04,
           valley:0x9ab872,meadow:0xa6c47e,dpeak:0x8a86a8,dsnow:0xfff0e4,pineD:0x2c4e30,pineL:0x426a40,cliff:0x8a7c6c,
           particles:{color:0xffd6e2,count:700,size:0.12,fall:0.55,drift:0.9,opacity:0.9},
-          sp:{seed:18,trees:170,far:240,lanternEvery:22,redEvery:28,strings:0,houses:6,bridges:2,pagoda:5,firecrackers:0,zodiac:1,fireworks:1,
+          sp:{seed:18,trees:170,far:240,lanternEvery:22,redEvery:28,strings:0,houses:6,bridges:2,pagoda:5,firecrackers:0,zodiac:1,fireworks:1,dragon:1,
             nobori:['金','福','春','祭'],signs:[[0.16,'五重塔','FIVE-STOREY PAGODA'],[0.5,'新年','LUNAR NEW YEAR'],[0.82,'福','GOOD FORTUNE']],plaque:'福',tag:'塔 PAGODA',stars:60}});
       })();
 
@@ -4797,12 +4800,20 @@ var NH_LEVEL_SPECS={
         var occ=[],N=samples.length-1,cen=nhGiantTreeSpot();
         var pagSpot=(C.pagoda===5&&cen.clr>=13)?cen:null;
         if(pagSpot)occ.push([pagSpot.x,pagSpot.z,12]);
+        // v7: Mount Fuji (S4), the map's kami shrine and the temples claim their ground first; trees and the rest fill around them
+        if(lid===18)nhV7Fuji(lid,grp,cen,st);
+        nhV7Kami(lid,grp,L,M,occ,st,glowWarm,glowRed,cen);
+        nhV7Temples(lid,grp,M,occ,st,seed,glowWarm);
         function nearGate(u,du){for(var i=0;i<gateUs.length;i++)if(Math.abs(gateUs[i]-u)<du)return true;return u<du||u>0.992-du;}
         // 1) cherry trees: dark trunk + two branches + clusters of blossom in four pinks, petal carpet underneath
         var trees=0;
         function sakura(x,z,h,r,big){
-          if(!nhFree(occ,x,z,1.2*h))return;occ.push([x,z,1.4*h]);trees++;
+          if(!nhFree(occ,x,z,1.2*h))return;
           var lean=(r-0.5)*0.6,tx=x+Math.cos(r*6.3)*lean*h,tz=z+Math.sin(r*6.3)*lean*h,ty=-0.85+2.3*h;
+          // v7 clearance: trunk + every blossom cluster must stay out of the road envelope
+          if(!nhV7Clear(x,z,0.3*h,-0.9,ty)||!nhV7Clear(tx,tz,1.6*h,ty+0.2*h,ty+2.6*h))return;
+          var nb0=big?4:3;for(var b0=0;b0<nb0;b0++){var a0=r*9+b0*(6.283/nb0),bx0=tx+Math.cos(a0)*1.5*h,bz0=tz+Math.sin(a0)*1.5*h,by0=ty+0.7*h+nhRand(x+b0)*0.6*h;if(!nhV7Clear(bx0,bz0,1.8*h,by0+0.35*h-1.0*h,by0+0.35*h+1.0*h))return;}
+          occ.push([x,z,1.4*h]);trees++;
           L.bark.push(nhRod(x,-0.9,z,tx,ty,tz,0.2*h,6));
           var nb=big?4:3;for(var b=0;b<nb;b++){var a=r*9+b*(6.283/nb),bx=tx+Math.cos(a)*1.5*h,bz=tz+Math.sin(a)*1.5*h,by=ty+0.7*h+nhRand(x+b)*0.6*h;
             L.bark.push(nhRod(tx,ty-0.3*h,tz,bx,by,bz,0.1*h,5));
@@ -4826,7 +4837,8 @@ var NH_LEVEL_SPECS={
         var dS=(samples[1].pt.distanceTo(samples[0].pt))||0.9,step=Math.max(6,Math.round(C.lanternEvery/dS)),toro=0;
         for(var li=Math.round(step/2),side=1;li<N-2;li+=step,side=-side){
           var s2=samples[li];if(nearGate(s2.u!==undefined?s2.u:li/N,0.012))continue;
-          var lp=s2.pt.clone().addScaledVector(s2.right,side*(s2.halfW+1.2)),y0=s2.pt.y-0.1,ry=s2.yaw;
+          var lp=s2.pt.clone().addScaledVector(s2.right,side*(s2.halfW+1.85)),y0=s2.pt.y-0.1,ry=s2.yaw;
+          if(!nhV7Clear(lp.x,lp.z,0.5,-0.85,y0+2.5))continue;
           L.stoneD.push(nhGeo(new THREE.BoxGeometry(0.56,y0+0.85,0.56),lp.x,(y0-0.85)/2,lp.z,1,1,1,ry));
           L.stone.push(nhGeo(new THREE.BoxGeometry(0.7,0.25,0.7),lp.x,y0+0.12,lp.z,1,1,1,ry));
           L.stone.push(nhGeo(new THREE.CylinderGeometry(0.14,0.18,1.1,8),lp.x,y0+0.8,lp.z));
@@ -4841,7 +4853,8 @@ var NH_LEVEL_SPECS={
         var stepR=Math.max(8,Math.round(C.redEvery/dS)),reds=0,crackers=0;
         for(var ri=Math.round(stepR*0.75),side2=-1;ri<N-4;ri+=stepR,side2=-side2){
           var s3=samples[ri];if(nearGate(ri/N,0.01))continue;
-          var rp=s3.pt.clone().addScaledVector(s3.right,side2*(s3.halfW+1.8)),top=s3.pt.y+3.4,bot=-0.85;
+          var rp=s3.pt.clone().addScaledVector(s3.right,side2*(s3.halfW+2.5)),top=s3.pt.y+3.4,bot=-0.85;
+          var _arm=rp.clone().addScaledVector(s3.right,-side2*0.75);if(!nhV7Clear(rp.x,rp.z,0.2,-0.85,top)||!nhV7Clear(_arm.x,_arm.z,0.45,top-1.6,top))continue;
           L.black.push(nhGeo(new THREE.BoxGeometry(0.12,top-bot,0.12),rp.x,(top+bot)/2,rp.z,1,1,1,s3.yaw));
           var arm=rp.clone().addScaledVector(s3.right,-side2*0.75);
           L.black.push(nhRod(rp.x,top-0.05,rp.z,arm.x,top-0.05,arm.z,0.045,5));
@@ -4870,7 +4883,7 @@ var NH_LEVEL_SPECS={
         // 6) torii gates: one at every checkpoint (the Easy-mode checkpoints, same gate positions system as the winter maps) + start / finish
         var plaqueMat=new THREE.MeshBasicMaterial({map:nhKanjiTex(C.plaque,'#1d1b1b','#f2c443','#f2c443',128,192),side:THREE.DoubleSide});
         function torii(u,label,sub){
-          var s5=sampleAtU(u),span=s5.halfW+1.2,y=s5.pt.y,H=5.7,ry=s5.yaw;
+          var s5=sampleAtU(u),span=s5.halfW+1.6,y=s5.pt.y,H=5.7,ry=s5.yaw;
           [-1,1].forEach(function(sd){var q=s5.pt.clone().addScaledVector(s5.right,sd*span);
             L.verm.push(nhGeo(new THREE.CylinderGeometry(0.3,0.36,y+H+0.85,12),q.x,(y+H-0.85)/2,q.z));L.black.push(nhGeo(new THREE.CylinderGeometry(0.42,0.42,0.5,12),q.x,y-0.1,q.z));});
           L.verm.push(nhGeo(new THREE.BoxGeometry(span*2+1.0,0.34,0.32),s5.pt.x,y+H-1.35,s5.pt.z,1,1,1,ry)); // nuki
@@ -4880,12 +4893,12 @@ var NH_LEVEL_SPECS={
           L.verm.push(nhGeo(new THREE.BoxGeometry(0.22,0.9,0.22),s5.pt.x,y+H-0.8,s5.pt.z,1,1,1,ry)); // gakuzuka strut
           var pl=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.92),plaqueMat);pl.position.set(s5.pt.x,y+H-0.8,s5.pt.z);pl.position.addScaledVector(s5.tan,-0.13);pl.rotation.y=ry+Math.PI;grp.add(pl);
           var pl2=pl.clone();pl2.position.addScaledVector(s5.tan,0.26);grp.add(pl2);
-          if(label){var ban=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(span*1.5,6.6),0.95),new THREE.MeshBasicMaterial({map:nhTextTex(label,'#b3221c','#f5d77a','#f2c443'),side:THREE.DoubleSide}));
-            ban.position.set(s5.pt.x,y+H-2.05,s5.pt.z);ban.rotation.y=ry+Math.PI;grp.add(ban);
+          if(label){var ban=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(span*1.5,6.6),0.9),new THREE.MeshBasicMaterial({map:nhTextTex(label,'#b3221c','#f5d77a','#f2c443'),side:THREE.DoubleSide}));
+            ban.position.set(s5.pt.x,y+H-1.95,s5.pt.z);ban.rotation.y=ry+Math.PI;grp.add(ban);
             var sb=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(span*1.3,5.6),0.42),new THREE.MeshBasicMaterial({map:nhKanjiTex(sub,'#1d1b1b','#ffffff','#d8362a',512,96),side:THREE.DoubleSide}));
-            sb.position.set(s5.pt.x,y+H-2.78,s5.pt.z);sb.position.addScaledVector(s5.tan,-0.05);sb.rotation.y=ry+Math.PI;grp.add(sb);}
+            sb.position.set(s5.pt.x,y+H-2.62,s5.pt.z);sb.position.addScaledVector(s5.tan,-0.05);sb.rotation.y=ry+Math.PI;grp.add(sb);}
           // gold 福 diamonds + a red lantern on each pillar (Lunar New Year)
-          [-1,1].forEach(function(sd){var q=s5.pt.clone().addScaledVector(s5.right,sd*(span-0.02));q.addScaledVector(s5.tan,-0.4);L.red.push(nhGeo(new THREE.SphereGeometry(0.36,10,8),q.x,y+2.6,q.z,1,1.2,1));glowRed.push(q.x,y+2.6,q.z);});
+          [-1,1].forEach(function(sd){var q=s5.pt.clone().addScaledVector(s5.right,sd*(span+0.42));q.addScaledVector(s5.tan,-0.4);L.red.push(nhGeo(new THREE.SphereGeometry(0.36,10,8),q.x,y+2.6,q.z,1,1.2,1));glowRed.push(q.x,y+2.6,q.z);});
         }
         torii(0.002,'START','SPRING SERIES  春');torii(0.992,'FINISH','SPRING SERIES  春');
         (gateUs||[]).forEach(function(gu){torii(gu,null,null);});
@@ -4900,6 +4913,7 @@ var NH_LEVEL_SPECS={
         var nob=0;
         for(var bi=Math.round(18/dS),bs=1,bk=0;bi<N-12;bi+=Math.round(27/dS),bs=-bs,bk++){var s7=samples[bi];if(nearGate(bi/N,0.012))continue;var bp=s7.pt.clone().addScaledVector(s7.right,bs*(s7.halfW+2.4));
           if(!nhTrackClear(bp.x,bp.z,1.8))continue;
+          var _fq=bp.clone().addScaledVector(s7.right,-bs*0.42);if(!nhV7Clear(bp.x,bp.z,0.2,-0.85,s7.pt.y+4.8)||!nhV7Clear(_fq.x,_fq.z,0.45,s7.pt.y+1.45,s7.pt.y+3.95))continue;
           L.black.push(nhGeo(new THREE.BoxGeometry(0.09,s7.pt.y+4.8,0.09),bp.x,(s7.pt.y+4.8-0.85)/2-0.4,bp.z,1,1,1,s7.yaw));
           var arm2=bp.clone().addScaledVector(s7.right,-bs*0.45);L.black.push(nhRod(bp.x,s7.pt.y+3.95,bp.z,arm2.x,s7.pt.y+3.95,arm2.z,0.03,4));
           var fl=new THREE.Mesh(new THREE.PlaneGeometry(0.75,2.5),nobMats[bk%nobMats.length]);var fq=bp.clone().addScaledVector(s7.right,-bs*0.42);fl.position.set(fq.x,s7.pt.y+2.7,fq.z);fl.rotation.y=s7.yaw+Math.PI/2;grp.add(fl);nob++;}
@@ -4971,7 +4985,7 @@ var NH_LEVEL_SPECS={
         nhMerge(grp,L.bark,M.bark,true);nhMerge(grp,L.carpet,M.carpet,false);nhMerge(grp,L.verm,M.verm,true);nhMerge(grp,L.black,M.black,true);nhMerge(grp,L.gold,M.gold,true);
         nhMerge(grp,L.stone,M.stone,true);nhMerge(grp,L.stoneD,M.stoneD,true);nhMerge(grp,L.wood,M.wood,true);nhMerge(grp,L.wall,M.wall,true);nhMerge(grp,L.roof,M.roof,true);
         nhMerge(grp,L.pond,M.pond,false);nhMerge(grp,L.koi,M.koi,false);nhMerge(grp,L.lamp,M.lamp,false);nhMerge(grp,L.red,M.red,false);nhMerge(grp,L.win,M.win,false);
-        nhMerge(grp,L.kR,M.kerbR,false);nhMerge(grp,L.kW,M.kerbW,false);
+        nhMerge(grp,L.kR,M.kerbR,false);nhMerge(grp,L.kW,M.kerbW,false);nhMerge(grp,L.grass,M.grass,true);
         var gw=nhGlowPoints(grp,glowWarm,0xffc46a,lid===17?3.0:2.2,0.8),gr=nhGlowPoints(grp,glowRed,0xff4a2a,lid===17?2.6:1.8,0.85),gg=nhGlowPoints(grp,glowGold,0xffd27a,6,0.9);
         nhWinterAnim.push({lid:lid,kind:'twinkle',pts:[gr,gg].filter(Boolean),warm:gw});
         if(C.stars){var bx=cen.cx,bz=cen.cz,sts=[];for(var sI=0;sI<C.stars;sI++){var th=nhRand(seed+sI*3)*6.283,ph=0.25+nhRand(seed+sI*5)*1.2,R=470;sts.push(bx+Math.cos(th)*Math.cos(ph)*R,Math.sin(ph)*R*0.9,bz+Math.sin(th)*Math.cos(ph)*R);}
@@ -5017,13 +5031,28 @@ var NH_LEVEL_SPECS={
         nhSP.dragon={lid:lid,g:D,head:head,jaw:jaw,body:bodyIM,rib:ribIM,fin:finIM,tail:tail,pole:poleIM,NB:NB,SC:SC,spacing:1.02*SC,
           trail:[],pos:new THREE.Vector3(cen.cx,30,cen.cz),vel:new THREE.Vector3(),ctr:new THREE.Vector3(cen.cx,0,cen.cz),th:0,
           state:'roam',t0:0,triggerU:0.85,approaches:0,minDist:1e9,minDistBike:1e9,inView:0,frames:0,nearFinishFrames:0,side:1,firedAtU:null};
+        // Two additional copies use the same detailed paper-dragon model, but orbit in
+        // separate lanes and use their own palettes. Their body segments are instanced too.
+        nhSP.dragonExtras=[];
+        function makeDragonCopy(hex,phase,radius,height){
+          var h=D.clone(true),b=bodyIM.clone(),r=ribIM.clone(),f=finIM.clone(),ta=tail.clone(),po=poleIM.clone();
+          function tintMaterial(mat,c){if(!mat)return;var m=mat.clone();if(m.color)m.color.setHex(c);if(m.emissive)m.emissive.setHex(c);return m;}
+          h.traverse(function(o){if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(function(m){return tintMaterial(m,hex);}):tintMaterial(o.material,hex);}});
+          b.material=tintMaterial(bodyIM.material,hex);r.material=tintMaterial(ribIM.material,hex===0x35b9c9?0xf0d36a:0xc9a4ff);
+          f.material=tintMaterial(finIM.material,hex===0x35b9c9?0x8be4c5:0xff9bc8);
+          ta.material=tintMaterial(tail.material,hex===0x35b9c9?0x8be4c5:0xff9bc8);
+          [h,b,r,f,ta,po].forEach(function(o){o.visible=false;o.frustumCulled=false;scene.add(o);});
+          nhSP.dragonExtras.push({g:h,body:b,rib:r,fin:f,tail:ta,pole:po,phase:phase,radius:radius,height:height,color:hex});
+        }
+        makeDragonCopy(0x35b9c9,2.1,56,31);
+        makeDragonCopy(0x9a65d8,4.2,72,43);
         nhSPStat(lid).dragon=nhSP.dragon;
         nhSPDragonVisible(false);
       }
-      function nhSPDragonVisible(on){var Dr=nhSP.dragon;if(!Dr)return;[Dr.g,Dr.body,Dr.rib,Dr.fin,Dr.tail,Dr.pole].forEach(function(o){o.visible=on;});}
+      function nhSPDragonVisible(on){var Dr=nhSP.dragon;if(!Dr)return;[Dr.g,Dr.body,Dr.rib,Dr.fin,Dr.tail,Dr.pole].forEach(function(o){o.visible=on;});(nhSP.dragonExtras||[]).forEach(function(E){[E.g,E.body,E.rib,E.fin,E.tail,E.pole].forEach(function(o){o.visible=on;});});}
       function nhSPRelease(k){
         var Dr=nhSP.dragon;
-        if(Dr&&Dr.lid===k){[Dr.g,Dr.body,Dr.rib,Dr.fin,Dr.tail,Dr.pole].forEach(function(o){scene.remove(o);try{nhDisposeDeep(o);}catch(_){}});nhSP.dragon=null;}
+        if(Dr&&Dr.lid===k){[Dr.g,Dr.body,Dr.rib,Dr.fin,Dr.tail,Dr.pole].forEach(function(o){scene.remove(o);try{nhDisposeDeep(o);}catch(_){}});(nhSP.dragonExtras||[]).forEach(function(E){[E.g,E.body,E.rib,E.fin,E.tail,E.pole].forEach(function(o){scene.remove(o);try{nhDisposeDeep(o);}catch(_){}});});nhSP.dragonExtras=[];nhSP.dragon=null;}
         if(nhSP.fw&&nhSP.fw.lid===k)nhSP.fw=null;
       }
       function nhSPOnBiome(lid){
@@ -5107,10 +5136,185 @@ var NH_LEVEL_SPECS={
             if(s===Dr.NB-1){Dr.tail.position.copy(nhSPv3);Dr.tail.quaternion.copy(nhSPq);Dr.tail.scale.setScalar(Dr.SC*0.9);}
           }
           Dr.body.instanceMatrix.needsUpdate=true;Dr.rib.instanceMatrix.needsUpdate=true;Dr.fin.instanceMatrix.needsUpdate=true;Dr.pole.instanceMatrix.needsUpdate=true;
+          // Extra dragons follow separate wide flight paths. Copy the animated accordion
+          // segments and offset them in world space so all three keep the same flowing shape.
+          (nhSP.dragonExtras||[]).forEach(function(E){
+            var ang=t*0.24+E.phase,ex=bp.x+Math.cos(ang)*E.radius,ez=bp.z+Math.sin(ang)*E.radius;
+            var ey=bp.y+E.height+Math.sin(t*0.8+E.phase)*5,offX=ex-Dr.pos.x,offY=ey-Dr.pos.y,offZ=ez-Dr.pos.z;
+            E.g.position.set(ex,ey+Math.sin(t*2.7+E.phase)*0.35,ez);
+            E.g.lookAt(ex+Math.sin(ang+0.25)*8,ey+Math.cos(t*0.4+E.phase)*1.5,ez+Math.cos(ang+0.25)*8);
+            var srcM=new THREE.Matrix4(),dstM=new THREE.Matrix4(),posM=new THREE.Vector3();
+            function copyOffset(src,dst){
+              for(var ci=0;ci<src.count;ci++){src.getMatrixAt(ci,srcM);srcM.decompose(posM,nhSPq,nhSPs);posM.x+=offX;posM.y+=offY;posM.z+=offZ;dstM.compose(posM,nhSPq,nhSPs);dst.setMatrixAt(ci,dstM);}
+              dst.instanceMatrix.needsUpdate=true;
+            }
+            copyOffset(Dr.body,E.body);copyOffset(Dr.rib,E.rib);copyOffset(Dr.fin,E.fin);copyOffset(Dr.pole,E.pole);
+            E.tail.position.copy(Dr.tail.position);E.tail.position.x+=offX;E.tail.position.y+=offY;E.tail.position.z+=offZ;E.tail.quaternion.copy(Dr.tail.quaternion);E.tail.scale.copy(Dr.tail.scale);
+          });
           Dr.frames++;var cd=camera.position.distanceTo(Dr.pos);Dr.minDist=Math.min(Dr.minDist,cd);
           if(Dr.state==='escort'||Dr.state==='approach'){Dr.minDistBike=Math.min(Dr.minDistBike,bp.distanceTo(Dr.pos));if(u>=0.95)Dr.nearFinishFrames++;}
           nhSPv2.copy(Dr.pos).project(camera);if(Math.abs(nhSPv2.x)<1&&Math.abs(nhSPv2.y)<1&&nhSPv2.z<1)Dr.inView++;
         }
+      }
+
+      // =====================================================================================
+      // v7 Spring scenery: Japanese temples (instanced shrine halls + pagodas), Mount Fuji (S4), kami shrines (one per map)
+      // =====================================================================================
+      // curved hip / hip-and-gable roof: a displaced plane with a concave profile and upturned eaves, plus an underside shell
+      function nhV7CurvedRoof(W,D,H,lift,ridge){
+        var g=new THREE.PlaneGeometry(W,D,16,12);g.rotateX(-Math.PI/2);var p=g.attributes.position;
+        for(var i=0;i<p.count;i++){var x=p.getX(i),z=p.getZ(i),tx=Math.abs(x)/(W/2),tz=Math.abs(z)/(D/2);
+          var tr=ridge>0?Math.max(0,(tx-ridge)/(1-ridge)):tx,t=Math.min(1,Math.max(tz,tr)),e=Math.max(tx,tz);
+          p.setY(i,H*Math.pow(1-t,1.7)+lift*Math.pow(e,4)*(0.35+0.65*Math.pow(Math.min(tx,tz),2)));}
+        g.computeVertexNormals();
+        var u=g.clone();u.translate(0,-0.16,0);var ix=u.index.array;for(var k=0;k<ix.length;k+=3){var t2=ix[k+1];ix[k+1]=ix[k+2];ix[k+2]=t2;}u.computeVertexNormals();
+        return mergeGeometries([g,u]);
+      }
+      function nhV7Box(w,h,d,x,y,z,ry){return nhGeo(new THREE.BoxGeometry(w,h,d),x,y,z,1,1,1,ry||0);}
+      function nhV7Cyl(r,h,x,y,z,seg){return nhGeo(new THREE.CylinderGeometry(r,r,h,seg||10),x,y,z,1,1,1,0);}
+      // shared temple templates (built once, reused on every spring map through InstancedMesh)
+      var NH_V7T=null;
+      function nhV7Templates(){
+        if(NH_V7T)return NH_V7T;
+        var G=-0.85,H={stone:[],wood:[],wall:[],verm:[],roof:[],gold:[],black:[]},P={stone:[],wall:[],verm:[],roof:[],gold:[],black:[]};
+        // shrine hall (haiden): stone podium, vermilion columns, white walls, two-tier curved roof with a black ridge and gold finials; faces +z
+        H.stone.push(nhV7Box(10,0.9,8,0,G+0.45,0));H.stone.push(nhV7Box(3.2,0.3,1.0,0,G+0.15,4.5));H.stone.push(nhV7Box(3.2,0.3,0.6,0,G+0.45,4.2));
+        H.wood.push(nhV7Box(8.8,0.16,6.8,0,G+0.98,0));
+        H.wall.push(nhV7Box(7,2.6,5,0,G+1.06+1.3,0));H.wood.push(nhV7Box(4.4,2.1,0.08,0,G+1.06+1.05,2.54));
+        [-4.1,-1.37,1.37,4.1].forEach(function(x){[-3.1,3.1].forEach(function(z){H.verm.push(nhV7Cyl(0.2,2.9,x,G+1.06+1.45,z));});});
+        [-3.1,3.1].forEach(function(z){H.verm.push(nhV7Box(8.9,0.32,0.32,0,G+3.9,z));});[-4.1,4.1].forEach(function(x){H.verm.push(nhV7Box(0.32,0.32,6.5,x,G+3.9,0));});
+        H.roof.push(nhGeo(nhV7CurvedRoof(12.4,10,1.25,0.75,0),0,G+4.05,0,1,1,1,0));
+        H.wall.push(nhV7Box(6.2,0.9,4.2,0,G+5.2,0));
+        H.roof.push(nhGeo(nhV7CurvedRoof(8.8,6.8,2.5,0.6,0.42),0,G+5.6,0,1,1,1,0));
+        H.black.push(nhV7Box(4.4,0.36,0.4,0,G+8.15,0));[-2.25,2.25].forEach(function(x){H.gold.push(nhGeo(new THREE.SphereGeometry(0.26,8,6),x,G+8.4,0,1));});
+        H.gold.push(nhV7Box(1.2,0.8,0.08,0,G+4.75,3.45));
+        // pagoda (three storeys): stone base, white bodies with vermilion corner posts, curved square roofs, gold sorin spire
+        P.stone.push(nhV7Box(6.4,0.8,6.4,0,G+0.4,0));var y=G+0.8;
+        for(var t=0;t<3;t++){var bw=4.2-t*0.55,bh=2.3;P.wall.push(nhV7Box(bw,bh,bw,0,y+bh/2,0));
+          [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(c){P.verm.push(nhV7Box(0.3,bh,0.3,c[0]*bw/2,y+bh/2,c[1]*bw/2));});
+          P.verm.push(nhV7Box(bw+0.2,0.25,bw+0.2,0,y+bh,0));y+=bh+0.1;var rw=bw*1.9;
+          P.roof.push(nhGeo(nhV7CurvedRoof(rw,rw,1.15,0.7,0),0,y,0,1,1,1,0));y+=1.0;}
+        P.gold.push(nhGeo(new THREE.CylinderGeometry(0.08,0.14,3.6,8),0,y+1.7,0,1));for(var rg=0;rg<7;rg++)P.gold.push(nhGeo(new THREE.TorusGeometry(0.34*(1-rg*0.08),0.06,5,12).rotateX(Math.PI/2),0,y+0.5+rg*0.4,0,1));
+        function done(o){var r={};for(var k in o){if(o[k].length)r[k]=mergeGeometries(o[k]);}return r;}
+        NH_V7T={hall:done(H),pagoda:done(P),hallTop:G+8.6,pagodaTop:y+3.5};return NH_V7T;
+      }
+      // fill the open ground on a spring map with temples (instanced: one draw per material for all halls, one per material for all pagodas)
+      function nhV7Temples(lid,grp,M,occ,st,seed,glowWarm){
+        var T=nhV7Templates(),want={15:[5,2],16:[5,2],17:[6,2],18:[6,3]}[lid]||[5,2],spots={hall:[],pagoda:[]};
+        var cand=nhScatter(160,seed+77,13,70,9);
+        cand.forEach(function(p,k){var kind=spots.hall.length<want[0]&&(k%3!==2||spots.pagoda.length>=want[1])?'hall':(spots.pagoda.length<want[1]?'pagoda':null);if(!kind)return;
+          var rad=kind==='hall'?7.2:5.2,top=kind==='hall'?T.hallTop:T.pagodaTop;
+          if(!nhFree(occ,p.x,p.z,rad+1.5)||!nhV7Clear(p.x,p.z,rad,-0.85,top))return;
+          occ.push([p.x,p.z,rad+1]);spots[kind].push({x:p.x,z:p.z,ry:Math.atan2(p.s.pt.x-p.x,p.s.pt.z-p.z)+(kind==='pagoda'?0.785*k:0),sc:kind==='hall'?0.95+p.r*0.2:1.0+p.r*0.25});});
+        var mats={stone:M.stone,wood:M.wood,wall:M.wall,verm:M.verm,roof:M.roof,gold:M.gold,black:M.black},q=new THREE.Quaternion(),e=new THREE.Euler(),m=new THREE.Matrix4(),v=new THREE.Vector3(),s=new THREE.Vector3();
+        ['hall','pagoda'].forEach(function(kind){var list=spots[kind];if(!list.length)return;var tpl=T[kind];
+          for(var key in tpl){var im=new THREE.InstancedMesh(tpl[key],mats[key],list.length);
+            list.forEach(function(o,i){e.set(0,o.ry,0);q.setFromEuler(e);s.set(o.sc,o.sc,o.sc);v.set(o.x,(1-o.sc)*0.85,o.z);m.compose(v,q,s);im.setMatrixAt(i,m);});
+            im.instanceMatrix.needsUpdate=true;im.castShadow=key!=='gold';im.receiveShadow=true;im.frustumCulled=false;im.name='nhV7Temple_'+kind;grp.add(im);}
+          list.forEach(function(o){if(kind==='hall'){var cs=Math.cos(o.ry),sn=Math.sin(o.ry);[-2.6,2.6].forEach(function(lx){glowWarm.push(o.x+lx*cs+4.6*sn,-0.85+3.4*o.sc,o.z-lx*sn+4.6*cs);});}});});
+        st.templeHalls=spots.hall.length;st.pagodaTemples=spots.pagoda.length;st.templeSpots=spots;
+      }
+      // Mount Fuji on the S4 horizon: one big lathe cone, snow cap with a ragged edge, colours pre-blended into the golden-hour haze
+      function nhV7FujiPos(cen){return {x:cen.cx-330,z:cen.cz+560,R:430,H:345};}
+      function nhV7Fuji(lid,grp,cen,st){
+        var F=nhV7FujiPos(cen),pr=[];var prof=[[0,1.0],[0.07,0.985],[0.1,0.96],[0.2,0.86],[0.32,0.7],[0.46,0.5],[0.62,0.3],[0.8,0.13],[1,0]];
+        prof.forEach(function(q){pr.push(new THREE.Vector2(q[0]*F.R,q[1]*F.H-6));});
+        var g=new THREE.LatheGeometry(pr.reverse(),72);g=g.toNonIndexed();var p=g.attributes.position,col=new Float32Array(p.count*3);
+        var haze=new THREE.Color(0xf0c8a0),rock=new THREE.Color(0x4a5784).lerp(haze,0.26),rockD=new THREE.Color(0x3a4470).lerp(haze,0.3),snow=new THREE.Color(0xfffaf4).lerp(haze,0.1),c=new THREE.Color();
+        for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x),h=(y+6)/F.H;
+          var edge=0.66+0.07*Math.sin(a*9)+0.05*Math.sin(a*23+1.3)+0.03*Math.sin(a*41+0.4);
+          if(h>edge)c.copy(snow);else{c.copy(rock).lerp(rockD,0.5+0.5*Math.sin(a*13));c.lerp(haze,Math.max(0,0.3-h)*1.4);}
+          col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+        g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
+        var mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,fog:false}));mesh.position.set(F.x,-0.85,F.z);mesh.name='nhV7Fuji';mesh.userData.nhDyn=true;mesh.frustumCulled=false;grp.add(mesh);
+        st.fuji={x:+F.x.toFixed(0),z:+F.z.toFixed(0),height:F.H,baseRadius:F.R};return F;
+      }
+      // a spot beside the road for a shrine: clear of the road envelope, the occupancy list and other road branches
+      function nhV7ShrineSpot(us,offs,rad,occ,top,pick){
+        for(var a=0;a<us.length;a++){var s=sampleAtU(us[a]);for(var sd=1;sd>=-1;sd-=2){for(var o=0;o<offs.length;o++){
+          var off=s.halfW+offs[o],x=s.pt.x+s.right.x*sd*off,z=s.pt.z+s.right.z*sd*off;if(pick){var pp=pick(s,sd,offs[o]);if(!pp)continue;x=pp.x;z=pp.z;}
+          if(!nhTrackClear(x,z,rad)||!nhFree(occ,x,z,rad)||!nhV7Clear(x,z,rad,-0.85,top))continue;
+          return {x:x,z:z,s:s,u:us[a],side:sd,ry:Math.atan2(s.pt.x-x,s.pt.z-z)};}}}
+        return null;
+      }
+      function nhV7Plaque(grp,W,kanji,en,ry,w,h,bg,fg,trim){
+        var cw=Math.max(512,Array.from(kanji).length*128+72),post=W(0,0,0),pl=new THREE.Mesh(new THREE.PlaneGeometry((w||2.4)*cw/512,h||1.15),new THREE.MeshStandardMaterial({map:nhKanjiTex(kanji,bg||'#e9d9b8',fg||'#2a1a10',trim||'#6b4a2e',cw,240,false,en),side:THREE.DoubleSide,roughness:0.85}));
+        pl.position.set(post.x,post.y,post.z);pl.rotation.y=ry;grp.add(pl);return pl;
+      }
+      // the four kami shrines (one per spring map); geometry goes into the map's merged material lists
+      function nhV7Kami(lid,grp,L,M,occ,st,glowWarm,glowRed,cen){
+        var K={lid:lid};st.kami=K;var G=-0.85,us=[];for(var i=0;i<24;i++)us.push(((i*0.41+0.07)%0.9)+0.04);
+        function smallHall(W,sc,ry,wallList){var B=function(w,h,d,x,y,z,list){var q=W(x*sc,0,z*sc);list.push(nhGeo(new THREE.BoxGeometry(w*sc,h*sc,d*sc),q.x,G+y*sc,q.z,1,1,1,ry));};
+          B(5.6,0.7,4.6,0,0.35,0,L.stone);B(4.2,2.2,3.2,0,0.7+1.1,0,wallList||L.verm);B(2.0,1.6,0.08,0,0.7+0.9,1.62,L.wood);
+          [[-2.1,1.7],[2.1,1.7],[-2.1,-1.7],[2.1,-1.7]].forEach(function(c){var q=W(c[0]*sc,0,c[1]*sc);L.verm.push(nhGeo(new THREE.CylinderGeometry(0.14*sc,0.14*sc,2.3*sc,8),q.x,G+(0.7+1.15)*sc,q.z));});
+          var c0=W(0,0,0);L.roof.push(nhGeoE(nhV7CurvedRoof(6.8,5.6,2.0,0.55,0.3),c0.x,G+3.0*sc,c0.z,0,ry,0,sc,sc,sc));
+          var r0=W(0,0,0);L.black.push(nhGeo(new THREE.BoxGeometry(3.0*sc,0.28*sc,0.3*sc),r0.x,G+5.05*sc,r0.z,1,1,1,ry));
+          return G+5.3*sc;}
+        function torii(W,lz,s,ry,list){var a=W(-1.15*s,0,lz),b=W(1.15*s,0,lz),c=W(0,0,lz);
+          list.push(nhGeo(new THREE.CylinderGeometry(0.11*s,0.13*s,2.6*s,8),a.x,G+1.3*s,a.z));list.push(nhGeo(new THREE.CylinderGeometry(0.11*s,0.13*s,2.6*s,8),b.x,G+1.3*s,b.z));
+          list.push(nhGeo(new THREE.BoxGeometry(2.9*s,0.16*s,0.16*s),c.x,G+2.25*s,c.z,1,1,1,ry));L.black.push(nhGeo(new THREE.BoxGeometry(3.3*s,0.2*s,0.26*s),c.x,G+2.62*s,c.z,1,1,1,ry));}
+        if(lid===15){ // Inari: a tunnel of red senbon torii leading to the shrine, a pair of white kitsune with red bibs at the entrance
+          var pathLen=22,sp=nhV7ShrineSpot(us,[8],4.2,occ,8,function(s,sd,off){var dx=s.right.x*sd,dz=s.right.z*sd;for(var t=0;t<=pathLen+5;t+=2.5){var x=s.pt.x+dx*(s.halfW+off+t),z=s.pt.z+dz*(s.halfW+off+t);if(!nhTrackClear(x,z,4.2)||!nhFree(occ,x,z,4.2)||!nhV7Clear(x,z,3.5,-0.85,8))return null;}return {x:s.pt.x+dx*(s.halfW+off),z:s.pt.z+dz*(s.halfW+off)};});
+          if(sp){var ry=sp.ry,W=nhLocal(sp,ry,1); // local +z points at the road; the shrine sits at -z
+            for(var t=0;t<=pathLen+5;t+=2.5){var q=W(0,0,-t);occ.push([q.x,q.z,4.2]);}
+            for(var k=0;k<10;k++)torii(W,-2.6-k*1.95,1.35,ry,L.verm);
+            var hp=W(0,0,-pathLen-3.5),hW=nhLocal({x:hp.x,z:hp.z},ry,1),top=smallHall(hW,1.2,ry,L.verm);
+            [-1,1].forEach(function(sd){var b=W(sd*1.9,0,-0.6);L.stone.push(nhGeo(new THREE.BoxGeometry(0.9,1.1,0.9),b.x,G+0.55,b.z,1,1,1,ry));
+              var fx=W(sd*1.9,0,-0.5);L.wall.push(nhGeoE(new THREE.SphereGeometry(0.42,10,8),fx.x,G+1.45,fx.z,0,ry,0,0.8,1.0,1.1));
+              var hd=W(sd*1.9,0,-0.25);L.wall.push(nhGeoE(new THREE.SphereGeometry(0.26,10,8),hd.x,G+2.1,hd.z,0,ry,0,0.9,0.85,1.15));
+              var sn=W(sd*1.9,0,0.0);L.wall.push(nhGeoE(new THREE.ConeGeometry(0.11,0.34,6),sn.x,G+2.06,sn.z,Math.PI/2,ry,0,1,1,1));
+              [-0.13,0.13].forEach(function(e){var ea=W(sd*1.9+e,0,-0.3);L.wall.push(nhGeo(new THREE.ConeGeometry(0.08,0.3,4),ea.x,G+2.4,ea.z,1));});
+              var tl=W(sd*1.9,0,-0.95);L.wall.push(nhGeoE(new THREE.SphereGeometry(0.2,8,6),tl.x,G+1.75,tl.z,0.6,ry,0,0.8,1.8,0.8));
+              var bib=W(sd*1.9,0,-0.18);L.red.push(nhGeoE(new THREE.ConeGeometry(0.3,0.36,8),bib.x,G+1.78,bib.z,Math.PI,ry,0,1,1,0.5));});
+            var pq=W(3.2,0,-0.2);L.wood.push(nhGeo(new THREE.BoxGeometry(0.14,1.9,0.14),pq.x,G+0.95,pq.z,1,1,1,ry));nhV7Plaque(grp,function(){var r=W(3.2,0,-0.2);r.y=G+1.95;return r;},'稲荷神社','INARI SHRINE',ry,2.3,1.1);
+            K.name='Inari shrine';K.x=+sp.x.toFixed(1);K.z=+sp.z.toFixed(1);K.u=+sp.u.toFixed(3);K.side=sp.side;K.ry=+ry.toFixed(3);K.torii=10;K.kitsune=2;K.focus=[+(W(0,0,-10).x).toFixed(1),+(W(0,0,-10).z).toFixed(1)];K.top=top;}
+        }
+        if(lid===16){ // Benzaiten: a hall on a little island in a pond, reached by a red arched bridge, with a small torii on the island
+          var sp=nhV7ShrineSpot(us,[18,21,25],12.5,occ,7);
+          if(sp){var ry=sp.ry,W=nhLocal(sp,ry,1);occ.push([sp.x,sp.z,13.5]);
+            L.pond.push(nhGeo(new THREE.CircleGeometry(1,40).rotateX(-Math.PI/2),sp.x,-0.8,sp.z,11.5,1,10,ry));
+            for(var rk=0;rk<28;rk++){var ra=rk/28*6.283,rq=W(Math.cos(ra)*11.8,0,Math.sin(ra)*10.3);L.stone.push(nhGeoE(new THREE.DodecahedronGeometry(0.5,0),rq.x,-0.7,rq.z,0,ra,0,1.3,0.6,1));}
+            L.grass.push(nhGeo(new THREE.CylinderGeometry(4.6,5.0,0.5,20),sp.x,-0.75,sp.z,1));
+            var top=smallHall(W,0.85,ry,L.verm);
+            torii(W,3.3,0.95,ry,L.verm);
+            var seg=12,len=7.5,wd=1.4;for(var sgI=0;sgI<seg;sgI++){var f0=sgI/seg,f1=(sgI+1)/seg,z0=4.2+len*f0,z1=4.2+len*f1,y0=-0.55+1.5*Math.sin(Math.PI*f0),y1=-0.55+1.5*Math.sin(Math.PI*f1),segL=len/seg,mc=W(0,0,(z0+z1)/2);
+              L.verm.push(nhGeoE(new THREE.BoxGeometry(wd,0.16,Math.hypot(segL,y1-y0)+0.05),mc.x,(y0+y1)/2,mc.z,-Math.atan2(y1-y0,segL),ry,0));
+              [-1,1].forEach(function(e){var a1=W(e*wd*0.5,0,z0),b1=W(e*wd*0.5,0,z1);L.verm.push(nhRod(a1.x,y0+0.75,a1.z,b1.x,y1+0.75,b1.z,0.05,5));});}
+            for(var kk=0;kk<7;kk++){var ka=nhRand(lid*31+kk)*6.283,kq=W(Math.cos(ka)*7.8,0,Math.sin(ka)*6.8);L.koi.push(nhGeoE(new THREE.SphereGeometry(0.24,6,4),kq.x,-0.76,kq.z,0,ka,0,1,0.45,2.2));}
+            var lt=W(-3.4,0,2.6);L.stone.push(nhGeo(new THREE.BoxGeometry(0.4,1.4,0.4),lt.x,-0.2,lt.z,1));L.lamp.push(nhGeo(new THREE.BoxGeometry(0.36,0.36,0.36),lt.x,0.7,lt.z,1));glowWarm.push(lt.x,0.7,lt.z);
+            nhV7Plaque(grp,function(){var r=W(2.6,0,12.4);r.y=G+1.6;return r;},'弁財天','BENZAITEN SHRINE',ry,2.3,1.1);var pq=W(2.6,0,12.4);L.wood.push(nhGeo(new THREE.BoxGeometry(0.14,1.6,0.14),pq.x,G+0.6,pq.z,1));
+            K.name='Benzaiten shrine';K.x=+sp.x.toFixed(1);K.z=+sp.z.toFixed(1);K.u=+sp.u.toFixed(3);K.ry=+ry.toFixed(3);K.pond=true;K.focus=[K.x,K.z];K.top=top;}
+        }
+        if(lid===17){ // Hachiman: vermilion two-storey romon gate, haiden behind it, white 八幡 banners and a pair of stone lanterns, lit for the dusk festival
+          var sp=nhV7ShrineSpot(us,[15,18,22],10.5,occ,10);
+          if(sp){var ry=sp.ry,W=nhLocal(sp,ry,1);occ.push([sp.x,sp.z,11.5]);
+            var hp=W(0,0,-3.2),hW=nhLocal({x:hp.x,z:hp.z},ry,1),top=smallHall(hW,1.25,ry,L.verm);
+            var gz=5.4;[-1,1].forEach(function(sd){var a=W(sd*2.0,0,gz);L.verm.push(nhGeo(new THREE.CylinderGeometry(0.22,0.22,3.4,10),a.x,G+1.7,a.z));var b=W(sd*2.0,0,gz-1.4);L.verm.push(nhGeo(new THREE.CylinderGeometry(0.22,0.22,3.4,10),b.x,G+1.7,b.z));
+              var w2=W(sd*3.6,0,gz-0.7);L.verm.push(nhGeo(new THREE.BoxGeometry(2.6,0.14,0.14),w2.x,G+1.2,w2.z,1,1,1,ry));L.verm.push(nhGeo(new THREE.BoxGeometry(2.6,0.14,0.14),w2.x,G+0.6,w2.z,1,1,1,ry));[-1.2,0,1.2].forEach(function(e){var wp=W(sd*3.6+e,0,gz-0.7);L.verm.push(nhGeo(new THREE.BoxGeometry(0.16,1.4,0.16),wp.x,G+0.7,wp.z,1));});});
+            var gc=W(0,0,gz-0.7);L.verm.push(nhGeo(new THREE.BoxGeometry(4.8,0.4,2.0),gc.x,G+3.5,gc.z,1,1,1,ry));L.verm.push(nhGeo(new THREE.BoxGeometry(3.6,1.3,1.6),gc.x,G+4.3,gc.z,1,1,1,ry));
+            L.roof.push(nhGeoE(nhV7CurvedRoof(6.4,3.6,1.0,0.5,0.35),gc.x,G+3.7,gc.z,0,ry,0,1,1,1));L.roof.push(nhGeoE(nhV7CurvedRoof(5.6,3.2,1.6,0.5,0.4),gc.x,G+4.95,gc.z,0,ry,0,1,1,1));
+            var crest=new THREE.Mesh(new THREE.CircleGeometry(0.42,24),new THREE.MeshBasicMaterial({map:nhKanjiTex('巴','#f2c443','#7a1010',null,128,128),side:THREE.DoubleSide}));var cq=W(0,0,gz+0.32);crest.position.set(cq.x,G+4.3,cq.z);crest.rotation.y=ry;grp.add(crest);
+            var bt=new THREE.MeshStandardMaterial({map:nhKanjiTex('八幡\u3000八幡',"#f5f0e6","#1d1b1b",null,96,320,true),side:THREE.DoubleSide,roughness:0.8});
+            [-1,1].forEach(function(sd){var bq=W(sd*5.6,0,gz+0.6);L.black.push(nhGeo(new THREE.BoxGeometry(0.09,5.2,0.09),bq.x,G+2.6,bq.z,1));var fl=new THREE.Mesh(new THREE.PlaneGeometry(0.7,2.6),bt);var fq=W(sd*5.6-sd*0.4,0,gz+0.6);fl.position.set(fq.x,G+3.4,fq.z);fl.rotation.y=ry;grp.add(fl);
+              var lq=W(sd*2.2,0,gz+2.4);L.stoneD.push(nhGeo(new THREE.BoxGeometry(0.5,1.0,0.5),lq.x,G+0.5,lq.z,1));L.lamp.push(nhGeo(new THREE.BoxGeometry(0.42,0.42,0.42),lq.x,G+1.25,lq.z,1));L.stoneD.push(nhGeo(new THREE.ConeGeometry(0.55,0.4,4),lq.x,G+1.65,lq.z,1,1,1,ry+0.785));glowWarm.push(lq.x,G+1.25,lq.z);
+              var rl=W(sd*1.4,0,-0.1);L.red.push(nhGeo(new THREE.SphereGeometry(0.34,10,8),rl.x,G+3.2*1.25,rl.z,1,1.2,1));glowRed.push(rl.x,G+4.0,rl.z);});
+            nhV7Plaque(grp,function(){var r=W(-4.2,0,gz+2.6);r.y=G+1.55;return r;},'八幡宮','HACHIMAN SHRINE',ry,2.3,1.1);var pq=W(-4.2,0,gz+2.6);L.wood.push(nhGeo(new THREE.BoxGeometry(0.14,1.6,0.14),pq.x,G+0.6,pq.z,1));
+            K.name='Hachiman shrine';K.x=+sp.x.toFixed(1);K.z=+sp.z.toFixed(1);K.u=+sp.u.toFixed(3);K.ry=+ry.toFixed(3);K.focus=[K.x,K.z];K.top=top;}
+        }
+        if(lid===18){ // Konohanasakuya-hime (Sengen): placed on the line from the track to Mount Fuji, so the mountain rises right behind it
+          var F=nhV7FujiPos(cen),best=null;
+          for(var i2=0;i2<samples.length&&!best;i2+=4){var s=samples[i2];if(s.u<0.02||s.u>0.97)continue;var dx=F.x-s.pt.x,dz=F.z-s.pt.z,dl=Math.hypot(dx,dz);dx/=dl;dz/=dl;if(Math.abs(dx*s.tan.x+dz*s.tan.z)>0.45)continue;
+            for(var o2=13;o2<=24&&!best;o2+=2.5){var off=s.halfW+o2,x=s.pt.x+dx*off,z=s.pt.z+dz*off;if(nhTrackClear(x,z,8.5)&&nhFree(occ,x,z,8.5)&&nhV7Clear(x,z,8.5,-0.85,9))best={x:x,z:z,s:s,u:s.u,ry:Math.atan2(s.pt.x-x,s.pt.z-z),view:[+s.pt.x.toFixed(1),+s.pt.y.toFixed(1),+s.pt.z.toFixed(1)]};}}
+          if(best){var sp=best,ry=sp.ry,W=nhLocal(sp,ry,1);occ.push([sp.x,sp.z,9.5]);
+            var top=smallHall(W,1.15,ry,L.verm);
+            L.stone.push(nhGeo(new THREE.BoxGeometry(7.6,0.4,7.0),sp.x,G+0.2,sp.z,1,1,1,ry));
+            torii(W,5.0,1.55,ry,L.verm);
+            [-1,1].forEach(function(sd){var tq=W(sd*5.2,0,-0.6);var h=1.15;L.bark.push(nhRod(tq.x,-0.9,tq.z,tq.x,G+2.4*h,tq.z,0.2*h,6));for(var b=0;b<4;b++){var a=b*1.57+sd,bq=W(sd*5.2+Math.cos(a)*1.3,0,-0.6+Math.sin(a)*1.3);L.bl[(b+(sd>0?1:0))%4].push(nhGeo(new THREE.IcosahedronGeometry(1,0),bq.x,G+3.4*h,bq.z,1.4*h,1.0*h,1.4*h,a));}});
+            var mq=W(0,0,1.75);var mir=new THREE.Mesh(new THREE.CircleGeometry(0.28,20),M.gold);mir.position.set(mq.x,G+2.6*1.15,mq.z);mir.rotation.y=ry;grp.add(mir);
+            nhV7Plaque(grp,function(){var r=W(3.4,0,4.4);r.y=G+1.6;return r;},'木花咲耶姫','KONOHANASAKUYA-HIME',ry,2.6,1.15);var pq=W(3.4,0,4.4);L.wood.push(nhGeo(new THREE.BoxGeometry(0.14,1.6,0.14),pq.x,G+0.6,pq.z,1));
+            K.name='Konohanasakuya-hime shrine';K.x=+sp.x.toFixed(1);K.z=+sp.z.toFixed(1);K.u=+sp.u.toFixed(3);K.ry=+ry.toFixed(3);K.view=sp.view;K.fuji=[F.x,F.z];K.focus=[K.x,K.z];K.top=top;}
+        }
+        return K;
       }
 
       function nhWinterAnimate(now){
@@ -5446,6 +5650,7 @@ var NH_LEVEL_SPECS={
           // bridges: wooden deck, plank edges and pillars; the embankment is cut away under them
           (cfgF._wz||[]).forEach(function(z){
             if(!z.bridge)return;
+            if(z.fly){nhV7Flyover(z,cfgF);return;}
             ribbon(z.u0,z.u1,-1.06,1.06,0.03,P2M.deck);
             var step=2.0/cfgF._len;
             for(var u=z.u0;u<=z.u1+1e-6;u+=step){
@@ -5460,6 +5665,7 @@ var NH_LEVEL_SPECS={
               }
             }
           });
+          (cfgF._bank||[]).forEach(nhV7Bank);
           // gaps (item 13): warning stripes on the lip and rock faces at both ends of the hole
           (cfgF._gaps||[]).forEach(function(g){
             [g.u0,g.u1].forEach(function(u,k){
@@ -7089,7 +7295,7 @@ var NH_LEVEL_SPECS={
         else if(p2.wind&&(p2.windWarn||p2.gust>0.05)){var ar=p2.wind.dir>0?'\u2192':'\u2190';ht=p2.windWarn?('GUST '+ar+' INCOMING'):('GUST '+ar+' LEAN INTO IT');hc+=' on '+(p2.windWarn?'warn':'bad');}
         else if(p2.surf==='gravel'){ht='GRAVEL - DRAG & BUMPS';hc+=' on warn';}
         else if(p2.surf==='ice'){ht='ICE - NO GRIP';hc+=' on info';}
-        else if(p2.bridge){ht='BRIDGE - NARROW';hc+=' on warn';}
+        else if(p2.bridge&&!p2.flyover){ht='BRIDGE - NARROW';hc+=' on warn';}
         else if(p2.wind){ht='WIND ZONE';hc+=' on info';}
         if(hudPrev.ht!==ht){hudPrev.ht=ht;p2El.haz.textContent=ht;}
         if(hudPrev.hc!==hc){hudPrev.hc=hc;p2El.haz.className=hc;}
@@ -7317,6 +7523,7 @@ var NH_LEVEL_SPECS={
       }
 
       function registerStroke(side){
+        nhV7WheelieStroke();
         if(active&&!fallen&&!timerRunning)timerRunning=true;
         if(active&&!fallen)nhPedalArmed=true; // v4: first real stroke releases the start-line hold
         var t=performance.now()/1000,interval=t-lastStrokeTime;
@@ -7468,6 +7675,7 @@ var NH_LEVEL_SPECS={
           var px=A.pt.x+(B.pt.x-A.pt.x)*t,py=A.pt.y+(B.pt.y-A.pt.y)*t,pz=A.pt.z+(B.pt.z-A.pt.z)*t;
           var rx=A.right.x+(B.right.x-A.right.x)*t,rz=A.right.z+(B.right.z-A.right.z)*t,rl=Math.hypot(rx,rz)||1;
           var lat=((x-px)*rx+(z-pz)*rz)/rl,al=Math.abs(lat),hw=A.halfW+(B.halfW-A.halfW)*t,h=-1e9;
+          if(NHC.qy!==undefined&&NHC.bridge[i]&&py-NHC.qy>1.6)continue;
           if(!NHC.gap[i]){
             if(al<=hw)h=py;else if(al<=hw+0.14)h=py-0.45*(al-hw)/0.14;
             if(NHC.bridge[i]){if(al<=hw*1.06)h=Math.max(h,py+0.03);}
@@ -7497,7 +7705,8 @@ var NH_LEVEL_SPECS={
       function nhResolve(b){
         nhGather(b);
         var c=b.obj.position,cands=nhGroundCands(c.x,c.z,b.rad+0.6),top=NHC.top+NH_SKIN,P=b.pts,maxPen=0,cont=[];
-        for(var i=0;i<b.n;i+=3){var y=P[i+1];if(y>top)continue;var pen=nhGroundY(P[i],P[i+2],cands)+NH_SKIN-y;if(pen>0){cont.push([pen,P[i],y,P[i+2]]);if(pen>maxPen)maxPen=pen;}}
+        for(var i=0;i<b.n;i+=3){var y=P[i+1];if(y>top)continue;NHC.qy=y;var pen=nhGroundY(P[i],P[i+2],cands)+NH_SKIN-y;if(pen>0){cont.push([pen,P[i],y,P[i+2]]);if(pen>maxPen)maxPen=pen;}}
+        NHC.qy=c.y;
         if(maxPen>0){c.y+=maxPen;b.obj.updateMatrixWorld(true);for(var j=1;j<b.n;j+=3)P[j]+=maxPen;}
         cont.sort(function(p,q){return q[0]-p[0];});
         var keep=[];for(var k=0;k<cont.length&&keep.length<5;k++){if(cont[k][0]<maxPen-0.05)break;var ok=true;for(var q=0;q<keep.length;q++){var d=keep[q];if(Math.abs(d[1]-cont[k][1])+Math.abs(d[3]-cont[k][3])<0.12){ok=false;break;}}if(ok)keep.push(cont[k]);}
@@ -7572,7 +7781,7 @@ var NH_LEVEL_SPECS={
         nhHideFinish();
         NHC.pending=false;NHC.post=false;
         var useCp=!!(fromCheckpoint&&gameMode==='easy'&&activeCheckpointIndex>0);
-        speed=0;lean=0;leanVel=0;leanInput=0;yaw=0;yawVel=0;steerAngle=0;lateralSpeed=0;phase=0;
+        speed=0;lean=0;leanVel=0;leanInput=0;yaw=0;yawVel=0;steerAngle=0;lateralSpeed=0;phase=0;whT=0;whCd=0;whP=0;whPV=0;
         lastStrokeTime=-Infinity;lastStrokeSide=null;rhythmQuality=0;fallen=false;nhPedalArmed=false;
         crashing=false;crashTimer=0;crashShake=0;
 
@@ -7718,6 +7927,7 @@ var NH_LEVEL_SPECS={
         }
         if(k==='r'&&!e.repeat){reset(true,false);return;}
         if(k==='c'&&!e.repeat&&gameMode==='easy'&&activeCheckpointIndex>0){reset(true,true);return;}
+        if(k==='w'&&!e.repeat&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();nhV7WheelieStart();}
         if(!e.repeat&&(k==='k'||k==='l'))registerStroke(k==='k'?'left':'right');
         keys[k]=true;
       });
@@ -8354,7 +8564,7 @@ var NH_LEVEL_SPECS={
 
         var runningNow=domOverlay.style.display==='none';
         if(runningNow!==lastRunningUi){lastRunningUi=runningNow;document.body.classList.toggle('running',runningNow);}
-        if(controlsPaused){NHAudio.update(0,false,0);nhShadowFollow();renderer.render(scene,camera);return;}
+        if(controlsPaused){NHAudio.update(0,false,0);nhShadowFollow();nhV7Cam();renderer.render(scene,camera);return;}
 
         var currentEff=rhythmQuality*Math.exp(-(performance.now()/1000-lastStrokeTime)/1.05);
         updateSkinAnimationsAndTrail(now,dt,currentEff);
@@ -8379,7 +8589,9 @@ var NH_LEVEL_SPECS={
           var hillResistance=0.88*9.81*grade/Math.sqrt(1+grade*grade);
           speed-=(0.38+speed*speed*0.0122+hillResistance)*dt;
           if(p2.extraDrag)speed-=p2.extraDrag*dt;
-          speed=THREE.MathUtils.clamp(speed,0,27.84);
+          if(whT>0)speed+=NH_WH.boost*dt; // apply wheelie drive before the speed cap, so it cannot be discarded next frame
+          speed=THREE.MathUtils.clamp(speed,0,whT>0?33.2:27.84);
+          nhV7WheelieStep(dt);
           if(!nhPedalArmed&&!p2.air)speed=0; // v4: no creep / no downhill roll before the first stroke (base thrust 0.42 > rolling drag 0.38 used to push the bike forward)
 
           // Balance & steering dynamics (smoother & more forgiving)
@@ -8394,7 +8606,7 @@ var NH_LEVEL_SPECS={
 
           var desired=THREE.MathUtils.clamp(lean*0.40+leanInput*0.085,-0.31,0.31);
           steerAngle+=(desired-steerAngle)*Math.min(1,dt*(6.2+speed*0.14));
-          var targetYaw=(speed/1.74)*Math.tan(steerAngle)*p2.steerMul;
+          var targetYaw=(speed/1.74)*Math.tan(steerAngle)*p2.steerMul*(whT>0?NH_WH.steer:1);
           if(!p2.air)yawVel+=(targetYaw-yawVel)*Math.min(1,dt*7.2*p2.gripMul);
           yaw+=yawVel*dt;
 
@@ -8463,6 +8675,7 @@ var NH_LEVEL_SPECS={
           bike.rotation.y=yaw;
           bike.rotation.x=pitch;
           bike.rotation.z=-bank;
+          nhV7WheeliePose(pitch);
 
           for(var wi=0;wi<wheels.length;wi++)wheels[wi].rotation.x+=(speed/wheelR)*dt;
 
@@ -8580,7 +8793,7 @@ var NH_LEVEL_SPECS={
         updateRunHud();
         NHAudio.update(speed,active&&!fallen,currentEff);
         nhShadowFollow();
-        if(nhPod.open)nhPodiumRender(dt);else renderer.render(scene,camera);
+        if(nhPod.open)nhPodiumRender(dt);else{nhV7Cam();renderer.render(scene,camera);}
       }
 
       // =====================================================================================
@@ -8646,7 +8859,7 @@ var NH_LEVEL_SPECS={
       var NH_LB_BENCH={"1": [31.56, 37.2, 43.85], "2": [38.83, 46.3, 54.81], "3": [49.33, 56.85, 66.91], "4": [57.21, 67.92, 80.76], "5": [65.26, 77.88, 92.72], "6": [86.36, 97.48, 113.24], "7": [105.71, 120.28, 139.81], "8": [82.1, 99.08, 117.05], "9": [80.28, 96.23, 114.97], "10": [78.35, 89.83, 104.3], "11": [49.97, 59.35, 70.28], "12": [56.57, 65.17, 76.79], "13": [63.67, 73.7, 88.48], "14": [65.22, 75.73, 90.8]};
       var NH_RK_TAGS={11:'Flow & Rhythm',12:'Barrier Chicanes',13:'Double Apex',14:'Sweepers & Tech',15:'Flowing Sweepers',16:'Lefty Chicanes',17:'Double Hairpins',18:'Fast & Technical'};
       // Spring Series benchmarks: provisional pace from the lap length (winter ratio ~0.091 s/m for gold), until measured runs replace them
-      (function(){for(var l=NH_SPRING_FIRST;l<=NH_MAX_LEVEL_ID;l++){var L=LEVELS[l]&&LEVELS[l].height;if(!(L>50))L=640;var g=L*0.091;NH_LB_BENCH[l]=[+g.toFixed(2),+(g*1.165).toFixed(2),+(g*1.39).toFixed(2)];}})();
+      (function(){for(var l=NH_SPRING_FIRST;l<=NH_MAX_LEVEL_ID;l++){var L=LEVELS[l]&&LEVELS[l].height;if(!(L>50))L=640;var g=(NH_LEVEL_SPECS[l]&&NH_LEVEL_SPECS[l].goldEst)||L*0.091;NH_LB_BENCH[l]=[+g.toFixed(2),+(g*1.165).toFixed(2),+(g*1.39).toFixed(2)];}})();
       var nhLbData=(function(){var o={};[NH_LB_KEY,NH_LB_SPRING_KEY].forEach(function(key){var src=NHStore.getJSON(key,{},nhIsPlainObj),sp=key===NH_LB_SPRING_KEY;for(var k in src){var l=+k;if(sp!==(l>=NH_SPRING_FIRST))continue;if(!Array.isArray(src[k]))continue;o[k]=src[k].filter(function(e){return e&&typeof e==='object'&&isFinite(e.t)&&e.t>0;}).slice(0,20);}});return o;})();
       var nhLbLast=null;
       function nhLbSave(){var a={},sp={};for(var k in nhLbData)((+k>=NH_SPRING_FIRST)?sp:a)[k]=nhLbData[k];NHStore.set(NH_LB_KEY,JSON.stringify(a),{what:'leaderboard'});NHStore.set(NH_LB_SPRING_KEY,JSON.stringify(sp),{what:'leaderboard'});}
@@ -9248,6 +9461,141 @@ var NH_LEVEL_SPECS={
         state:function(){return {lid:currentLevelId,ranked:document.body.classList.contains('nh-ranked'),spring:document.body.classList.contains('nh-spring'),acct:NHAccount.S.state,apex:NHAccount.S.apex,bench:NH_LB_BENCH[currentLevelId],gates:(LEVELS[currentLevelId].gateUs||[]).slice(),len:LEVELS[currentLevelId].height};}};
       nhMedalLineRender();
 
+
+      // =====================================================================================
+      // v7: road clearance check (scenery must stay out of the road + kerb margin, up to rider height)
+      // =====================================================================================
+      var NH_CLR={margin:1.0,band:2.8,floor:0.25}; // rider ~1.9 m tall on the bike: 2.8 m headroom; overhead torii/banners/lantern strings above that are allowed
+      // placement-time clearance rule: false when a prop part (disc of radius rad at x,z spanning y0..y1) would enter the road envelope
+      function nhV7Clear(x,z,rad,y0,y1){
+        var m0=NH_CLR.margin+(rad||0);
+        for(var i=0;i<samples.length;i++){var s=samples[i],dx=x-s.pt.x,dz=z-s.pt.z,m=s.halfW+m0;if(dx*dx+dz*dz>=m*m)continue;
+          if(y1>s.pt.y+NH_CLR.floor&&y0<s.pt.y+NH_CLR.band)return false;}
+        return true;
+      }
+      function nhV7Clearance(opts){
+        opts=opts||{};var margin=opts.margin!=null?opts.margin:NH_CLR.margin,band=opts.band||NH_CLR.band,floor=NH_CLR.floor;
+        scene.updateMatrixWorld(true);
+        var cell=4,H=new Map(),maxHW=0,bx0=1e9,bx1=-1e9,bz0=1e9,bz1=-1e9;
+        for(var i=0;i<samples.length;i++){var s=samples[i];maxHW=Math.max(maxHW,s.halfW);var k=(Math.floor(s.pt.x/cell)+2000)*8000+(Math.floor(s.pt.z/cell)+2000);var L=H.get(k);if(!L)H.set(k,L=[]);L.push(s);
+          bx0=Math.min(bx0,s.pt.x);bx1=Math.max(bx1,s.pt.x);bz0=Math.min(bz0,s.pt.z);bz1=Math.max(bz1,s.pt.z);}
+        var R=maxHW+margin,rc=Math.ceil(R/cell);bx0-=R;bx1+=R;bz0-=R;bz1+=R;
+        function hit(x,y,z){if(x<bx0||x>bx1||z<bz0||z>bz1)return null;var cx=Math.floor(x/cell),cz=Math.floor(z/cell);
+          for(var dx=-rc;dx<=rc;dx++)for(var dz=-rc;dz<=rc;dz++){var L=H.get((cx+dx+2000)*8000+(cz+dz+2000));if(!L)continue;
+            for(var j=0;j<L.length;j++){var s=L[j],ex=x-s.pt.x,ez=z-s.pt.z,al=ex*s.tan.x+ez*s.tan.z,lat=Math.abs(ex*s.right.x+ez*s.right.z),lim=s.halfW+margin;if(al<=0.8&&al>=-0.8&&lat<lim&&y>s.pt.y+floor&&y<s.pt.y+band){s._d=lat-s.halfW;s._dy=y-s.pt.y;return s;}}}
+          return null;}
+        var clusters=new Map(),verts=0,byMat={},v=new THREE.Vector3(),m=new THREE.Matrix4(),im=new THREE.Matrix4(),meshes=0;
+        function matKey(o){var mt=Array.isArray(o.material)?o.material[0]:o.material;return (o.name?o.name+':':'')+(mt&&mt.color?'#'+mt.color.getHexString():'?');}
+        function visibleChain(o){for(var p=o;p;p=p.parent){if(!p.visible)return false;if(p.userData&&p.userData.nhDyn)return false;if(p===bike||p===camera)return false;}return true;}
+        function test(o,mw,pos,idx){
+          var n=pos.count,key=matKey(o);
+          var chkW=function(x,y,z){v.set(x,y,z);rec();};var chk=function(x,y,z){v.set(x,y,z).applyMatrix4(mw);rec();};var rec=function(){var s=hit(v.x,v.y,v.z);if(!s)return;verts++;var ck=Math.round(v.x/2)+','+Math.round(v.z/2);if(!clusters.has(ck)){clusters.set(ck,{x:+v.x.toFixed(1),y:+v.y.toFixed(1),z:+v.z.toFixed(1),u:+s.u.toFixed(3),d:+s._d.toFixed(2),dy:+s._dy.toFixed(2),mat:key,tex:(function(){var mt=Array.isArray(o.material)?o.material[0]:o.material;return mt&&mt.map?'map':'';})()});byMat[key]=(byMat[key]||0)+1;}};
+          for(var i=0;i<n;i++)chk(pos.getX(i),pos.getY(i),pos.getZ(i));
+          // triangles: centroid always; big triangles are sampled on a barycentric grid so tall faces (pillars, walls) whose corners sit outside the band are still caught
+          var tri=idx?idx.count/3:n/3,A=new THREE.Vector3(),Bv=new THREE.Vector3(),Cv=new THREE.Vector3();
+          for(var t=0;t<tri;t++){var a=idx?idx.getX(t*3):t*3,b=idx?idx.getX(t*3+1):t*3+1,c=idx?idx.getX(t*3+2):t*3+2;
+            A.set(pos.getX(a),pos.getY(a),pos.getZ(a)).applyMatrix4(mw);Bv.set(pos.getX(b),pos.getY(b),pos.getZ(b)).applyMatrix4(mw);Cv.set(pos.getX(c),pos.getY(c),pos.getZ(c)).applyMatrix4(mw);
+            if(Math.max(A.x,Bv.x,Cv.x)<bx0||Math.min(A.x,Bv.x,Cv.x)>bx1||Math.max(A.z,Bv.z,Cv.z)<bz0||Math.min(A.z,Bv.z,Cv.z)>bz1)continue;
+            var me=Math.max(A.distanceTo(Bv),Bv.distanceTo(Cv),Cv.distanceTo(A)),k=Math.min(24,Math.max(1,Math.ceil(me/0.6)));
+            if(k===1){chkW((A.x+Bv.x+Cv.x)/3,(A.y+Bv.y+Cv.y)/3,(A.z+Bv.z+Cv.z)/3);continue;}
+            for(var i1=0;i1<=k;i1++)for(var j1=0;j1<=k-i1;j1++){var wa=i1/k,wb=j1/k,wc=1-wa-wb;if((i1===0&&j1===0)||(i1===k)||(j1===k))continue;chkW(A.x*wa+Bv.x*wb+Cv.x*wc,A.y*wa+Bv.y*wb+Cv.y*wc,A.z*wa+Bv.z*wb+Cv.z*wc);}
+          }
+        }
+        scene.traverse(function(o){
+          if(!o.isMesh||o.isSkinnedMesh)return;
+          var inLevel=false;for(var p=o;p;p=p.parent)if(p===levelGroup){inLevel=true;break;}
+          if(inLevel&&!/^nhChk/.test(o.name||''))return; // the road itself is not scenery; tagged level props (flyover piers) are checked
+          if(!visibleChain(o))return;
+          var pos=o.geometry&&o.geometry.attributes.position;if(!pos)return;meshes++;
+          if(o.isInstancedMesh){for(var k=0;k<o.count;k++){o.getMatrixAt(k,im);m.multiplyMatrices(o.matrixWorld,im);test(o,m,pos,o.geometry.index);}}
+          else test(o,o.matrixWorld,pos,o.geometry.index);
+        });
+        var list=Array.from(clusters.values());
+        return {lid:currentLevelId,offenders:list.length,vertices:verts,meshes:meshes,byMat:byMat,examples:list.slice(0,opts.n||12),rule:'no scenery within halfW+'+margin+' m of the centreline between road+'+floor+' m and road+'+band+' m'};
+      }
+
+      // v7: flyover deck (a 'flyover' feature: normal-width road on a concrete deck with vermilion parapets; piers keep clear of the road below)
+      function nhV7Flyover(z,cfg){
+        var L=cfg._len||600,con=[],verm=[],gold=[],pier=[],step=1.0/L,c0=Math.round(z.u0*SEGMENTS),c1=Math.round(z.u1*SEGMENTS);
+        function clearBelow(x,zz,rad,uHere){for(var i=0;i<samples.length;i+=1){var s=samples[i];if(Math.abs(s.u-uHere)*L<45)continue;var dx=x-s.pt.x,dz=zz-s.pt.z,m=s.halfW+1.0+rad+0.4;if(dx*dx+dz*dz<m*m)return false;}return true;}
+        var n=0,piers=0,skipped=0;
+        for(var u=z.u0;u<=z.u1+1e-6;u+=step,n++){
+          var s=sampleAtU(u),s2=sampleAtU(Math.min(1,u+step)),hw=s.halfW,len=s.pt.distanceTo(s2.pt)+0.04,mx=(s.pt.x+s2.pt.x)/2,my=(s.pt.y+s2.pt.y)/2,mz=(s.pt.z+s2.pt.z)/2,yaw=Math.atan2(s2.pt.x-s.pt.x,s2.pt.z-s.pt.z);
+          con.push(makeTransformedBox(hw*2+0.7,0.62,len,mx,my-0.36,mz,0,yaw,0)); // deck slab
+          for(var sd=-1;sd<=1;sd+=2){var px=mx+s.right.x*sd*(hw+0.3),pz=mz+s.right.z*sd*(hw+0.3);
+            verm.push(makeTransformedBox(0.16,0.12,len,px,my+1.02,pz,0,yaw,0));verm.push(makeTransformedBox(0.1,0.08,len,px,my+0.55,pz,0,yaw,0));
+            con.push(makeTransformedBox(0.34,0.22,len,px,my+0.08,pz,0,yaw,0));
+            if(n%2===0){verm.push(makeTransformedBox(0.16,1.05,0.16,px,my+0.52,pz,0,yaw,0));if(n%6===0)gold.push(nhGeo(new THREE.SphereGeometry(0.12,8,6),px,my+1.16,pz,1));}}
+          if(n%9===4){ // pier pair + cap beam, only where it stays out of the road below
+            var ok=true,pp=[];for(var sd2=-1;sd2<=1;sd2+=2){var qx=s.pt.x+s.right.x*sd2*(hw-0.4),qz=s.pt.z+s.right.z*sd2*(hw-0.4);if(!clearBelow(qx,qz,0.5,u))ok=false;pp.push([qx,qz]);}
+            if(ok){pp.forEach(function(q){var h=s.pt.y-0.6+0.85;pier.push(makeTransformedBox(0.9,h,0.9,q[0],-0.85+h/2,q[1],0,s.yaw,0));});pier.push(makeTransformedBox(hw*2+0.6,0.5,1.0,s.pt.x,s.pt.y-0.9,s.pt.z,0,s.yaw,0));piers++;}else skipped++;
+          }
+        }
+        var mc=new THREE.MeshStandardMaterial({color:0xa7a49c,roughness:0.9}),mv=new THREE.MeshStandardMaterial({color:0xc8402a,roughness:0.5}),mg=new THREE.MeshStandardMaterial({color:0xd4a83a,metalness:0.5,roughness:0.35});
+        addMergedToGroup(levelGroup,con,mc,true,true);addMergedToGroup(levelGroup,verm,mv,true,true);addMergedToGroup(levelGroup,gold,mg,false,true);
+        var pm=addMergedToGroup(levelGroup,pier,mc,true,true);if(pm)pm.name='nhChkFlyPier';
+        (window.__nhV7=window.__nhV7||{}).fly={lid:currentLevelId,u0:+z.u0.toFixed(3),u1:+z.u1.toFixed(3),piers:piers,piersSkipped:skipped,minDeckY:+Math.min.apply(null,[0,0.5,1].map(function(t){return sampleAtU(z.u0+(z.u1-z.u0)*t).pt.y;})).toFixed(2)};
+      }
+      // v7: 'bank' feature: a raised, kerb-striped banking berm on the outside of a sweeper (visual; the riding surface and physics are unchanged)
+      function nhV7Bank(b){
+        var i0=Math.max(4,Math.round(b.u0*SEGMENTS)),i1=Math.min(SEGMENTS-4,Math.round(b.u1*SEGMENTS));if(i1-i0<6)return;
+        var a0=samples[i0-3],a1=samples[Math.min(SEGMENTS,i1+3)],mid=samples[(i0+i1)>>1],dx=a1.tan.x-a0.tan.x,dz=a1.tan.z-a0.tan.z,out=-(Math.sign(dx*mid.right.x+dz*mid.right.z)||1);
+        var P=[],C=[],I=[],red=new THREE.Color(0xd8342c),wht=new THREE.Color(0xf2f2ee),top=new THREE.Color(0x6f8f5a),vc=0;
+        var prof=[[0.02,0.0],[1.25,0.42],[1.75,0.44],[2.3,-0.55]];
+        for(var i=i0;i<=i1;i++){var s=samples[i],k=Math.min(1,(i-i0)/7,(i1-i)/7),hw=s.halfW,st=(Math.floor((i-i0)/2)%2)?red:wht;
+          for(var j=0;j<prof.length;j++){var l=out*(hw+prof[j][0]),y=s.pt.y+prof[j][1]*(j===3?1:k);P.push(s.pt.x+s.right.x*l,y,s.pt.z+s.right.z*l);var c=j<1?st:(j===1?st:top);C.push(c.r,c.g,c.b);}
+          if(i>i0){var A=vc-4,B=vc;for(var j2=0;j2<3;j2++){if(out>0)I.push(A+j2,B+j2,B+j2+1,A+j2,B+j2+1,A+j2+1);else I.push(A+j2,A+j2+1,B+j2+1,A+j2,B+j2+1,B+j2);}}
+          vc+=4;}
+        var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
+        var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.75,side:THREE.DoubleSide}));m.receiveShadow=true;m.name='nhBank';levelGroup.add(m);
+        var st2=(window.__nhV7=window.__nhV7||{});st2.banks=(st2.banks||0)+1;
+      }
+
+      // test-only screenshot camera (never set by the game itself)
+      function nhV7Cam(){var c=window.__nhCam;if(!c)return;camera.position.set(c.p[0],c.p[1],c.p[2]);camera.lookAt(c.t[0],c.t[1],c.t[2]);if(c.fov&&camera.fov!==c.fov){camera.fov=c.fov;camera.updateProjectionMatrix();}if(c.far&&camera.far!==c.far){camera.far=c.far;camera.updateProjectionMatrix();}}
+
+      // =====================================================================================
+      // v7: WHEELIE on W (every mode). High risk / high reward: ~1.5 s with the front wheel up and extra drive,
+      // but the bike is far less stable, steering is cut, over-pedalling loops it out, and a bad lean or landing crashes.
+      // Nothing here runs unless W started a wheelie, so K / L / A / D behave exactly as before without it.
+      // =====================================================================================
+      var NH_WH={dur:1.8,cool:2.2,boost:8.5,minSpeed:3.5,pitchTarget:0.58,loopPitch:0.98,steer:0.78,startLean:0.48,washLean:0.82,landLean:0.62,strokeKick:0.55};
+      var whT=0,whCd=0,whP=0,whPV=0,whT0=0,whV0=0,whStat={count:0,crashes:0,last:null,lastCrash:null,denied:null};
+      function nhV7WhCrash(msg,title){whStat.crashes++;whStat.lastCrash=title+': '+msg;whT=0;whCd=NH_WH.cool;triggerCrash(msg,title,'lean',Math.sign(lean)||1);}
+      function nhV7WheelieStart(){
+        if(!active||fallen||!nhPedalArmed){whStat.denied='not riding';return 'not riding';}
+        if(p2.air){whStat.denied='airborne';return 'airborne';}
+        if(whT>0){whStat.denied='already up';return 'already up';}
+        if(whCd>0){whStat.denied='cooldown';return 'cooldown';}
+        if(speed<NH_WH.minSpeed){whStat.denied='too slow';return 'too slow';}
+        whStat.denied=null;
+        var lim=currentLeanLimit();
+        if(Math.abs(lean)>NH_WH.startLean*lim||Math.abs(leanVel)>1.1){nhV7WhCrash('You yanked a wheelie while already off balance and looped out. Get upright first.','Looped out!');return 'crash';}
+        whT=NH_WH.dur;whPV=0.85;whT0=runTime;whV0=speed;whStat.count++;whStat.last={t0:+runTime.toFixed(3),v0:+speed.toFixed(2)};
+        try{NHAudio.wheelie();}catch(_){}
+        return 'up';
+      }
+      function nhV7WheelieStroke(){if(whT>0){speed=Math.min(33.2,speed+NH_WH.strokeKick);whStat.lastStroke=(whStat.lastStroke||0)+1;}}
+      function nhV7WheelieStep(dt){
+        if(whCd>0)whCd=Math.max(0,whCd-dt);
+        if(whT<=0){if(whP>0){whP+=(0-whP)*Math.min(1,dt*12);if(whP<0.002)whP=0;}whPV=0;return;}
+        if(p2.air||fallen){whT=0;whCd=NH_WH.cool;return;}
+        whT-=dt;
+        whPV+=((NH_WH.pitchTarget-whP)*12.0-whPV*5.0)*dt;              // smooth lift and hold at a recognisable wheelie angle
+        whP=Math.max(0,whP+whPV*dt);
+        // the risk: a much less stable bike (stronger topple torque + a wobble) ...
+        leanVel+=(1.05*Math.sin(lean)+Math.sin(runTime*7.3)*0.12+Math.sin(runTime*4.1+1.0)*0.08)*dt;
+        var lim=currentLeanLimit();
+        if(whP>NH_WH.loopPitch){nhV7WhCrash('Too much power with the front wheel up - you looped it out backwards. Ease off the pedals in a wheelie.','Looped out!');return;}
+        if(Math.abs(lean)>NH_WH.washLean*lim){nhV7WhCrash('You leaned too far on one wheel and the wheelie washed out.','Wheelie crash!');return;}
+        if(whT<=0){ // touchdown
+          whT=0;whCd=NH_WH.cool;whStat.last.dur=+(runTime-whT0).toFixed(3);whStat.last.gain=+(speed-whV0).toFixed(2);
+          if(Math.abs(lean)>NH_WH.landLean*lim||Math.abs(leanVel)>1.4){nhV7WhCrash('The front wheel came down crossed up. Land the wheelie upright.','Bad landing!');}
+        }
+      }
+      function nhV7WheeliePose(pitch){if(whP<=0)return;var raisedPitch=pitch-whP,py=0.48,pz=-0.82;var cy=Math.cos(pitch),sy=Math.sin(pitch),ny=Math.cos(raisedPitch),ns=Math.sin(raisedPitch);bike.position.y+=py*(cy-ny)-pz*(sy-ns);bike.position.z+=py*(sy-ns)+pz*(cy-ny);bike.rotation.x=raisedPitch;} // pivot on the rear wheel (z = -0.82)
+
+      window.NH_V7={wh:{cfg:NH_WH,get:function(){return {whT:+whT.toFixed(3),whCd:+whCd.toFixed(3),whP:+whP.toFixed(3),speed:+speed.toFixed(3),lean:+lean.toFixed(3),fallen:fallen,active:active,armed:nhPedalArmed,runTime:+runTime.toFixed(3),pitchX:+bike.rotation.x.toFixed(3),y:+bike.position.y.toFixed(3),stat:whStat,frame:runRecording.length?runRecording[runRecording.length-1]:null};},set:function(o){if(o.speed!=null)speed=o.speed;if(o.lean!=null)lean=o.lean;if(o.leanVel!=null)leanVel=o.leanVel;}},clearance:nhV7Clearance,place:nhV6Place,sample:function(u){var s=sampleAtU(u);return {x:s.pt.x,y:s.pt.y,z:s.pt.z,hw:s.halfW,tx:s.tan.x,tz:s.tan.z};}};
       reset(pendingStart);
       bootComplete=true;
       try{window.focus();}catch(_){}
